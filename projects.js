@@ -101,32 +101,33 @@ window.PORTFOLIO_CONFIG = {
       ]
     },
     {
-      id: "node-grid",
+      id: "cyberpower-hud",
       index: "03",
-      title: "Monogrid Flow",
-      subtitle: "可视化节点编排与自动化工作流画布",
+      title: "CyberPower-HUD",
+      subtitle: "极客科幻风 Linux 主机实时功耗与峰谷电费监测仪表盘",
       category: "tool",
-      categoryLabel: "效率工具",
-      year: "2025",
-      role: "全栈开发 · UI 系统",
-      accent: "#7CE8FF",
+      categoryLabel: "开源工具",
+      year: "2026",
+      role: "独立作者 · 全栈与 Canvas 仪表",
+      accent: "#38E8FF",
       span: "compact",
-      featured: false,
-      cover: "assets/work-grid.jpg",
-      liveUrl: "https://3v.pub/monogrid",
-      repoUrl: "https://github.com",
-      tags: ["SVG Bezier", "CRDT Sync", "Dark UI", "Shortcuts"],
+      featured: true,
+      cover: "assets/work-cyberpower.jpg",
+      liveUrl: "https://github.com/samsamsue/CyberPower-HUD",
+      liveLabel: "前往 GitHub 仓库",
+      repoUrl: "",
+      tags: ["Python Stdlib", "Intel RAPL", "Canvas 60FPS", "SSE"],
       summary:
-        "面向开发者与独立创作者的轻量级节点画布。所有连线与节点卡片均采用同心圆角几何规范，提供丝滑的磁吸对齐、实时数据流脉冲可视化及命令行式的快速插槽检索。",
+        "零外部依赖的轻量级主机硬件功耗与电费分析系统。后端纯 Python 3 标准库直读 Linux Intel RAPL 硬件能耗寄存器并以 SSE 毫秒级推送，前端通过 60FPS Canvas 反应堆核心仪表、双通道荧光示波器与 24 小时峰谷时段星轨，直观呈现实时功耗与月末账单预测。",
       highlights: [
-        "无限画布缩放与智能小地图导航，支持百级节点流畅拖拽",
-        "内建暗黑高对比度色彩系统，长时间专注编排不疲劳",
-        "支持一键导出标准 JSON Schema 与 Webhook 实时调试面板"
+        "60FPS Canvas 方舟反应堆核心仪表 + 双通道实时荧光示波器，支持 24H 峰谷分时电价（TOU）星轨与月末账单预测",
+        "支持 Web 端实时热调线性拟合参数、采样频率与月度预算告警，配置自动持久化至 SQLite WAL",
+        "后端纯 Python 标准库零 pip 依赖、前端离线内置 ECharts，常驻内存仅约 11 MB、CPU 占用低于 0.1%"
       ],
       metrics: [
-        { label: "活跃用户", value: "12K+" },
-        { label: "节点上限", value: "1,000+" },
-        { label: "快捷键数", value: "38 组" }
+        { label: "常驻内存", value: "11 MB" },
+        { label: "外部依赖", value: "0 包" },
+        { label: "仪表帧率", value: "60 FPS" }
       ]
     },
     {
