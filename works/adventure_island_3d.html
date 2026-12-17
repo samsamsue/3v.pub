@@ -744,6 +744,52 @@
       }
     });
 
+    // Load Studio-Extracted HD-2.5D Vinyl Toy Sprites (zero magenta fringe, crisp sRGB!)
+    const texLoader = new THREE.TextureLoader();
+    function loadSpriteTex(path) {
+      const t = texLoader.load(path);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      return t;
+    }
+    const SPRITE_TEX = {
+      heroSkate: loadSpriteTex('../assets/adventure/hero-skate.png'),
+      heroRun:   loadSpriteTex('../assets/adventure/hero-run.png'),
+      snail:     loadSpriteTex('../assets/adventure/snail.png')
+    };
+
+    // Rich Painted Tropical Palm Frond & Bark Textures (matches Pixar/Pop-Mart vinyl-toy fidelity!)
+    const palmFrondTex = makeTex(256, 128, (ctx, w, h) => {
+      const g = ctx.createLinearGradient(0, 0, w, 0);
+      g.addColorStop(0.0, '#1e7348');
+      g.addColorStop(0.45, '#35a66a');
+      g.addColorStop(1.0, '#54c785');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+      // Central sunlit spine vein + diagonal leaflet ribs
+      ctx.strokeStyle = 'rgba(205, 255, 210, 0.35)';
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(12, 62, 36, 0.28)';
+      ctx.lineWidth = 3;
+      for (let x = 22; x < w - 16; x += 22) {
+        ctx.beginPath(); ctx.moveTo(x, h / 2); ctx.lineTo(x + 18, 4); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x, h / 2); ctx.lineTo(x + 18, h - 4); ctx.stroke();
+      }
+    });
+    const palmBarkRingTex = makeTex(128, 128, (ctx, w, h) => {
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0.0, '#b56e44');
+      g.addColorStop(0.75, '#965633');
+      g.addColorStop(1.0, '#6e3a1f');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+      for (let x = 0; x < w; x += 14) {
+        ctx.fillStyle = 'rgba(58, 28, 12, 0.16)';
+        ctx.fillRect(x, 0, 4, h);
+      }
+    });
+
     // Cover-Matched Pure-Color Matte Clay Palette (Zero Dynamic Lights -> 100% True, Rich, Clean Colors!)
     const MAT = {
       skin:       makeClayMat({ color: '#f2b88f' }),
@@ -758,11 +804,11 @@
       eye:        new THREE.MeshBasicMaterial({ color: '#141720' }),
       eyeShine:   new THREE.MeshBasicMaterial({ color: '#ffffff' }),
       axeStone:   makeClayMat({ color: '#d4dde9' }),
-      barkLight:  makeClayMat({ color: '#a8643c' }),
-      barkDark:   makeClayMat({ color: '#844b2a' }),
+      barkLight:  makeClayMat({ map: palmBarkRingTex, color: '#ffffff' }),
+      barkDark:   makeClayMat({ map: palmBarkRingTex, color: '#e6d0be' }),
       rope:       makeClayMat({ color: '#d6ae6c' }),
-      palmLeaf:   makeClayMat({ color: '#319b63', side: THREE.DoubleSide }),
-      palmLeaf2:  makeClayMat({ color: '#42b374', side: THREE.DoubleSide }),
+      palmLeaf:   makeClayMat({ map: palmFrondTex, color: '#eef7f1', side: THREE.DoubleSide }),
+      palmLeaf2:  makeClayMat({ map: palmFrondTex, color: '#ffffff', side: THREE.DoubleSide }),
       flowerW:    makeClayMat({ color: '#f6f0e4' }),
       flowerC:    makeClayMat({ color: '#f2705c' }),
       flowerY:    makeClayMat({ color: '#f7cc46' }),
@@ -1211,138 +1257,41 @@
     // 6. DESIGNER VINYL-TOY 3D MODELS (1:1.8 CHIBI HERO + SEGMENTED PALM + MORE)
     // =========================================================================
 
-    // 6A. Cover-Matched 1:1.8 Designer Vinyl-Toy Hero + Neon Lime Skateboard!
+    // 6A. HD-2.5D Collectible Vinyl-Toy Hero Standee (Paper Mario / Octopath Grade!)
     function createHeroMesh() {
       const g = new THREE.Group();
-      const body = new THREE.Group();
-      g.add(body);
 
-      // Soft contact shadow directly under hero / skateboard
-      const shadowDecal = addContactShadow(g, 0.56, 0.42, 0, 0.015, 0);
-      // Acid-lime neon underglow decal right beneath skateboard
+      // Soft contact shadow + acid-lime skateboard neon underglow decal on the grass
+      const shadowDecal = addContactShadow(g, 0.64, 0.44, 0, 0.018, 0);
       const skateGlowDecal = new THREE.Mesh(new THREE.PlaneGeometry(1.75, 1.05), skateGlowDecalMat);
       skateGlowDecal.rotation.x = -Math.PI / 2;
-      skateGlowDecal.position.set(0, 0.022, 0);
+      skateGlowDecal.position.set(0, 0.024, 0);
       g.add(skateGlowDecal);
 
-      // Compact plump white T-shirt torso (1:1.8 toy proportions!)
-      const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.16, 10, 18), MAT.shirtWhite);
-      torso.scale.set(1.02, 1.0, 1.12);
-      torso.position.y = 0.56;
-      torso.castShadow = true;
-      body.add(torso);
+      // Pivot anchored at feet/wheels (y = 0) for crisp Nintendo squash-and-stretch!
+      const spritePivot = new THREE.Group();
+      g.add(spritePivot);
 
-      // Muted denim-blue shorts hip block
-      const shorts = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.23, 0.20, 16), MAT.shortsBlue);
-      shorts.position.y = 0.37;
-      shorts.castShadow = true;
-      body.add(shorts);
-
-      // Bigger, rounder Designer-Toy Head (kawaii proportions matching cover!)
-      const headGroup = new THREE.Group();
-      headGroup.position.y = 1.04;
-      body.add(headGroup);
-
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.35, 26, 22), MAT.skin);
-      head.scale.set(1.03, 0.94, 1.05);
-      head.castShadow = true;
-      headGroup.add(head);
-
-      // Rounded toy ears
-      [-0.34, 0.34].forEach(ez => {
-        const ear = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 10), MAT.skin);
-        ear.position.set(-0.02, -0.02, ez);
-        headGroup.add(ear);
+      const skateMat = new THREE.MeshBasicMaterial({
+        map: SPRITE_TEX.heroSkate,
+        transparent: true,
+        alphaTest: 0.06,
+        side: THREE.DoubleSide
+      });
+      const runMat = new THREE.MeshBasicMaterial({
+        map: SPRITE_TEX.heroRun,
+        transparent: true,
+        alphaTest: 0.06,
+        side: THREE.DoubleSide
       });
 
-      // Soft warm brown hair fringe curving beneath cap
-      for (let i = -2; i <= 2; i++) {
-        const tuft = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), MAT.hair);
-        tuft.scale.set(1.1, 0.85, 0.95);
-        tuft.position.set(-0.20 + Math.abs(i) * 0.04, 0.04, i * 0.12);
-        headGroup.add(tuft);
-      }
-      const frontHair = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), MAT.hair);
-      frontHair.scale.set(0.75, 0.65, 2.3);
-      frontHair.position.set(0.27, 0.12, 0);
-      headGroup.add(frontHair);
+      const heroH = 1.92;
+      const heroW = heroH * (319 / 511);
+      const planeGeo = new THREE.PlaneGeometry(heroW, heroH);
+      planeGeo.translate(0, heroH / 2 - 0.04, 0); // Flush with ground/grass!
 
-      // Expressive glossy eyes with specular catchlight + warm rosy cheeks
-      [-0.12, 0.12].forEach(ez => {
-        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.052, 12, 10), MAT.eye);
-        eye.position.set(0.315, 0.0, ez);
-        const shine = new THREE.Mesh(new THREE.SphereGeometry(0.017, 6, 6), MAT.eyeShine);
-        shine.position.set(0.358, 0.022, ez + 0.012);
-        const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.052, 10, 8), MAT.cheek);
-        cheek.scale.set(0.42, 0.65, 1.0);
-        cheek.position.set(0.305, -0.075, ez * 1.48);
-        headGroup.add(eye, shine, cheek);
-      });
-
-      // Signature Two-Tone Baseball Cap (crisp white front facing +X above brim + orange back!)
-      const capFront = new THREE.Mesh(new THREE.SphereGeometry(0.375, 22, 16, Math.PI * 0.55, Math.PI * 0.90, 0, Math.PI * 0.56), MAT.capWhite);
-      capFront.position.y = 0.05;
-      capFront.castShadow = true;
-      const capBack = new THREE.Mesh(new THREE.SphereGeometry(0.373, 22, 16, Math.PI * 1.45, Math.PI * 1.10, 0, Math.PI * 0.56), MAT.capOrange);
-      capBack.position.y = 0.05;
-      capBack.castShadow = true;
-      const capBtn = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 8), MAT.capOrange);
-      capBtn.position.set(0, 0.43, 0);
-      const brim = makeRoundedMesh(0.28, 0.045, 0.44, 0.12, MAT.capOrange, 0.018);
-      brim.position.set(0.24, 0.11, 0);
-      brim.rotation.z = -0.10;
-      headGroup.add(capFront, capBack, capBtn, brim);
-
-      // Articulated Legs with cute chunky sneakers
-      function makeLeg(sideZ) {
-        const lg = new THREE.Group();
-        lg.position.set(0, 0.31, sideZ);
-        const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.10, 0.10, 12), MAT.shortsBlue);
-        cuff.position.y = -0.03;
-        const shin = new THREE.Mesh(new THREE.CapsuleGeometry(0.068, 0.10, 6, 12), MAT.skin);
-        shin.position.y = -0.15;
-        const shoe = makeRoundedMesh(0.24, 0.11, 0.16, 0.06, MAT.shoeWhite, 0.03);
-        shoe.position.set(0.04, -0.25, 0);
-        const toe = new THREE.Mesh(new THREE.SphereGeometry(0.058, 10, 8), MAT.shoeAccent);
-        toe.position.set(0.13, -0.24, 0);
-        lg.add(cuff, shin, shoe, toe);
-        return lg;
-      }
-      const legL = makeLeg(0.115);
-      const legR = makeLeg(-0.115);
-      body.add(legL, legR);
-
-      // Articulated Arms with crisp T-shirt sleeves + cute rounded hands
-      function makeArm(sideZ) {
-        const ag = new THREE.Group();
-        ag.position.set(0, 0.65, sideZ);
-        const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 0.14, 12), MAT.shirtWhite);
-        sleeve.position.y = -0.03;
-        const forearm = new THREE.Mesh(new THREE.CapsuleGeometry(0.058, 0.13, 6, 10), MAT.skin);
-        forearm.position.y = -0.15;
-        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.072, 10, 10), MAT.skin);
-        hand.position.y = -0.26;
-        ag.add(sleeve, forearm, hand);
-        return ag;
-      }
-      const armL = makeArm(0.27);
-      const armR = makeArm(-0.27);
-      body.add(armL, armR);
-
-      // Signature Cover Skateboard: Charcoal Grip Deck + Glowing Acid-Lime Rim + Red Wheels!
-      const skate = new THREE.Group();
-      const deckRim = makeRoundedMesh(1.36, 0.08, 0.54, 0.24, MAT.skateNeon, 0.025);
-      deckRim.position.y = 0.14;
-      const deckTop = makeRoundedMesh(1.20, 0.055, 0.40, 0.18, MAT.skateTop, 0.015);
-      deckTop.position.y = 0.175;
-      skate.add(deckRim, deckTop);
-      [[-0.36, 0.20], [-0.36, -0.20], [0.36, 0.20], [0.36, -0.20]].forEach(([wx, wz]) => {
-        const w = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.075, 14), MAT.skateWheel);
-        w.rotation.x = Math.PI / 2;
-        w.position.set(wx, 0.08, wz);
-        skate.add(w);
-      });
-      g.add(skate);
+      const spriteMesh = new THREE.Mesh(planeGeo, skateMat);
+      spritePivot.add(spriteMesh);
 
       // Orbiting Invincibility Fairy Shield
       const fairy = new THREE.Group();
@@ -1356,7 +1305,7 @@
       fairy.visible = false;
       g.add(fairy);
 
-      g.userData = { body, legL, legR, armL, armR, skate, skateGlowDecal, shadowDecal, fairy };
+      g.userData = { spritePivot, spriteMesh, skateMat, runMat, skateGlowDecal, shadowDecal, fairy, landSquash: 0 };
       return g;
     }
 
@@ -1395,27 +1344,40 @@
 
         const fShape = new THREE.Shape();
         fShape.moveTo(0, 0);
-        fShape.quadraticCurveTo(0.45, 0.36, 1.15, 0.20);
-        fShape.quadraticCurveTo(1.52, 0.08, 1.66, 0);
-        fShape.quadraticCurveTo(1.52, -0.08, 1.15, -0.20);
-        fShape.quadraticCurveTo(0.45, -0.36, 0, 0);
+        // Sculpted tropical palm frond with natural scalloped V-notches (just like cover!)
+        fShape.lineTo(0.36, 0.28);
+        fShape.lineTo(0.48, 0.16);
+        fShape.lineTo(0.68, 0.34);
+        fShape.lineTo(0.84, 0.18);
+        fShape.lineTo(1.12, 0.26);
+        fShape.lineTo(1.26, 0.13);
+        fShape.lineTo(1.68, 0);
+        fShape.lineTo(1.26, -0.13);
+        fShape.lineTo(1.12, -0.26);
+        fShape.lineTo(0.84, -0.18);
+        fShape.lineTo(0.68, -0.34);
+        fShape.lineTo(0.48, -0.16);
+        fShape.lineTo(0.36, -0.28);
+        fShape.closePath();
 
         const fGeo = new THREE.ExtrudeGeometry(fShape, {
-          depth: 0.055,
+          depth: 0.048,
           bevelEnabled: true,
-          bevelThickness: 0.032,
-          bevelSize: 0.032,
+          bevelThickness: 0.026,
+          bevelSize: 0.026,
           bevelSegments: 3
         });
         fGeo.rotateX(Math.PI / 2);
         const fp = fGeo.attributes.position;
+        const fuv = fGeo.attributes.uv;
         for (let k = 0; k < fp.count; k++) {
           const fx = fp.getX(k);
           const fz = fp.getZ(k);
-          // Graceful arch droop + crisp center leaf crease!
           const droop = -0.30 * fx * fx + 0.24 * fx - Math.abs(fz) * 0.22;
           fp.setY(k, fp.getY(k) + droop);
+          fuv.setXY(k, Math.max(0, Math.min(1, fx / 1.7)), Math.max(0, Math.min(1, (fz + 0.4) / 0.8)));
         }
+        fuv.needsUpdate = true;
         fGeo.computeVertexNormals();
         const fMesh = new THREE.Mesh(fGeo, i % 2 === 0 ? MAT.palmLeaf : MAT.palmLeaf2);
         fMesh.castShadow = true;
@@ -1574,26 +1536,22 @@
 
     function createSnailMesh() {
       const g = new THREE.Group();
-      addContactShadow(g, 0.52, 0.34, 0, 0.018, 0);
-      const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.18, 0.48, 8, 14), MAT.snailBody);
-      body.rotation.z = Math.PI / 2;
-      body.position.y = 0.19;
-      body.castShadow = true;
-      g.add(body);
-      const shell = new THREE.Mesh(new THREE.SphereGeometry(0.35, 20, 18), MAT.snailShell);
-      shell.scale.set(1.0, 1.0, 0.68);
-      shell.position.set(0.10, 0.45, 0);
-      shell.castShadow = true;
-      g.add(shell);
-      [-0.08, 0.08].forEach(ez => {
-        const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.028, 0.26, 8), MAT.snailBody);
-        stalk.position.set(-0.34, 0.39, ez); stalk.rotation.z = 0.28;
-        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), MAT.eye);
-        eye.position.set(-0.39, 0.52, ez);
-        const shine = new THREE.Mesh(new THREE.SphereGeometry(0.018, 6, 6), MAT.eyeShine);
-        shine.position.set(-0.43, 0.54, ez + 0.01);
-        g.add(stalk, eye, shine);
+      addContactShadow(g, 0.56, 0.36, 0, 0.018, 0);
+      const sMat = new THREE.MeshBasicMaterial({
+        map: SPRITE_TEX.snail,
+        transparent: true,
+        alphaTest: 0.06,
+        side: THREE.DoubleSide
       });
+      const sh = 0.96;
+      const sw = sh * (420 / 389);
+      const geo = new THREE.PlaneGeometry(sw, sh);
+      geo.translate(0, sh / 2 - 0.03, 0);
+      const mesh = new THREE.Mesh(geo, sMat);
+      const pivot = new THREE.Group();
+      pivot.add(mesh);
+      g.add(pivot);
+      g.userData = { pivot, phase: Math.random() * 6 };
       return g;
     }
 
@@ -2266,10 +2224,12 @@
       gameState.px = Math.max(0.6, gameState.px + gameState.vx * dt);
       gameState.py += gameState.vy * dt;
 
+      const wasGrounded = gameState.grounded;
       gameState.grounded = false;
       const checkSurface = (minX, maxX, topY, carryDx = 0) => {
         if (gameState.px + 0.30 >= minX && gameState.px - 0.30 <= maxX) {
           if (gameState.vy <= 0 && prevY >= topY - 0.16 && gameState.py <= topY + 0.06) {
+            if (!wasGrounded) hero.userData.landSquash = 1.0;
             gameState.py = topY;
             gameState.vy = 0;
             gameState.grounded = true;
@@ -2391,7 +2351,9 @@
         if (sn.x <= sn.minX) { sn.x = sn.minX; sn.dir = 1; }
         if (sn.x >= sn.maxX) { sn.x = sn.maxX; sn.dir = -1; }
         sn.mesh.position.set(sn.x, sn.y, 0);
-        sn.mesh.rotation.y = sn.dir < 0 ? 0 : Math.PI;
+        const sp = sn.mesh.userData.pivot;
+        const slither = Math.sin(t * 6.5 + sn.mesh.userData.phase) * 0.055;
+        sp.scale.set((sn.dir < 0 ? 1 : -1) * (1 + slither), 1 - slither * 0.8, 1);
         if (Math.abs(sn.x - gameState.px) < 0.62 && Math.abs(sn.y - gameState.py) < 0.62) {
           if (gameState.fairyTimer > 0) {
             sn.alive = false; worldGroup.remove(sn.mesh); gameState.score += 200; sfx.hitEnemy();
@@ -2463,40 +2425,55 @@
 
       if (gameState.mode === 'playing') updateGameplay(dt, t);
 
-      // Animate Sculpted Vinyl-Toy Hero (3/4 turned toward camera so cute eyes & cheeks shine!)
+      // Animate HD-2.5D Collectible Vinyl-Toy Hero (Paper Mario Squash-and-Stretch + Isometric Billboard!)
       const h = hero.userData;
-      hero.position.set(gameState.px, gameState.py + (gameState.hasSkate ? 0.16 : 0), 0);
-      hero.rotation.y = gameState.facing > 0 ? -0.52 : Math.PI + 0.52;
-      h.skate.visible = gameState.hasSkate;
+      hero.position.set(gameState.px, gameState.py, 0);
+      // Align standee plane cleanly toward our telephoto 3/4 isometric camera angle!
+      const camYaw = Math.atan2(camera.position.x - gameState.px, camera.position.z);
+      h.spritePivot.rotation.y = camYaw;
+      stageEntities.snails.forEach(sn => {
+        if (sn.alive) sn.mesh.userData.pivot.rotation.y = camYaw;
+      });
+
+      // Switch seamlessly between Skateboard Vinyl Hero & Running Vinyl Hero
+      const desiredMat = gameState.hasSkate ? h.skateMat : h.runMat;
+      if (h.spriteMesh.material !== desiredMat) h.spriteMesh.material = desiredMat;
+
       h.skateGlowDecal.visible = gameState.hasSkate && gameState.grounded;
       h.shadowDecal.visible = gameState.grounded;
       h.fairy.visible = gameState.fairyTimer > 0;
       if (h.fairy.visible) {
-        h.fairy.position.set(Math.cos(t * 5.2) * 0.85, 1.38 + Math.sin(t * 4.5) * 0.22, Math.sin(t * 5.2) * 0.65);
+        h.fairy.position.set(Math.cos(t * 5.2) * 0.85, 1.45 + Math.sin(t * 4.5) * 0.22, Math.sin(t * 5.2) * 0.65);
       }
 
+      if (h.landSquash > 0) h.landSquash = Math.max(0, h.landSquash - dt * 5.5);
       const speedRatio = Math.min(1, Math.abs(gameState.vx) / 6.5);
-      if (gameState.grounded && !gameState.hasSkate) {
-        const swing = Math.sin(t * 15) * 0.65 * speedRatio;
-        h.legL.rotation.z = swing;
-        h.legR.rotation.z = -swing;
-        h.armL.rotation.z = -swing * 0.85;
-        h.armR.rotation.z = gameState.throwAnim > 0 ? 1.45 : swing * 0.85;
-        h.body.position.y = Math.abs(Math.sin(t * 15)) * 0.07 * speedRatio;
-        h.body.rotation.z = -0.07 * speedRatio;
+      const flipX = gameState.facing > 0 ? 1 : -1;
+      let sx = 1, sy = 1, bobY = 0, tiltZ = 0;
+
+      if (!gameState.grounded) {
+        // Air stretch & playful jump tilt
+        sx = 0.91;
+        sy = 1.09;
+        tiltZ = -flipX * (gameState.vy > 0 ? 0.08 : -0.06);
+      } else if (h.landSquash > 0) {
+        const sq = Math.sin(h.landSquash * Math.PI) * 0.16;
+        sx = 1 + sq;
+        sy = 1 - sq;
       } else if (gameState.hasSkate) {
-        h.legL.rotation.z = 0.22;
-        h.legR.rotation.z = -0.22;
-        h.armL.rotation.z = 0.58;
-        h.armR.rotation.z = gameState.throwAnim > 0 ? 1.45 : -0.52;
-        h.body.position.y = Math.sin(t * 10) * 0.025;
-        h.body.rotation.z = -0.08 * speedRatio;
+        bobY = Math.sin(t * 9.5) * 0.03;
+        tiltZ = -flipX * 0.07 * speedRatio;
       } else {
-        h.legL.rotation.z = 0.45;
-        h.legR.rotation.z = -0.45;
-        h.armL.rotation.z = 0.85;
-        h.armR.rotation.z = gameState.throwAnim > 0 ? 1.55 : 0.85;
+        bobY = Math.abs(Math.sin(t * 14)) * 0.12 * speedRatio;
+        sx = 1 + Math.sin(t * 14) * 0.04 * speedRatio;
+        sy = 1 - Math.sin(t * 14) * 0.04 * speedRatio;
+        tiltZ = -flipX * 0.08 * speedRatio;
       }
+      if (gameState.throwAnim > 0) tiltZ = -flipX * 0.16;
+
+      h.spritePivot.position.y = bobY;
+      h.spriteMesh.scale.set(flipX * sx, sy, 1);
+      h.spriteMesh.rotation.z = tiltZ;
       hero.visible = !(gameState.invulnTimer > 0 && Math.floor(t * 16) % 2 === 0);
 
       // Gentle ambient motion
@@ -2534,15 +2511,15 @@
       const focusX = Math.max(6.8, gameState.px + (gameState.vx * 0.18));
       const focusY = Math.max(0.2, gameState.py * 0.30 + 0.25);
       if (gameState.shake > 0) gameState.shake = Math.max(0, gameState.shake - dt * 1.8);
-      const sx = (Math.random() - 0.5) * gameState.shake;
-      const sy = (Math.random() - 0.5) * gameState.shake;
+      const shakeX = (Math.random() - 0.5) * gameState.shake;
+      const shakeY = (Math.random() - 0.5) * gameState.shake;
 
       const targetCamX = focusX - 8.2;
       const targetCamY = focusY + 13.4;
       const targetCamZ = 22.8;
 
-      camera.position.x += (targetCamX - camera.position.x) * Math.min(1, dt * 4.5) + sx;
-      camera.position.y += (targetCamY - camera.position.y) * Math.min(1, dt * 4.2) + sy;
+      camera.position.x += (targetCamX - camera.position.x) * Math.min(1, dt * 4.5) + shakeX;
+      camera.position.y += (targetCamY - camera.position.y) * Math.min(1, dt * 4.2) + shakeY;
       camera.position.z += (targetCamZ - camera.position.z) * Math.min(1, dt * 4.2);
       camera.lookAt(focusX + 0.4, focusY, -0.35);
 
