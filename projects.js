@@ -131,32 +131,33 @@ window.PORTFOLIO_CONFIG = {
       ]
     },
     {
-      id: "kinetic-orbit",
+      id: "amayadori-mart-3d",
       index: "04",
-      title: "Kinetic Ribbon",
-      subtitle: "参数化胶囊丝带与动态字体实验场",
+      title: "雨宿便利店 · 3D 雨夜街角",
+      subtitle: "带实时雨地镜面反射与柔光泛晕的日式 24H 便利店 3D 微缩场景",
       category: "lab",
       categoryLabel: "交互实验",
       year: "2026",
-      role: "创意编程 · 视觉实验",
-      accent: "#D2FF4D",
+      role: "3D 场景构建 · 反射与后期光影",
+      accent: "#E58336",
       span: "wide-alt",
       featured: true,
-      cover: "assets/work-kinetic.jpg",
-      liveUrl: "https://3v.pub/kinetic",
-      repoUrl: "https://github.com",
-      tags: ["Generative Art", "Variable Font", "Math Curve", "SVG Export"],
+      cover: "assets/work-amayadori.jpg",
+      liveUrl: "works/amayadori_mart_3d.html",
+      liveLabel: "进入 3D 雨夜街角",
+      repoUrl: "",
+      tags: ["Three.js", "Planar Reflector", "UnrealBloom", "GLSL Ripple"],
       summary:
-        "探索扁平图形与有机动势边界的在线视觉实验工具。用户可通过极简胶囊滑块实时调节曲率、密度与节奏相位，直接生成可用于海报与品牌主视觉的矢量动态丝带。",
+        "以雨夜日式街角为灵感的纯单页 Three.js 3D 微缩作品。完整搭建了「あまやどりマート」24H 便利店精装货架与关东煮柜台、隔壁「喫茶 雨音」红灯笼小巷、路口电线杆路牌与双台发光贩卖机，并结合实时平面反射（Reflector）、雨洼涟漪着色器与柔和泛光后期，呈现温润细腻的动画电影级雨夜氛围。",
       highlights: [
-        "纯数学参数驱动的圆润跑道形（Stadium）阵列实时插值算法",
-        "支持直接导出无损 SVG 矢量图与 4K 透明底 PNG",
-        "结合鼠标速度场产生自然阻尼交互，每一次滑动都是独一无二的作品"
+        "实时湿滑柏油路镜面倒影 + GLSL 动态雨滴涟漪 + 柔和 ACES 色调映射与可控泛光（Bloom）",
+        "便利店内部精装全透明展示：杂志架、冷柜饮品、双排货架、热气袅袅的关东煮与呼吸感自动门",
+        "内置 7 组电影感视角切换与雨夜 / 薄暮 / 深夜三种氛围，单文件零外部模型资源直出"
       ],
       metrics: [
-        { label: "导出格式", value: "SVG / PNG" },
-        { label: "算法依赖", value: "0 第三方库" },
-        { label: "交互维度", value: "12 参数" }
+        { label: "预设镜头", value: "7 组" },
+        { label: "雨夜氛围", value: "3 种" },
+        { label: "渲染管线", value: "Reflector+Bloom" }
       ]
     },
     {
