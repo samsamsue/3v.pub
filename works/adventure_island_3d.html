@@ -2457,10 +2457,10 @@
 
       if (gameState.mode === 'playing') updateGameplay(dt, t);
 
-      // Animate Sculpted Toy Hero (slight 3/4 turn toward camera shows rosy cheeks & glossy eyes!)
+      // Animate Sculpted Toy Hero (slight 3/4 turn toward +Z camera shows rosy cheeks & glossy eyes!)
       const h = hero.userData;
       hero.position.set(gameState.px, gameState.py + (gameState.hasSkate ? 0.16 : 0), 0);
-      hero.rotation.y = gameState.facing > 0 ? 0.34 : Math.PI - 0.34;
+      hero.rotation.y = gameState.facing > 0 ? -0.42 : Math.PI + 0.42;
       h.skate.visible = gameState.hasSkate;
       h.fairy.visible = gameState.fairyTimer > 0;
       if (h.fairy.visible) {
