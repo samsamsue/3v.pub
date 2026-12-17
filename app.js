@@ -22,6 +22,7 @@
     heroLocation: document.getElementById("hero-location"),
     liveClock: document.getElementById("live-clock"),
     statTotal: document.getElementById("stat-total"),
+    statCategories: document.getElementById("stat-categories"),
     visibleCount: document.getElementById("visible-count"),
     filterRail: document.getElementById("filter-rail"),
     filterIndicator: document.getElementById("filter-indicator"),
@@ -102,6 +103,7 @@
     if (dom.heroStatus) dom.heroStatus.textContent = site.statusText;
     if (dom.heroLocation) dom.heroLocation.textContent = site.location.toUpperCase();
     if (dom.statTotal) dom.statTotal.textContent = pad2(projects.length);
+    if (dom.statCategories) dom.statCategories.textContent = pad2(Math.max(0, categories.length - 1));
     if (dom.footerEmail) dom.footerEmail.textContent = site.email;
     if (dom.footerCopyright) {
       dom.footerCopyright.textContent = `© ${site.year} ${site.brand} · Craft in Black`;
@@ -548,7 +550,12 @@
       .join("");
 
     dom.modalLiveLink.href = project.liveUrl || "#";
+    const liveSpan = dom.modalLiveLink.querySelector("span");
+    if (liveSpan) liveSpan.textContent = project.liveLabel || "访问在线作品";
+
     dom.modalRepoLink.href = project.repoUrl || "#";
+    const repoSpan = dom.modalRepoLink.querySelector("span");
+    if (repoSpan) repoSpan.textContent = project.repoLabel || "查看项目源码 / 说明";
     dom.modalRepoLink.style.display = project.repoUrl ? "inline-flex" : "none";
 
     dom.modal.hidden = false;

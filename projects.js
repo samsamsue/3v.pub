@@ -27,10 +27,9 @@ window.PORTFOLIO_CONFIG = {
 
   categories: [
     { id: "all", label: "全部作品" },
-    { id: "webapp", label: "Web 应用" },
-    { id: "brand", label: "品牌官网" },
-    { id: "tool", label: "效率工具" },
-    { id: "lab", label: "交互实验" }
+    { id: "userscript", label: "油猴脚本" },
+    { id: "lab", label: "交互实验" },
+    { id: "tool", label: "效率工具" }
   ],
 
   projects: [
@@ -64,32 +63,34 @@ window.PORTFOLIO_CONFIG = {
       ]
     },
     {
-      id: "forma-atelier",
+      id: "wecom-forum-theme",
       index: "02",
-      title: "Forma Atelier",
-      subtitle: "建筑与工业设计事务所数字展厅",
-      category: "brand",
-      categoryLabel: "品牌官网",
+      title: "企业微信 5.x 论坛主题",
+      subtitle: "将 Linux.do、V2EX、掘金与知乎重构为企业微信 5.x 桌面端风格",
+      category: "userscript",
+      categoryLabel: "油猴脚本",
       year: "2026",
-      role: "创意指导 · 交互开发",
-      accent: "#FF5526",
+      role: "独立作者 · 主题样式架构",
+      accent: "#3B82F6",
       span: "tall",
       featured: true,
-      cover: "assets/work-forma.jpg",
-      liveUrl: "https://3v.pub/forma",
-      repoUrl: "https://github.com",
-      tags: ["Editorial Grid", "Smooth Scroll", "SVG Morph", "GSAP"],
+      cover: "assets/work-wecom.jpg",
+      liveUrl: "https://greasyfork.org/zh-CN/scripts/595716-linux-do-v2ex-%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E4%B8%BB%E9%A2%98",
+      liveLabel: "前往 GreasyFork 主页",
+      repoUrl: "https://update.greasyfork.org/scripts/595716/Linuxdo%20%20V2EX%20%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E4%B8%BB%E9%A2%98.user.js",
+      repoLabel: "直接安装 / 查看 .user.js",
+      tags: ["Tampermonkey", "Linux.do", "V2EX", "掘金 · 知乎"],
       summary:
-        "为先锋设计事务所打造的瑞士网格风格品牌官网。通过非对称画廊排版、柔和圆润的几何转场与极致克制的国际橙点缀，将建筑空间的静谧感与雕塑张力完整映射到数字屏幕之上。",
+        "面向中文开发者社区的沉浸式油猴主题脚本。一键将 Linux.do、V2EX、掘金与知乎界面重塑为企业微信 5.x 桌面端视觉风格，完整支持浅色、深色与跟随系统三种外观模式，同时原汁原味保留各站点原有交互功能。",
       highlights: [
-        "基于黄金比例构建的响应式不对称网格，自动适配 4K 与移动端",
-        "无缝页面过渡与图片惯性视差，全程保持轻盈克制的视觉节奏",
-        "支持一键切换「画册阅读」与「极速索引」双浏览模式"
+        "一套脚本同时适配 Linux.do、V2EX、掘金、知乎四大高频技术社区，视觉高度统一",
+        "支持浅色 / 深色 / 跟随系统主题无缝切换，兼顾摸鱼伪装度与长文阅读舒适度",
+        "持续高频迭代至 v0.8.117，非侵入式 DOM 适配，完整保留原站发帖、点赞与快捷键交互"
       ],
       metrics: [
-        { label: "Lighthouse", value: "100" },
-        { label: "停留时长", value: "+145%" },
-        { label: "设计荣誉", value: "FWA / SOTD" }
+        { label: "适配站点", value: "4 大社区" },
+        { label: "当前版本", value: "v0.8.117" },
+        { label: "累计安装", value: "227+" }
       ]
     },
     {
