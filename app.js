@@ -197,8 +197,9 @@
   function buildMediaMarkup(project, isModal = false) {
     const platformDock = buildPlatformDock(project.platforms);
     if (project.cover) {
+      const posStyle = !isModal && project.coverPosition ? ` style="object-position:${escapeHtml(project.coverPosition)}"` : "";
       return `
-        <img class="work-cover-img" src="${escapeHtml(project.cover)}" alt="${escapeHtml(project.title)} 作品预览" loading="${isModal ? "eager" : "lazy"}" />
+        <img class="work-cover-img"${posStyle} src="${escapeHtml(project.cover)}" alt="${escapeHtml(project.title)} 作品预览" loading="${isModal ? "eager" : "lazy"}" />
         ${platformDock}
       `;
     }

@@ -75,6 +75,7 @@ window.PORTFOLIO_CONFIG = {
       span: "tall",
       featured: true,
       cover: "assets/work-wecom.jpg",
+      coverPosition: "22% center",
       platforms: [
         { id: "linuxdo", label: "Linux.do" },
         { id: "v2ex", label: "V2EX" },
