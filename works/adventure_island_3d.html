@@ -3,26 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>3D 冒险岛 · 暗黑微缩手办版 (Adventure Island 3D)</title>
+  <title>3D 冒险岛 · 封面级微缩手办版 (Adventure Island 3D)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #0c101a;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1.2px, transparent 1.2px);
-      background-size: 26px 26px;
+      background-color: #0e121c;
       font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
       color: #f4f5f8;
       user-select: none;
       -webkit-user-select: none;
       touch-action: none;
-      transition: background-color 0.55s ease;
-    }
-    body.theme-day {
-      background-color: #bfe9f0;
-      background-image: radial-gradient(rgba(20, 75, 92, 0.11) 1.2px, transparent 1.2px);
     }
 
     #game-canvas {
@@ -31,6 +24,19 @@
       width: 100%;
       height: 100%;
       display: block;
+    }
+
+    /* Subtle radial studio vignette framing the floating miniature diorama */
+    .studio-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      background: radial-gradient(ellipse at 50% 50%, transparent 48%, rgba(4, 6, 12, 0.56) 100%);
+      transition: opacity 0.45s ease;
+    }
+    body.theme-day .studio-vignette {
+      opacity: 0.16;
     }
 
     /* Top Floating Obsidian Pebble HUD */
@@ -154,7 +160,7 @@
       overflow: hidden;
       pointer-events: none;
     }
-    .stage-progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #32c9b8, #d2ff4d); transition: width 0.12s linear; }
+    .stage-progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #42b8a8, #d2ff4d); transition: width 0.12s linear; }
 
     .game-toast {
       position: fixed;
@@ -184,22 +190,22 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(6, 8, 14, 0.52);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(6, 8, 14, 0.44);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
       transition: opacity 0.3s ease;
     }
     .overlay.hidden { opacity: 0; pointer-events: none; }
     .modal-card {
       width: 100%;
-      max-width: 510px;
-      padding: 32px 32px 28px;
+      max-width: 500px;
+      padding: 30px 30px 26px;
       border-radius: 32px;
-      background: rgba(15, 17, 24, 0.94);
+      background: rgba(15, 18, 26, 0.93);
       border: 1px solid rgba(255, 255, 255, 0.14);
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 17px;
     }
     .modal-eyebrow {
       display: inline-flex;
@@ -215,7 +221,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
     }
-    .modal-title { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.18; color: #f6f7fa; }
+    .modal-title { font-size: 29px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.18; color: #f6f7fa; }
     .modal-desc { font-size: 14px; line-height: 1.7; color: #9ba2b4; }
     .key-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .key-box {
@@ -323,6 +329,7 @@
 </head>
 <body>
   <canvas id="game-canvas"></canvas>
+  <div class="studio-vignette" aria-hidden="true"></div>
 
   <!-- Top Obsidian Pebble HUD -->
   <header class="hud-top">
@@ -342,7 +349,7 @@
     <div class="hud-cluster">
       <div class="gear-badges">
         <span class="gear-pill" id="gear-axe">石斧</span>
-        <span class="gear-pill" id="gear-skate">滑板</span>
+        <span class="gear-pill is-on" id="gear-skate">滑板</span>
         <span class="gear-pill" id="gear-fairy">护盾</span>
       </div>
       <button class="hud-btn" id="btn-theme" title="切换暗黑夜岛 / 热带白天">夜岛</button>
@@ -359,10 +366,10 @@
 
   <div class="overlay" id="overlay">
     <div class="modal-card">
-      <span class="modal-eyebrow" id="modal-eyebrow">FC 经典重制 · 3D 微缩手办版</span>
+      <span class="modal-eyebrow" id="modal-eyebrow">FC 经典重制 · 封面级 3D 手办微缩盒</span>
       <h1 class="modal-title" id="modal-title">暗黑微缩 · 冒险岛 3D</h1>
       <p class="modal-desc" id="modal-desc">
-        致敬小霸王经典《高桥名人之冒险岛》。在浮空圆润 3D 雕塑岛块与晶莹海水间疾驰，吃发光水果续命，敲开斑点恐龙蛋获取石斧、霓虹滑板与护盾精灵，闯过三大主题海岛！
+        致敬小霸王经典《高桥名人之冒险岛》。在被玻璃果冻海面包裹的圆润浮空微缩岛块间疾驰，踩上酸柠绿发光滑板、吃水果续命、砸斑点恐龙蛋拿石斧与护盾，闯过三大主题海岛！
       </p>
 
       <div class="stage-select-row" id="stage-select-row">
@@ -372,7 +379,7 @@
       </div>
 
       <div class="key-grid">
-        <div class="key-box"><kbd>A / D / ← →</kbd><span>左右奔跑</span></div>
+        <div class="key-box"><kbd>A / D / ← →</kbd><span>左右奔跑 / 控速</span></div>
         <div class="key-box"><kbd>W / Space / ↑</kbd><span>跳跃 (长按跳高)</span></div>
         <div class="key-box"><kbd>J / K / Z</kbd><span>投掷石斧 · 砸蛋</span></div>
       </div>
@@ -389,7 +396,7 @@
       <button class="pad-btn" id="pad-left" aria-label="向左">◀</button>
       <button class="pad-btn" id="pad-right" aria-label="向右">▶</button>
     </div>
-    <div class="kbd-hint"><b>A / D</b> 移动 · <b>Space</b> 跳跃 · <b>J</b> 扔石斧 · 砸斑点蛋拿<b>石斧 / 滑板 / 精灵</b></div>
+    <div class="kbd-hint"><b>A / D</b> 控速移动 · <b>Space</b> 跳跃 · <b>J</b> 扔石斧 · 砸蛋拿<b>石斧 / 滑板 / 精灵</b></div>
     <div class="touch-pad">
       <button class="pad-btn pad-btn--axe" id="pad-axe" aria-label="扔石斧">石斧</button>
       <button class="pad-btn pad-btn--accent" id="pad-jump" aria-label="跳跃">跳跃</button>
@@ -477,8 +484,8 @@
         this.bgmTimer = setInterval(() => {
           if (!this.enabled || !this.bgmOn || gameState.mode !== 'playing') return;
           const idx = this.step % melody.length;
-          if (melody[idx] > 0) this.tone(melody[idx], 0.11, 'square', 0.025);
-          if (bass[idx] > 0) this.tone(bass[idx], 0.13, 'triangle', 0.04);
+          if (melody[idx] > 0) this.tone(melody[idx], 0.11, 'square', 0.024);
+          if (bass[idx] > 0) this.tone(bass[idx], 0.13, 'triangle', 0.038);
           this.step++;
         }, 165);
       }
@@ -489,29 +496,28 @@
     const sfx = new RetroAudio();
 
     // =========================================================================
-    // 2. STUDIO RENDERER, PMREM SOFTBOX ENVIRONMENT & BLOOM POST-PROCESSING
+    // 2. BLENDER-STUDIO RENDERER, TELEPHOTO ISOMETRIC CAMERA & SOFT BLOOM
     // =========================================================================
     const canvas = document.getElementById('game-canvas');
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 0.98;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2('#0c101a', 0.0085);
 
-    // Studio Softbox Environment Reflection Map (gives vinyl toy sheen & crystal water highlights!)
+    // Velvety Studio Softbox Environment (controlled low intensity prevents washed-out highlights!)
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
     scene.environment = envRT.texture;
-    scene.environmentIntensity = 0.48;
+    scene.environmentIntensity = 0.28;
     pmrem.dispose();
 
-    // Crisp Dark & Day Micro-Dot Grid Background Textures (visible cleanly through EffectComposer!)
+    // Signature Dark Obsidian Micro-Dot Grid Background (matching cover pixel-for-pixel!)
     function makeDotBgTexture(bgHex, dotRgba) {
       const c = document.createElement('canvas');
       c.width = 512; c.height = 512;
@@ -519,11 +525,11 @@
       ctx.fillStyle = bgHex;
       ctx.fillRect(0, 0, 512, 512);
       ctx.fillStyle = dotRgba;
-      const step = 24;
-      for (let y = 12; y < 512; y += step) {
-        for (let x = 12; x < 512; x += step) {
+      const step = 22;
+      for (let y = 11; y < 512; y += step) {
+        for (let x = 11; x < 512; x += step) {
           ctx.beginPath();
-          ctx.arc(x, y, 1.35, 0, Math.PI * 2);
+          ctx.arc(x, y, 1.3, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -531,25 +537,26 @@
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.wrapS = THREE.RepeatWrapping;
       tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(3.2, 2.0);
+      tex.repeat.set(3.4, 2.1);
       return tex;
     }
     const bgTexNight = [
-      makeDotBgTexture('#0c101a', 'rgba(185, 204, 240, 0.16)'),
-      makeDotBgTexture('#100d1e', 'rgba(195, 185, 245, 0.16)'),
-      makeDotBgTexture('#130b12', 'rgba(245, 185, 175, 0.15)')
+      makeDotBgTexture('#0e121c', 'rgba(175, 194, 232, 0.17)'),
+      makeDotBgTexture('#110e1f', 'rgba(190, 180, 240, 0.17)'),
+      makeDotBgTexture('#140b12', 'rgba(235, 180, 170, 0.16)')
     ];
     const bgTexDay = [
-      makeDotBgTexture('#bfe9f0', 'rgba(24, 92, 108, 0.13)'),
-      makeDotBgTexture('#d8cef0', 'rgba(72, 58, 128, 0.12)'),
-      makeDotBgTexture('#f0cbbd', 'rgba(130, 62, 48, 0.12)')
+      makeDotBgTexture('#c6ebf0', 'rgba(28, 92, 108, 0.13)'),
+      makeDotBgTexture('#ddd3f2', 'rgba(72, 58, 128, 0.12)'),
+      makeDotBgTexture('#f2d0c2', 'rgba(130, 62, 48, 0.12)')
     ];
     scene.background = bgTexNight[0];
 
-    const camera = new THREE.PerspectiveCamera(31, window.innerWidth / window.innerHeight, 0.1, 150);
-    camera.position.set(1.2, 7.2, 16.2);
+    // TELEPHOTO LOW-FOV 3/4 ISOMETRIC CAMERA (FOV 21 deg eliminates wide-angle distortion!)
+    const camera = new THREE.PerspectiveCamera(21, window.innerWidth / window.innerHeight, 1, 200);
+    camera.position.set(-7.5, 15.8, 22.8);
 
-    // Post-Processing Composer (Bloom tuned gently for torches, neon skateboard, fruits & water!)
+    // Post-processing: crisp subtle bloom ONLY on flames, golden fruit & neon skateboard rim
     const renderTarget = new THREE.WebGLRenderTarget(window.innerWidth, window.innerHeight, {
       samples: 4,
       type: THREE.HalfFloatType
@@ -558,40 +565,49 @@
     composer.addPass(new RenderPass(scene, camera));
     const bloomPass = new UnrealBloomPass(
       new THREE.Vector2(window.innerWidth, window.innerHeight),
-      0.26,  // refined vinyl-studio bloom strength
-      0.52,  // soft spread radius
-      0.90   // only true emissive highlights bloom
+      0.24,  // silky subtle studio bloom
+      0.48,  // soft glow radius
+      0.88   // keeps clay whites & grass crisp, never blown out
     );
     composer.addPass(bloomPass);
     composer.addPass(new OutputPass());
 
-    // 3-Point Toy Studio Lighting Rig
-    const hemiLight = new THREE.HemisphereLight('#85a6e8', '#2c2228', 0.85);
+    // Restrained Cycles-inspired 3-Point Studio Lighting
+    const hemiLight = new THREE.HemisphereLight('#84a4dc', '#332422', 0.68);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight('#ffebd0', 1.75);
-    keyLight.position.set(12, 24, 15);
+    const keyLight = new THREE.DirectionalLight('#ffebd2', 1.38);
+    keyLight.position.set(14, 26, 16);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
-    keyLight.shadow.camera.near = 2;
-    keyLight.shadow.camera.far = 70;
-    keyLight.shadow.camera.left = -26;
-    keyLight.shadow.camera.right = 26;
+    keyLight.shadow.camera.near = 4;
+    keyLight.shadow.camera.far = 75;
+    keyLight.shadow.camera.left = -22;
+    keyLight.shadow.camera.right = 22;
     keyLight.shadow.camera.top = 18;
     keyLight.shadow.camera.bottom = -16;
     keyLight.shadow.bias = -0.0004;
-    keyLight.shadow.normalBias = 0.02;
+    keyLight.shadow.normalBias = 0.025;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight('#64e4ff', 0.82);
-    rimLight.position.set(-12, 11, -14);
+    // Cool turquoise studio rim light from rear-left (catches grass bevels & crystal water edge!)
+    const rimLight = new THREE.DirectionalLight('#62d8f0', 0.68);
+    rimLight.position.set(-14, 12, -16);
     scene.add(rimLight);
 
-    const heroLight = new THREE.PointLight('#ffe0a8', 1.85, 11, 1.6);
-    scene.add(heroLight);
+    // Dynamic local pool of warm Torch PointLights (assigned to nearest 2 torches -> real warm grass spill!)
+    const torchLights = [
+      new THREE.PointLight('#ff9234', 4.6, 6.2, 1.85),
+      new THREE.PointLight('#ff9234', 4.6, 6.2, 1.85)
+    ];
+    torchLights.forEach(l => scene.add(l));
+
+    // Real acid-lime underglow light under the skateboard (paints grass green right beneath the hero!)
+    const skateGlowLight = new THREE.PointLight('#c8ff3d', 2.4, 3.6, 1.8);
+    scene.add(skateGlowLight);
 
     // =========================================================================
-    // 3. PROCEDURAL CANVAS TEXTURE STUDIO (GRASS PATH, BARK, EGG, SNAIL, FRUIT)
+    // 3. PROCEDURAL CLAY TEXTURES & CONTACT SHADOW (AO) DECAL SYSTEM
     // =========================================================================
     function makeTex(w, h, fn, repeat = null) {
       const c = document.createElement('canvas');
@@ -608,147 +624,128 @@
       return tex;
     }
 
-    // Lush stylized grass top with winding lighter mint trail & subtle organic clover speckles!
-    function makeGrassTexture(baseHex, pathHex, accentHex) {
-      return makeTex(512, 512, (ctx, w, h) => {
-        ctx.fillStyle = baseHex;
-        ctx.fillRect(0, 0, w, h);
-
-        // Soft organic mossy tone patches
-        for (let i = 0; i < 42; i++) {
-          const x = Math.random() * w, y = Math.random() * h;
-          const r = 24 + Math.random() * 58;
-          const g = ctx.createRadialGradient(x, y, 2, x, y, r);
-          g.addColorStop(0, accentHex);
-          g.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.globalAlpha = 0.22;
-          ctx.fillStyle = g;
-          ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-
-        // Signature smooth winding trail across the top of the diorama island (just like cover!)
-        ctx.strokeStyle = pathHex;
-        ctx.lineWidth = 76;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(-20, h * 0.54);
-        ctx.bezierCurveTo(w * 0.28, h * 0.36, w * 0.68, h * 0.72, w + 20, h * 0.54);
-        ctx.stroke();
-
-        // Crisp subtle darker edge stroke framing the winding path
-        ctx.strokeStyle = 'rgba(0,0,0,0.09)';
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(-20, h * 0.54 - 38);
-        ctx.bezierCurveTo(w * 0.28, h * 0.36 - 38, w * 0.68, h * 0.72 - 38, w + 20, h * 0.54 - 38);
-        ctx.stroke();
-
-        // Delicate tiny grass blades & pebble dots
-        for (let i = 0; i < 240; i++) {
-          ctx.fillStyle = i % 3 === 0 ? 'rgba(255,255,255,0.09)' : 'rgba(10,35,24,0.12)';
-          ctx.beginPath();
-          ctx.arc(Math.random() * w, Math.random() * h, 1.5 + Math.random() * 2.5, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }, [1, 1]);
+    // Soft radial Contact AO Shadow texture (grounds every toy prop onto the clay grass!)
+    const aoTex = makeTex(128, 128, (ctx, w, h) => {
+      const g = ctx.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2);
+      g.addColorStop(0.0, 'rgba(8, 18, 14, 0.62)');
+      g.addColorStop(0.55, 'rgba(8, 18, 14, 0.28)');
+      g.addColorStop(1.0, 'rgba(8, 18, 14, 0.0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    });
+    const aoMat = new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, depthWrite: false });
+    function addContactShadow(parent, rx, rz, x = 0, y = 0.015, z = 0) {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(rx * 2, rz * 2), aoMat);
+      m.rotation.x = -Math.PI / 2;
+      m.position.set(x, y, z);
+      parent.add(m);
+      return m;
     }
 
-    // Warm layered terracotta / sedimentary rock texture for island cross-sections
-    function makeTerracottaTexture(topCol, midCol, botCol) {
+    // Acid-lime neon underglow decal right beneath the skateboard
+    const limeGlowTex = makeTex(128, 128, (ctx, w, h) => {
+      const g = ctx.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2);
+      g.addColorStop(0.0, 'rgba(210, 255, 77, 0.72)');
+      g.addColorStop(0.55, 'rgba(180, 255, 64, 0.24)');
+      g.addColorStop(1.0, 'rgba(180, 255, 64, 0.0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    });
+    const skateGlowDecalMat = new THREE.MeshBasicMaterial({
+      map: limeGlowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+    });
+
+    // Subtle soft glow halo sprite (for torch tip & banana)
+    const softGlowTex = makeTex(128, 128, (ctx, w, h) => {
+      const g = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+      g.addColorStop(0.0, 'rgba(255, 232, 168, 0.95)');
+      g.addColorStop(0.38, 'rgba(255, 178, 72, 0.35)');
+      g.addColorStop(1.0, 'rgba(255, 140, 40, 0.0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    });
+    function addSoftGlow(parent, color, x, y, z, s, opacity = 0.35) {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: softGlowTex, color, transparent: true, opacity,
+        blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      sp.position.set(x, y, z);
+      sp.scale.set(s, s, 1);
+      parent.add(sp);
+      return sp;
+    }
+
+    // Cover-matched warm terracotta rock plinth texture (rich clay warmth + subtle wavy strata)
+    function makeClayPlinthTex(topC, midC, botC) {
       return makeTex(256, 256, (ctx, w, h) => {
         const g = ctx.createLinearGradient(0, 0, 0, h);
-        g.addColorStop(0.0, topCol);
-        g.addColorStop(0.45, midCol);
-        g.addColorStop(1.0, botCol);
+        g.addColorStop(0.0, topC);
+        g.addColorStop(0.5, midC);
+        g.addColorStop(1.0, botC);
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, w, h);
-        // Subtle wavy strata lines
-        for (let y = 26; y < h; y += 34) {
-          ctx.strokeStyle = 'rgba(255, 228, 195, 0.12)';
-          ctx.lineWidth = 4;
+        for (let y = 32; y < h; y += 44) {
+          ctx.strokeStyle = 'rgba(255, 224, 192, 0.11)';
+          ctx.lineWidth = 6;
           ctx.beginPath();
           ctx.moveTo(0, y);
-          ctx.bezierCurveTo(w * 0.33, y + 8, w * 0.66, y - 8, w, y);
+          ctx.bezierCurveTo(w * 0.35, y + 10, w * 0.65, y - 10, w, y);
           ctx.stroke();
-        }
-        for (let i = 0; i < 160; i++) {
-          ctx.fillStyle = i % 2 === 0 ? 'rgba(0,0,0,0.08)' : 'rgba(255,240,210,0.07)';
-          ctx.beginPath();
-          ctx.arc(Math.random() * w, Math.random() * h, 2 + Math.random() * 4, 0, Math.PI * 2);
-          ctx.fill();
         }
       });
     }
 
-    // Palm bark ringed texture
-    const palmBarkTex = makeTex(128, 256, (ctx, w, h) => {
-      ctx.fillStyle = '#9c6239';
-      ctx.fillRect(0, 0, w, h);
-      for (let y = 0; y < h; y += 22) {
-        ctx.fillStyle = '#7d4a26';
-        ctx.fillRect(0, y, w, 7);
-        ctx.fillStyle = 'rgba(255, 210, 165, 0.16)';
-        ctx.fillRect(0, y + 7, w, 4);
-      }
-    }, [1, 2]);
-
-    // Spotted dinosaur egg smooth organic texture
-    function makeEggTexture(spotColor) {
+    // Cover-matched soft cream & warm brown spotted dinosaur egg texture
+    function makeCoverEggTex(spotHex) {
       return makeTex(256, 256, (ctx, w, h) => {
         const g = ctx.createLinearGradient(0, 0, 0, h);
-        g.addColorStop(0, '#fffbf0');
-        g.addColorStop(1, '#e8dcc2');
+        g.addColorStop(0.0, '#f3ebd8');
+        g.addColorStop(0.65, '#dfd0b4');
+        g.addColorStop(1.0, '#c4b08e');
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, w, h);
         const spots = [
-          [46, 62, 16, 13], [118, 48, 22, 18], [198, 72, 18, 15],
-          [72, 138, 26, 21], [156, 124, 15, 13], [220, 156, 20, 17],
-          [38, 198, 19, 15], [128, 204, 24, 18], [196, 214, 14, 12]
+          [42, 68, 17, 13], [118, 52, 21, 16], [198, 76, 16, 13],
+          [72, 134, 24, 19], [156, 122, 14, 11], [218, 152, 18, 15],
+          [44, 192, 17, 14], [128, 200, 22, 17], [196, 212, 13, 11]
         ];
-        ctx.fillStyle = spotColor;
+        ctx.fillStyle = spotHex;
         spots.forEach(([sx, sy, rx, ry]) => {
           ctx.beginPath();
-          ctx.ellipse(sx, sy, rx, ry, 0.3, 0, Math.PI * 2);
+          ctx.ellipse(sx, sy, rx, ry, 0.25, 0, Math.PI * 2);
           ctx.fill();
         });
       });
     }
 
-    // Coiled spiral snail shell texture
+    // Spiral snail shell, pineapple & melon textures
     const snailShellTex = makeTex(256, 256, (ctx, w, h) => {
-      ctx.fillStyle = '#eb7238';
+      ctx.fillStyle = '#dc6b38';
       ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = '#ffd69e';
+      ctx.strokeStyle = '#f8d49c';
       ctx.lineWidth = 10;
       ctx.beginPath();
       for (let t = 0; t < 38; t++) {
-        const a = t * 0.45;
-        const r = 4 + t * 2.8;
-        const x = w / 2 + Math.cos(a) * r;
-        const y = h / 2 + Math.sin(a) * r;
+        const a = t * 0.45, r = 4 + t * 2.8;
+        const x = w / 2 + Math.cos(a) * r, y = h / 2 + Math.sin(a) * r;
         if (t === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.stroke();
     });
-
-    // Cross-hatched golden pineapple texture
     const pineappleTex = makeTex(128, 128, (ctx, w, h) => {
-      ctx.fillStyle = '#ffaa2b';
+      ctx.fillStyle = '#f0a02c';
       ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = '#cf6f12';
+      ctx.strokeStyle = '#bc6412';
       ctx.lineWidth = 3;
       for (let i = -128; i < 256; i += 22) {
         ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + 128, 128); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(i + 128, 0); ctx.lineTo(i, 128); ctx.stroke();
       }
     });
-
-    // Striped glossy watermelon texture
     const melonTex = makeTex(256, 128, (ctx, w, h) => {
-      ctx.fillStyle = '#4ad884';
+      ctx.fillStyle = '#48c87e';
       ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = '#1b7a4a';
+      ctx.fillStyle = '#1e7448';
       for (let x = 0; x < w; x += 32) {
         ctx.beginPath();
         ctx.moveTo(x, 0); ctx.lineTo(x + 12, 0);
@@ -758,75 +755,58 @@
       }
     });
 
-    // Soft additive halo sprite texture for torches & glowing fruits
-    const glowTex = makeTex(128, 128, (ctx, w, h) => {
-      const g = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
-      g.addColorStop(0, 'rgba(255, 236, 180, 1)');
-      g.addColorStop(0.35, 'rgba(255, 192, 96, 0.45)');
-      g.addColorStop(1, 'rgba(255, 150, 60, 0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, w, h);
-    });
-
-    function addHalo(parent, color, x, y, z, s, opacity = 0.55) {
-      const sp = new THREE.Sprite(new THREE.SpriteMaterial({
-        map: glowTex, color, transparent: true, opacity,
-        blending: THREE.AdditiveBlending, depthWrite: false
-      }));
-      sp.position.set(x, y, z);
-      sp.scale.set(s, s, 1);
-      parent.add(sp);
-      return sp;
-    }
-
-    // Shared Vinyl-Toy PBR Materials
+    // Cover-Matched Matte Clay & Vinyl-Toy PBR Palette (restrained, velvety, zero blow-out!)
     const MAT = {
-      skin:       new THREE.MeshStandardMaterial({ color: '#f6c29b', roughness: 0.44, metalness: 0.02 }),
-      cheek:      new THREE.MeshStandardMaterial({ color: '#f28b7d', roughness: 0.5 }),
-      hair:       new THREE.MeshStandardMaterial({ color: '#45281c', roughness: 0.65 }),
-      capWhite:   new THREE.MeshStandardMaterial({ color: '#f8f9fc', roughness: 0.32 }),
-      capOrange:  new THREE.MeshStandardMaterial({ color: '#f0672f', roughness: 0.34 }),
-      shirtWhite: new THREE.MeshStandardMaterial({ color: '#f4f6fa', roughness: 0.42 }),
-      shortsBlue: new THREE.MeshStandardMaterial({ color: '#3b6ea5', roughness: 0.55 }),
-      shoeWhite:  new THREE.MeshStandardMaterial({ color: '#f5f5f7', roughness: 0.35 }),
-      shoeAccent: new THREE.MeshStandardMaterial({ color: '#e86832', roughness: 0.35 }),
-      eye:        new THREE.MeshStandardMaterial({ color: '#141720', roughness: 0.12, metalness: 0.1 }),
+      skin:       new THREE.MeshStandardMaterial({ color: '#ecae86', roughness: 0.50 }),
+      cheek:      new THREE.MeshStandardMaterial({ color: '#e67e70', roughness: 0.52 }),
+      hair:       new THREE.MeshStandardMaterial({ color: '#422518', roughness: 0.68 }),
+      capWhite:   new THREE.MeshStandardMaterial({ color: '#e6e8ef', roughness: 0.38 }),
+      capOrange:  new THREE.MeshStandardMaterial({ color: '#e0622c', roughness: 0.38 }),
+      shirtWhite: new THREE.MeshStandardMaterial({ color: '#dfe3ec', roughness: 0.48 }),
+      shortsBlue: new THREE.MeshStandardMaterial({ color: '#446b94', roughness: 0.56 }),
+      shoeWhite:  new THREE.MeshStandardMaterial({ color: '#dfe3ea', roughness: 0.40 }),
+      shoeAccent: new THREE.MeshStandardMaterial({ color: '#e0622c', roughness: 0.40 }),
+      eye:        new THREE.MeshStandardMaterial({ color: '#141720', roughness: 0.14 }),
       eyeShine:   new THREE.MeshBasicMaterial({ color: '#ffffff' }),
-      axeStone:   new THREE.MeshStandardMaterial({ color: '#dce4f0', roughness: 0.28, metalness: 0.3 }),
-      wood:       new THREE.MeshStandardMaterial({ map: palmBarkTex, roughness: 0.68 }),
-      rope:       new THREE.MeshStandardMaterial({ color: '#d8b474', roughness: 0.8 }),
-      palmLeaf:   new THREE.MeshStandardMaterial({ color: '#2b9c6c', roughness: 0.42, side: THREE.DoubleSide }),
-      palmLeaf2:  new THREE.MeshStandardMaterial({ color: '#3fb87e', roughness: 0.42, side: THREE.DoubleSide }),
-      flowerW:    new THREE.MeshStandardMaterial({ color: '#fff8ec', roughness: 0.35 }),
-      flowerC:    new THREE.MeshStandardMaterial({ color: '#ff7b6b', roughness: 0.35 }),
-      flowerY:    new THREE.MeshStandardMaterial({ color: '#ffd859', roughness: 0.35 }),
-      stone:      new THREE.MeshStandardMaterial({ color: '#798399', roughness: 0.62 }),
-      stoneDark:  new THREE.MeshStandardMaterial({ color: '#3f475c', roughness: 0.72 }),
-      totemGold:  new THREE.MeshStandardMaterial({ color: '#f7c44f', emissive: '#e08e1c', emissiveIntensity: 0.75, roughness: 0.25, metalness: 0.3 }),
-      skateTop:   new THREE.MeshStandardMaterial({ color: '#1e2430', roughness: 0.75 }),
-      skateNeon:  new THREE.MeshStandardMaterial({ color: '#d2ff4d', emissive: '#a4e615', emissiveIntensity: 1.45, roughness: 0.2 }),
-      skateWheel: new THREE.MeshStandardMaterial({ color: '#ff643c', emissive: '#a8280e', emissiveIntensity: 0.3, roughness: 0.3 }),
-      eggAxe:     new THREE.MeshStandardMaterial({ map: makeEggTexture('#d2a46c'), roughness: 0.28 }),
-      eggSkate:   new THREE.MeshStandardMaterial({ map: makeEggTexture('#e86d42'), roughness: 0.28 }),
-      eggFairy:   new THREE.MeshStandardMaterial({ map: makeEggTexture('#35b59b'), roughness: 0.28 }),
-      snailShell: new THREE.MeshStandardMaterial({ map: snailShellTex, roughness: 0.32 }),
-      snailBody:  new THREE.MeshStandardMaterial({ color: '#f2dba2', roughness: 0.45 }),
-      crowBody:   new THREE.MeshStandardMaterial({ color: '#4c3e78', roughness: 0.42 }),
-      crowBeak:   new THREE.MeshStandardMaterial({ color: '#ffb838', roughness: 0.32 }),
-      fireOuter:  new THREE.MeshStandardMaterial({ color: '#ff6624', emissive: '#ff4810', emissiveIntensity: 1.9, roughness: 0.25 }),
-      fireInner:  new THREE.MeshStandardMaterial({ color: '#fff08a', emissive: '#ffc938', emissiveIntensity: 2.2, roughness: 0.2 }),
-      springPad:  new THREE.MeshStandardMaterial({ color: '#d2ff4d', emissive: '#9ad61d', emissiveIntensity: 0.75, roughness: 0.25 }),
-      banana:     new THREE.MeshStandardMaterial({ color: '#ffe34f', emissive: '#d69c0c', emissiveIntensity: 0.65, roughness: 0.26 }),
+      axeStone:   new THREE.MeshStandardMaterial({ color: '#cfd8e6', roughness: 0.32, metalness: 0.25 }),
+      barkLight:  new THREE.MeshStandardMaterial({ color: '#9c623d', roughness: 0.68 }),
+      barkDark:   new THREE.MeshStandardMaterial({ color: '#7d4b2c', roughness: 0.72 }),
+      rope:       new THREE.MeshStandardMaterial({ color: '#cfa96e', roughness: 0.78 }),
+      palmLeaf:   new THREE.MeshStandardMaterial({ color: '#399e68', roughness: 0.48, side: THREE.DoubleSide }),
+      palmLeaf2:  new THREE.MeshStandardMaterial({ color: '#4ab377', roughness: 0.48, side: THREE.DoubleSide }),
+      flowerW:    new THREE.MeshStandardMaterial({ color: '#f0eadc', roughness: 0.42 }),
+      flowerC:    new THREE.MeshStandardMaterial({ color: '#eb7462', roughness: 0.42 }),
+      flowerY:    new THREE.MeshStandardMaterial({ color: '#f2c84e', roughness: 0.42 }),
+      stone:      new THREE.MeshStandardMaterial({ color: '#757f94', roughness: 0.66 }),
+      stoneDark:  new THREE.MeshStandardMaterial({ color: '#3d4559', roughness: 0.75 }),
+      totemGold:  new THREE.MeshStandardMaterial({ color: '#ebb646', emissive: '#c87c16', emissiveIntensity: 0.75, roughness: 0.28, metalness: 0.25 }),
+      skateTop:   new THREE.MeshStandardMaterial({ color: '#1c232d', roughness: 0.78 }),
+      skateNeon:  new THREE.MeshStandardMaterial({ color: '#d2ff4d', emissive: '#9ee014', emissiveIntensity: 1.15, roughness: 0.22 }),
+      skateWheel: new THREE.MeshStandardMaterial({ color: '#ff643c', roughness: 0.35 }),
+      eggAxe:     new THREE.MeshStandardMaterial({ map: makeCoverEggTex('#b68b5a'), roughness: 0.36 }),
+      eggSkate:   new THREE.MeshStandardMaterial({ map: makeCoverEggTex('#d46c42'), roughness: 0.36 }),
+      eggFairy:   new THREE.MeshStandardMaterial({ map: makeCoverEggTex('#38a38d'), roughness: 0.36 }),
+      snailShell: new THREE.MeshStandardMaterial({ map: snailShellTex, roughness: 0.36 }),
+      snailBody:  new THREE.MeshStandardMaterial({ color: '#e6ce96', roughness: 0.48 }),
+      crowBody:   new THREE.MeshStandardMaterial({ color: '#4a3d72', roughness: 0.46 }),
+      crowBeak:   new THREE.MeshStandardMaterial({ color: '#f2ae34', roughness: 0.36 }),
+      fireOuter:  new THREE.MeshStandardMaterial({ color: '#ff7028', emissive: '#ff5212', emissiveIntensity: 2.1, roughness: 0.2 }),
+      fireInner:  new THREE.MeshStandardMaterial({ color: '#fff39e', emissive: '#ffcf40', emissiveIntensity: 2.5, roughness: 0.15 }),
+      springPad:  new THREE.MeshStandardMaterial({ color: '#d2ff4d', emissive: '#9ad61d', emissiveIntensity: 0.75, roughness: 0.28 }),
+      banana:     new THREE.MeshStandardMaterial({ color: '#ffd942', emissive: '#d6980c', emissiveIntensity: 0.65, roughness: 0.28 }),
       bananaTip:  new THREE.MeshStandardMaterial({ color: '#6b4222', roughness: 0.7 }),
-      apple:      new THREE.MeshStandardMaterial({ color: '#ff4e4e', emissive: '#b81a1a', emissiveIntensity: 0.55, roughness: 0.22 }),
-      pineapple:  new THREE.MeshStandardMaterial({ map: pineappleTex, emissive: '#a85208', emissiveIntensity: 0.42, roughness: 0.32 }),
-      melon:      new THREE.MeshStandardMaterial({ map: melonTex, emissive: '#146b38', emissiveIntensity: 0.4, roughness: 0.26 }),
-      fairy:      new THREE.MeshStandardMaterial({ color: '#8af2ff', emissive: '#3cdbff', emissiveIntensity: 2.0, roughness: 0.15 })
+      apple:      new THREE.MeshStandardMaterial({ color: '#eb4b4b', emissive: '#a61818', emissiveIntensity: 0.45, roughness: 0.26 }),
+      pineapple:  new THREE.MeshStandardMaterial({ map: pineappleTex, emissive: '#9a4a0a', emissiveIntensity: 0.38, roughness: 0.35 }),
+      melon:      new THREE.MeshStandardMaterial({ map: melonTex, emissive: '#146234', emissiveIntensity: 0.35, roughness: 0.30 }),
+      fairy:      new THREE.MeshStandardMaterial({ color: '#8af2ff', emissive: '#3cdbff', emissiveIntensity: 2.1, roughness: 0.15 })
     };
 
-    // Smoothly beveled rounded diorama island block generator
-    function makeRoundedBlock(w, h, d, radius, mat) {
-      const r = Math.min(radius, w * 0.45, d * 0.45);
+    // =========================================================================
+    // 4. COVER-GRADE SCULPTED DIORAMA ISLAND BUILDER
+    //    (Puffy Clay Grass with 3D Indented Winding Path + Glass Jelly-Water Collar + Warm Terracotta Base!)
+    // =========================================================================
+    function makeRoundedBoxGeo(w, h, d, radius, bevel = 0.14) {
+      const r = Math.min(radius, w * 0.46, d * 0.46);
       const shape = new THREE.Shape();
       const hw = w / 2, hd = d / 2;
       shape.moveTo(-hw + r, -hd);
@@ -840,45 +820,119 @@
       shape.quadraticCurveTo(-hw, -hd, -hw + r, -hd);
 
       const geo = new THREE.ExtrudeGeometry(shape, {
-        depth: Math.max(0.06, h - 0.18),
+        depth: Math.max(0.06, h - bevel * 2),
         bevelEnabled: true,
-        bevelThickness: 0.11,
-        bevelSize: 0.11,
-        bevelSegments: 4
+        bevelThickness: bevel,
+        bevelSize: bevel,
+        bevelSegments: 5,
+        curveSegments: 10
       });
       geo.rotateX(Math.PI / 2);
       geo.center();
+      return geo;
+    }
 
-      // Normalize planar UVs across top/sides so grass path & strata textures map cleanly!
+    function makeRoundedMesh(w, h, d, radius, mat, bevel = 0.14) {
+      const m = new THREE.Mesh(makeRoundedBoxGeo(w, h, d, radius, bevel), mat);
+      m.castShadow = true;
+      m.receiveShadow = true;
+      return m;
+    }
+
+    // Sculpted Puffy Clay Grass Top WITH A TRUE 3D SUNKEN WINDING TRAIL (Vertex Color + Indented Groove!)
+    function makeSculptedGrassCap(w, d, grassHex, pathHex, shadowHex) {
+      const segX = Math.max(24, Math.round(w * 4.5));
+      const segZ = 22;
+      const geo = new THREE.BoxGeometry(w, 0.56, d, segX, 4, segZ);
       const pos = geo.attributes.position;
-      const uv = geo.attributes.uv;
-      for (let i = 0; i < pos.count; i++) {
-        const px = pos.getX(i), py = pos.getY(i), pz = pos.getZ(i);
-        uv.setXY(i, (px + hw) / Math.max(4, w * 0.5), (pz + hd) / Math.max(3, d));
-      }
-      uv.needsUpdate = true;
+      const colors = new Float32Array(pos.count * 3);
+      const cGrass = new THREE.Color(grassHex);
+      const cPath = new THREE.Color(pathHex);
+      const cEdge = new THREE.Color(shadowHex);
+      const tmp = new THREE.Color();
 
+      const hw = w / 2, hd = d / 2;
+      const cornerR = Math.min(0.88, w * 0.28, d * 0.28);
+
+      for (let i = 0; i < pos.count; i++) {
+        let x = pos.getX(i);
+        let y = pos.getY(i);
+        let z = pos.getZ(i);
+
+        // Round the 4 outer corners smoothly into a plush clay pillow!
+        const ax = Math.max(0, Math.abs(x) - (hw - cornerR));
+        const az = Math.max(0, Math.abs(z) - (hd - cornerR));
+        const cornerDist = Math.hypot(ax, az);
+        if (cornerDist > cornerR && cornerDist > 0.0001) {
+          const scale = cornerR / cornerDist;
+          x = Math.sign(x) * ((hw - cornerR) + ax * scale);
+          z = Math.sign(z) * ((hd - cornerR) + az * scale);
+        }
+
+        // Distance from outer rounded perimeter (for puffy clay lip droop)
+        const edgeX = hw - Math.abs(x);
+        const edgeZ = hd - Math.abs(z);
+        const edgeDist = Math.min(edgeX, edgeZ, Math.max(0, cornerR - cornerDist));
+        const lipRoll = 1.0 - Math.min(1.0, edgeDist / 0.42);
+
+        // Organic winding trail center Z along X
+        const trailZ = Math.sin(x * 0.45 + 0.6) * (d * 0.16);
+        const distToTrail = Math.abs(z - trailZ);
+        const inTrail = 1.0 - THREE.MathUtils.smoothstep(distToTrail, 0.42, 0.88);
+
+        if (y > 0) {
+          // Soft clay pillow crown + real 3D carved groove along the winding trail!
+          const gentleWave = Math.sin(x * 0.32) * Math.cos(z * 0.5) * 0.025;
+          y = 0.28 - lipRoll * lipRoll * 0.18 - inTrail * 0.055 + gentleWave;
+        } else {
+          // Slightly tucked bottom lip so grass overhangs cleanly
+          x *= 0.985;
+          z *= 0.985;
+          y += lipRoll * 0.06;
+        }
+
+        pos.setXYZ(i, x, y, z);
+
+        // Vertex color shading: rich velvet grass -> lighter grooved path -> darker soft underside
+        tmp.copy(cGrass).lerp(cPath, inTrail * 0.62);
+        if (y < 0.08) tmp.lerp(cEdge, 0.35);
+        else if (lipRoll > 0.4) tmp.lerp(cEdge, (lipRoll - 0.4) * 0.25);
+        colors[i * 3] = tmp.r;
+        colors[i * 3 + 1] = tmp.g;
+        colors[i * 3 + 2] = tmp.b;
+      }
+
+      geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      geo.computeVertexNormals();
+
+      const mat = new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        roughness: 0.62,
+        metalness: 0.02
+      });
       const m = new THREE.Mesh(geo, mat);
       m.castShadow = true;
       m.receiveShadow = true;
       return m;
     }
 
-    // Crystal Jelly-Water Diorama Shader (animated caustics + translucent depth + glossy rim!)
+    // Cover-Matched Crystal Glass-Jelly Water Collar Shader (wraps around each floating island!)
     const waterUniforms = {
       uTime: { value: 0 },
-      uShallow: { value: new THREE.Color('#4be3ed') },
-      uDeep: { value: new THREE.Color('#136b84') },
-      uFoam: { value: new THREE.Color('#c8fbff') }
+      uShallow: { value: new THREE.Color('#66cdd8') },
+      uDeep: { value: new THREE.Color('#28748a') },
+      uRim: { value: new THREE.Color('#d2fbff') }
     };
-    const crystalWaterMat = new THREE.ShaderMaterial({
+    const glassWaterMat = new THREE.ShaderMaterial({
       uniforms: waterUniforms,
       transparent: true,
       depthWrite: false,
       vertexShader: `
         varying vec3 vWorldPos;
+        varying vec3 vLocalPos;
         varying vec3 vNormal;
         void main() {
+          vLocalPos = position;
           vec4 wp = modelMatrix * vec4(position, 1.0);
           vWorldPos = wp.xyz;
           vNormal = normalize(mat3(modelMatrix) * normal);
@@ -889,86 +943,134 @@
         uniform float uTime;
         uniform vec3 uShallow;
         uniform vec3 uDeep;
-        uniform vec3 uFoam;
+        uniform vec3 uRim;
         varying vec3 vWorldPos;
+        varying vec3 vLocalPos;
         varying vec3 vNormal;
 
         void main() {
-          vec2 p = vWorldPos.xz * 0.65;
-          float w1 = sin(p.x * 2.2 + uTime * 1.8) * cos(p.y * 2.6 - uTime * 1.4);
-          float w2 = sin((p.x - p.y) * 3.1 - uTime * 2.1);
-          float caustic = smoothstep(0.45, 0.95, 0.5 + 0.35 * w1 + 0.25 * w2);
+          float topMask = smoothstep(0.55, 0.92, vNormal.y);
+          float sideMask = 1.0 - topMask;
 
-          // Top surface vs translucent crystal side glass cut
-          float topMask = smoothstep(0.4, 0.85, vNormal.y);
-          float edgeFresnel = pow(1.0 - abs(vNormal.y), 1.6);
+          // Layered organic liquid ripples inside the glass-water sandwich block!
+          vec2 p = vWorldPos.xz * 0.72;
+          float wave1 = sin(p.x * 2.2 + uTime * 1.4) * cos(p.y * 2.1 - uTime * 1.1);
+          float wave2 = sin((vWorldPos.x * 0.9 + vWorldPos.y * 5.2) - uTime * 1.6);
+          float caustic = smoothstep(0.35, 0.92, 0.5 + 0.35 * wave1 + 0.25 * wave2);
 
-          vec3 baseCol = mix(uDeep, uShallow, 0.45 + 0.45 * topMask + 0.15 * w1);
-          baseCol += uFoam * caustic * (0.28 * topMask + 0.12);
-          baseCol += uFoam * edgeFresnel * 0.22;
+          // Crisp icy top-lip glass refraction highlight (signature look of the cover!)
+          float topGlassEdge = smoothstep(0.28, 0.48, vLocalPos.y) * sideMask;
+          // Subtle horizontal layered ribbon lines visible inside the translucent side walls
+          float strataWave = smoothstep(0.65, 0.96, sin(vLocalPos.y * 14.0 + sin(vWorldPos.x * 1.4 + uTime) * 1.2));
 
-          // Subtle glossy horizontal rim highlight along top edge of the jelly-water block
-          float topRim = smoothstep(-0.92, -0.78, vWorldPos.y) * (1.0 - topMask);
-          baseCol += uFoam * topRim * 0.45;
+          vec3 col = mix(uDeep, uShallow, 0.42 + 0.38 * topMask + 0.16 * wave1);
+          col += uRim * caustic * (0.24 * topMask + 0.10 * sideMask);
+          col += uRim * topGlassEdge * 0.48;
+          col += uRim * strataWave * sideMask * 0.18;
 
-          float alpha = mix(0.68, 0.78, topMask) + caustic * 0.10;
-          gl_FragColor = vec4(baseCol, clamp(alpha, 0.55, 0.90));
+          // Subtle vertical depth fade so warm terracotta plinth glows gently through bottom of water
+          float alpha = mix(0.52, 0.68, topMask) + topGlassEdge * 0.22 + strataWave * sideMask * 0.08;
+          gl_FragColor = vec4(col, clamp(alpha, 0.44, 0.84));
         }
       `
     });
 
+    // Builds one complete Cover-Style Floating Island Diorama Sandwich!
+    function buildDioramaIsland(p, theme, soilMat, soilDarkMat) {
+      const g = new THREE.Group();
+      const cx = p.x + p.w / 2;
+      g.position.set(cx, p.y, 0);
+
+      if (p.thin) {
+        // Floating stepping stone mini-island
+        const cap = makeSculptedGrassCap(p.w, 3.0, theme.grass, theme.grassPath, theme.grassShadow);
+        cap.position.y = -0.26;
+        const under = makeRoundedMesh(p.w - 0.12, 0.52, 2.85, 0.55, soilMat, 0.12);
+        under.position.y = -0.68;
+        g.add(cap, under);
+        return g;
+      }
+
+      const islandD = 5.0;
+      const collarW = p.w + 1.35;
+      const collarD = islandD + 1.45;
+
+      // Layer 1 (Top): Puffy Sculpted Clay Grass Cap with 3D indented winding path!
+      const grassCap = makeSculptedGrassCap(p.w, islandD, theme.grass, theme.grassPath, theme.grassShadow);
+      grassCap.position.y = -0.26;
+      g.add(grassCap);
+
+      // Layer 2 (Inner Core submerged inside the glass water): Warm Terracotta Sub-Island!
+      const innerCliff = makeRoundedMesh(p.w - 0.18, 0.92, islandD - 0.18, 0.72, soilMat, 0.14);
+      innerCliff.position.y = -0.82;
+      g.add(innerCliff);
+
+      // Layer 3 (Middle Wrap): Crystal Glass-Jelly Water Collar hugging all 4 sides of the island!
+      const waterBox = new THREE.Mesh(makeRoundedBoxGeo(collarW, 1.02, collarD, 0.98, 0.12), glassWaterMat);
+      waterBox.position.y = -0.96;
+      g.add(waterBox);
+
+      // Layer 4 (Bottom): Warm Sculpted Rounded Terracotta Diorama Base Plinth!
+      const basePlinth = makeRoundedMesh(collarW + 0.08, 0.82, collarD + 0.08, 1.02, soilMat, 0.18);
+      basePlinth.position.y = -1.78;
+      g.add(basePlinth);
+
+      // Subtle dark underside rim shadow lip for collector-shelf float feel
+      const underLip = makeRoundedMesh(collarW - 0.22, 0.24, collarD - 0.22, 0.92, soilDarkMat, 0.08);
+      underLip.position.y = -2.22;
+      underLip.castShadow = false;
+      g.add(underLip);
+
+      return g;
+    }
+
     // =========================================================================
-    // 4. THREE HAND-CRAFTED CLASSIC ADVENTURE ISLAND STAGES
+    // 5. THREE HAND-CRAFTED FLOATING DIORAMA STAGES
+    //    (Stage 1-1 Island #1 is a 1:1 living playable tribute to the cover!)
     // =========================================================================
     const STAGE_THEMES = [
       {
         id: '1-1',
         name: '1-1 椰林海岸',
-        grass: '#3ca978',
-        grassPath: '#58c28d',
-        grassAccent: '#257c58',
-        soilTop: '#ba7a52',
-        soilMid: '#9c5e3e',
-        soilBot: '#6e3f2c',
-        waterShallow: '#4be3ed',
-        waterDeep: '#136b84',
-        waterFoam: '#d6fcff',
-        nightBg: '#0c101a',
-        dayBg: '#bfe9f0',
+        grass: '#459e72',
+        grassPath: '#5ab885',
+        grassShadow: '#2b7352',
+        soilTop: '#b06d49',
+        soilMid: '#94563a',
+        soilBot: '#6a3c28',
+        waterShallow: '#68ced9',
+        waterDeep: '#267288',
+        waterRim: '#dafcff',
         length: 132,
         checkpointX: 66
       },
       {
         id: '1-2',
         name: '1-2 暮色断崖',
-        grass: '#3e9694',
-        grassPath: '#5ab5ad',
-        grassAccent: '#23686c',
-        soilTop: '#8e6c88',
-        soilMid: '#644a68',
-        soilBot: '#3c2c44',
+        grass: '#428e8c',
+        grassPath: '#5cad9e',
+        grassShadow: '#276066',
+        soilTop: '#8c6984',
+        soilMid: '#684c68',
+        soilBot: '#402e46',
         waterShallow: '#6ba8ff',
-        waterDeep: '#22458c',
-        waterFoam: '#d8ebff',
-        nightBg: '#100d1e',
-        dayBg: '#d8cef0',
+        waterDeep: '#24478a',
+        waterRim: '#d8ebff',
         length: 146,
         checkpointX: 74
       },
       {
         id: '1-3',
         name: '1-3 熔岩遗迹',
-        grass: '#7e524e',
-        grassPath: '#9e6c62',
-        grassAccent: '#4f3234',
-        soilTop: '#4e3d44',
-        soilMid: '#362a32',
-        soilBot: '#211820',
+        grass: '#7a524e',
+        grassPath: '#996b62',
+        grassShadow: '#4d3032',
+        soilTop: '#544046',
+        soilMid: '#3a2c34',
+        soilBot: '#241a22',
         waterShallow: '#ff8a38',
-        waterDeep: '#b8280e',
-        waterFoam: '#ffe285',
-        nightBg: '#120a10',
-        dayBg: '#f0cbbd',
+        waterDeep: '#b4280e',
+        waterRim: '#ffe285',
         length: 158,
         checkpointX: 80
       }
@@ -976,135 +1078,137 @@
 
     function buildStageData(idx) {
       if (idx === 0) {
+        // STAGE 1-1: Independent sculpted floating diorama islands (clear gaps show full glass water corners!)
         return {
           platforms: [
-            { x: 0, w: 22, y: 0 },
-            { x: 25.5, w: 15, y: 0 },
-            { x: 34, w: 5.5, y: 2.3, thin: true },
-            { x: 43.5, w: 18, y: 0 },
-            { x: 52, w: 6, y: 2.5, thin: true },
-            { x: 64.5, w: 20, y: 0 },
-            { x: 75, w: 5.5, y: 2.4, thin: true },
-            { x: 88, w: 19, y: 0 },
-            { x: 96, w: 6, y: 2.8, thin: true },
-            { x: 110.5, w: 26, y: 0 }
+            { x: 0, w: 17.5, y: 0 },       // Island 1: 1:1 Cover Homage (Twin palms, torch, egg, banana, skateboard hero!)
+            { x: 21.5, w: 15.5, y: 0 },    // Island 2
+            { x: 30, w: 5.5, y: 2.3, thin: true },
+            { x: 41.0, w: 18.0, y: 0 },    // Island 3
+            { x: 50, w: 6.0, y: 2.5, thin: true },
+            { x: 63.0, w: 19.5, y: 0 },    // Island 4 (Checkpoint)
+            { x: 74, w: 5.5, y: 2.4, thin: true },
+            { x: 86.5, w: 18.5, y: 0 },    // Island 5
+            { x: 95, w: 6.0, y: 2.8, thin: true },
+            { x: 109.5, w: 23.0, y: 0 }    // Island 6 (Goal Shrine)
           ],
           movers: [],
           fruits: [
-            [6.5, 1.3, 'banana'], [8.5, 1.75, 'banana'], [10.5, 1.3, 'apple'],
-            [17, 1.35, 'pineapple'], [23.8, 2.7, 'banana'], [28, 1.3, 'apple'],
-            [33, 3.7, 'pineapple'], [35.2, 3.7, 'melon'], [39, 1.3, 'banana'],
-            [47.5, 1.3, 'apple'], [51.5, 3.85, 'banana'], [53.5, 3.85, 'pineapple'],
-            [59, 1.55, 'banana'], [68, 1.3, 'apple'], [74.5, 3.8, 'melon'],
-            [81, 1.3, 'banana'], [86.2, 2.8, 'pineapple'], [91, 1.3, 'apple'],
-            [95.5, 4.1, 'melon'], [103, 1.3, 'banana'], [108.5, 2.8, 'pineapple'],
-            [115, 1.4, 'banana'], [118, 1.4, 'apple'], [121, 1.4, 'melon']
+            [7.2, 1.45, 'banana'], [10.4, 1.35, 'banana'], [13.5, 1.3, 'apple'],
+            [19.5, 2.7, 'pineapple'], [25.0, 1.3, 'banana'], [29.5, 3.6, 'pineapple'],
+            [32.5, 3.6, 'melon'], [35.0, 1.3, 'apple'], [39.0, 2.7, 'banana'],
+            [45.5, 1.3, 'apple'], [50.0, 3.85, 'banana'], [53.0, 3.85, 'pineapple'],
+            [57.0, 1.4, 'banana'], [61.0, 2.7, 'apple'], [68.0, 1.3, 'banana'],
+            [74.0, 3.8, 'melon'], [80.0, 1.3, 'pineapple'], [84.5, 2.8, 'banana'],
+            [90.5, 1.3, 'apple'], [95.0, 4.1, 'melon'], [102.0, 1.3, 'banana'],
+            [107.2, 2.8, 'pineapple'], [114.5, 1.4, 'banana'], [118.5, 1.4, 'melon']
           ],
           eggs: [
-            { x: 12.2, y: 0, reward: 'axe' },
-            { x: 45.5, y: 0, reward: 'skateboard' },
-            { x: 89.5, y: 0, reward: 'fairy' }
+            { x: 5.1, y: 0, z: -0.75, reward: 'axe' },     // Cover signature spotted egg right next to torch & palms!
+            { x: 43.2, y: 0, z: 0, reward: 'skateboard' },
+            { x: 88.5, y: 0, z: 0, reward: 'fairy' }
           ],
-          stones: [18.5, 37.5, 69.5, 99.5, 117.5],
-          fires: [30.5, 78.5, 102.5],
-          springs: [{ x: 31.8, y: 0 }, { x: 92.8, y: 0 }],
+          stones: [14.8, 34.0, 70.5, 98.5, 117.0],
+          fires: [27.5, 78.0, 101.5],
+          springs: [{ x: 28.8, y: 0 }, { x: 92.0, y: 0 }],
           snails: [
-            { x: 20.2, minX: 16.5, maxX: 21.2, y: 0 },
-            { x: 56.5, minX: 50, maxX: 60.5, y: 0 },
-            { x: 74, minX: 71, maxX: 77, y: 0 },
-            { x: 114, minX: 111.5, maxX: 116.5, y: 0 }
+            { x: 15.8, minX: 12.2, maxX: 16.4, y: 0 },
+            { x: 54.5, minX: 48.0, maxX: 57.5, y: 0 },
+            { x: 74.0, minX: 71.0, maxX: 77.0, y: 0 },
+            { x: 113.5, minX: 111.0, maxX: 116.5, y: 0 }
           ],
-          crows: [{ x: 63, y: 3.2, amp: 0.7 }, { x: 106, y: 3.1, amp: 0.8 }],
+          crows: [{ x: 61, y: 3.1, amp: 0.7 }, { x: 106, y: 3.0, amp: 0.8 }],
           boulders: [],
-          torches: [4.2, 13.8, 27, 46.8, 66, 90.8, 112, 125]
+          // Place first torch right beside the cover twin palms & spotted egg!
+          torches: [{ x: 3.8, z: -0.95 }, { x: 23.5, z: -1.45 }, { x: 43.0, z: -1.45 }, { x: 65.0, z: -1.45 }, { x: 89.0, z: -1.45 }, { x: 112.0, z: -1.45 }, { x: 124.5, z: -1.45 }]
         };
       }
       if (idx === 1) {
         return {
           platforms: [
-            { x: 0, w: 18, y: 0 },
-            { x: 21.5, w: 12, y: 0.7 },
-            { x: 43, w: 15, y: 0 },
+            { x: 0, w: 17, y: 0 },
+            { x: 21.5, w: 12.5, y: 0.7 },
+            { x: 43.5, w: 15, y: 0 },
             { x: 50, w: 5.5, y: 2.8, thin: true },
-            { x: 61.5, w: 17, y: 0.5 },
-            { x: 82.5, w: 14, y: 0 },
-            { x: 105.5, w: 16, y: 0.8 },
-            { x: 125.5, w: 25, y: 0 }
+            { x: 62.5, w: 16.5, y: 0.5 },
+            { x: 83.0, w: 14, y: 0 },
+            { x: 106.0, w: 15.5, y: 0.8 },
+            { x: 126.0, w: 23, y: 0 }
           ],
           movers: [
-            { x: 36.5, y: 0.6, w: 4.4, axis: 'x', range: 2.6, speed: 1.5 },
-            { x: 99.5, y: 0.7, w: 4.4, axis: 'y', range: 1.4, speed: 1.7 }
+            { x: 37.5, y: 0.6, w: 4.4, axis: 'x', range: 2.5, speed: 1.5 },
+            { x: 100.0, y: 0.7, w: 4.4, axis: 'y', range: 1.4, speed: 1.7 }
           ],
           fruits: [
-            [6, 1.3, 'apple'], [10, 1.5, 'banana'], [19.8, 2.9, 'pineapple'],
-            [26, 2.0, 'banana'], [36.5, 2.5, 'melon'], [46, 1.3, 'apple'],
-            [50, 4.1, 'pineapple'], [52, 4.1, 'melon'], [60, 2.7, 'banana'],
-            [68, 1.8, 'pineapple'], [75, 1.8, 'apple'], [86, 1.3, 'banana'],
-            [92, 1.7, 'pineapple'], [99.5, 3.2, 'melon'], [110, 2.1, 'apple'],
-            [116, 2.1, 'banana'], [123.5, 3.0, 'pineapple'], [131, 1.3, 'melon'], [135, 1.3, 'banana']
+            [6.2, 1.3, 'apple'], [10, 1.5, 'banana'], [19.5, 2.9, 'pineapple'],
+            [26, 2.0, 'banana'], [37.5, 2.5, 'melon'], [46.5, 1.3, 'apple'],
+            [50, 4.1, 'pineapple'], [52, 4.1, 'melon'], [60.5, 2.7, 'banana'],
+            [68.5, 1.8, 'pineapple'], [75, 1.8, 'apple'], [86.5, 1.3, 'banana'],
+            [92, 1.7, 'pineapple'], [100, 3.2, 'melon'], [110, 2.1, 'apple'],
+            [116, 2.1, 'banana'], [124, 3.0, 'pineapple'], [131, 1.3, 'melon'], [135, 1.3, 'banana']
           ],
           eggs: [
-            { x: 11.5, y: 0, reward: 'axe' },
-            { x: 63.5, y: 0.5, reward: 'skateboard' },
-            { x: 107.5, y: 0.8, reward: 'fairy' }
+            { x: 10.5, y: 0, z: 0, reward: 'axe' },
+            { x: 64.5, y: 0.5, z: 0, reward: 'skateboard' },
+            { x: 108.0, y: 0.8, z: 0, reward: 'fairy' }
           ],
-          stones: [15, 48, 70, 88, 114, 133],
+          stones: [14.5, 48.5, 70.5, 88.5, 114, 133],
           fires: [27.5, 54.5, 90.5, 118.5],
-          springs: [{ x: 47.2, y: 0 }, { x: 76.2, y: 0.5 }],
+          springs: [{ x: 47.2, y: 0 }, { x: 76.5, y: 0.5 }],
           snails: [
-            { x: 25, minX: 22.5, maxX: 32, y: 0.7 },
-            { x: 67, minX: 64.5, maxX: 73, y: 0.5 },
-            { x: 87, minX: 83.5, maxX: 94.5, y: 0 },
-            { x: 130, minX: 127, maxX: 137, y: 0 }
+            { x: 25, minX: 22.5, maxX: 32.5, y: 0.7 },
+            { x: 67.5, minX: 65.5, maxX: 73.5, y: 0.5 },
+            { x: 87.5, minX: 84, maxX: 95, y: 0 },
+            { x: 130, minX: 127.5, maxX: 137, y: 0 }
           ],
           crows: [
             { x: 39, y: 3.1, amp: 0.85 }, { x: 59, y: 3.2, amp: 0.9 },
             { x: 96, y: 3.4, amp: 0.9 }, { x: 122, y: 3.1, amp: 0.8 }
           ],
-          boulders: [{ spawnX: 57, minX: 43.5, y: 0 }, { spawnX: 120, minX: 106, y: 0.8 }],
-          torches: [3.8, 23, 45, 74, 84, 108, 128, 139]
+          boulders: [{ spawnX: 57, minX: 44, y: 0 }, { spawnX: 120, minX: 106.5, y: 0.8 }],
+          torches: [{ x: 3.5, z: -1.3 }, { x: 23.5, z: -1.4 }, { x: 45.5, z: -1.4 }, { x: 74, z: -1.4 }, { x: 85, z: -1.4 }, { x: 108, z: -1.4 }, { x: 128, z: -1.4 }]
         };
       }
       return {
         platforms: [
-          { x: 0, w: 17, y: 0 },
-          { x: 20.5, w: 13, y: 0.5 },
-          { x: 37, w: 11, y: 1.2 },
-          { x: 56.5, w: 16, y: 0 },
+          { x: 0, w: 16.5, y: 0 },
+          { x: 21.0, w: 13.0, y: 0.5 },
+          { x: 37.5, w: 11.0, y: 1.2 },
+          { x: 57.0, w: 15.5, y: 0 },
           { x: 64, w: 5.5, y: 2.8, thin: true },
-          { x: 76, w: 15, y: 0.4 },
-          { x: 99.5, w: 16, y: 0 },
-          { x: 119.5, w: 13, y: 0.8 },
-          { x: 136, w: 26, y: 0 }
+          { x: 76.5, w: 15.0, y: 0.4 },
+          { x: 100.0, w: 15.5, y: 0 },
+          { x: 120.0, w: 13.0, y: 0.8 },
+          { x: 137.0, w: 23.0, y: 0 }
         ],
         movers: [
-          { x: 51.5, y: 0.8, w: 4.2, axis: 'y', range: 1.4, speed: 1.9 },
-          { x: 94.2, y: 0.4, w: 4.2, axis: 'x', range: 2.5, speed: 1.8 }
+          { x: 52.0, y: 0.8, w: 4.2, axis: 'y', range: 1.4, speed: 1.9 },
+          { x: 95.0, y: 0.4, w: 4.2, axis: 'x', range: 2.4, speed: 1.8 }
         ],
         fruits: [
           [5.5, 1.3, 'banana'], [9.5, 1.5, 'pineapple'], [18.8, 2.7, 'apple'],
-          [26, 1.8, 'melon'], [35.2, 3.2, 'banana'], [42, 2.5, 'pineapple'],
-          [51.5, 3.1, 'melon'], [60, 1.3, 'apple'], [64, 4.1, 'melon'],
-          [66.5, 4.1, 'pineapple'], [74.2, 2.8, 'banana'], [82, 1.7, 'apple'],
-          [87, 1.9, 'pineapple'], [94.2, 2.2, 'melon'], [104, 1.3, 'banana'],
-          [111, 1.6, 'pineapple'], [117.8, 3.0, 'apple'], [125, 2.1, 'melon'],
-          [134, 2.8, 'banana'], [142, 1.4, 'pineapple'], [146, 1.4, 'melon']
+          [26.5, 1.8, 'melon'], [35.5, 3.2, 'banana'], [42.5, 2.5, 'pineapple'],
+          [52.0, 3.1, 'melon'], [60.5, 1.3, 'apple'], [64, 4.1, 'melon'],
+          [66.5, 4.1, 'pineapple'], [74.5, 2.8, 'banana'], [82.5, 1.7, 'apple'],
+          [87.5, 1.9, 'pineapple'], [95.0, 2.2, 'melon'], [104.5, 1.3, 'banana'],
+          [111.5, 1.6, 'pineapple'], [118.0, 3.0, 'apple'], [125.5, 2.1, 'melon'],
+          [134.5, 2.8, 'banana'], [142.5, 1.4, 'pineapple'], [146.5, 1.4, 'melon']
         ],
         eggs: [
-          { x: 10.5, y: 0, reward: 'axe' },
-          { x: 58.5, y: 0, reward: 'skateboard' },
-          { x: 101.5, y: 0, reward: 'fairy' },
-          { x: 121.5, y: 0.8, reward: 'axe' }
+          { x: 10.2, y: 0, z: 0, reward: 'axe' },
+          { x: 59.0, y: 0, z: 0, reward: 'skateboard' },
+          { x: 102.0, y: 0, z: 0, reward: 'fairy' },
+          { x: 122.0, y: 0.8, z: 0, reward: 'axe' }
         ],
-        stones: [14.5, 28, 62.5, 83.5, 107.5, 127, 141],
-        fires: [24, 43.5, 68.5, 87.5, 111.5, 144.5],
-        springs: [{ x: 31.2, y: 0.5 }, { x: 61.2, y: 0 }],
+        stones: [14.2, 28.5, 62.5, 84.0, 108.0, 127.5, 141.5],
+        fires: [24.5, 44.0, 68.5, 88.0, 112.0, 145.0],
+        springs: [{ x: 31.8, y: 0.5 }, { x: 61.5, y: 0 }],
         snails: [
-          { x: 26, minX: 21.5, maxX: 30, y: 0.5 },
-          { x: 41, minX: 38, maxX: 46.5, y: 1.2 },
-          { x: 81, minX: 77, maxX: 86, y: 0.4 },
-          { x: 106, minX: 101, maxX: 113, y: 0 },
-          { x: 140, minX: 137, maxX: 147, y: 0 }
+          { x: 26.5, minX: 22.0, maxX: 30.5, y: 0.5 },
+          { x: 41.5, minX: 38.5, maxX: 47.0, y: 1.2 },
+          { x: 81.5, minX: 77.5, maxX: 86.5, y: 0.4 },
+          { x: 106.5, minX: 101.5, maxX: 113.5, y: 0 },
+          { x: 140.5, minX: 138.0, maxX: 147.5, y: 0 }
         ],
         crows: [
           { x: 35, y: 3.3, amp: 0.85 }, { x: 54, y: 3.4, amp: 0.95 },
@@ -1112,216 +1216,221 @@
           { x: 117, y: 3.5, amp: 0.9 }, { x: 134, y: 3.1, amp: 0.8 }
         ],
         boulders: [
-          { spawnX: 71, minX: 57, y: 0 },
-          { spawnX: 114, minX: 100, y: 0 },
-          { spawnX: 149, minX: 136.5, y: 0 }
+          { spawnX: 71.5, minX: 57.5, y: 0 },
+          { spawnX: 114.5, minX: 100.5, y: 0 },
+          { spawnX: 149.5, minX: 137.5, y: 0 }
         ],
-        torches: [3.8, 22, 39, 58, 80, 101, 121, 138, 151]
+        torches: [{ x: 3.5, z: -1.3 }, { x: 22.5, z: -1.4 }, { x: 39.5, z: -1.4 }, { x: 58.5, z: -1.4 }, { x: 80, z: -1.4 }, { x: 101.5, z: -1.4 }, { x: 121.5, z: -1.4 }, { x: 139, z: -1.4 }]
       };
     }
 
     // =========================================================================
-    // 5. COLLECTIBLE VINYL-TOY 3D MODEL BUILDERS (COVER-GRADE CRAFT!)
+    // 6. DESIGNER VINYL-TOY 3D MODELS (1:1.8 CHIBI HERO + SEGMENTED PALM + MORE)
     // =========================================================================
 
-    // 5A. Sculpted Vinyl-Toy Hero (matching cover's adorable cap, t-shirt, shorts, sneakers & neon skateboard!)
+    // 6A. Cover-Matched 1:1.8 Designer Vinyl-Toy Hero + Neon Lime Skateboard!
     function createHeroMesh() {
       const g = new THREE.Group();
       const body = new THREE.Group();
       g.add(body);
 
-      // White crewneck T-shirt torso (plump rounded toy proportion)
-      const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.24, 0.24, 10, 18), MAT.shirtWhite);
-      torso.scale.set(1.0, 1.0, 1.08);
-      torso.position.y = 0.62;
+      // Soft contact shadow directly under hero / skateboard
+      const shadowDecal = addContactShadow(g, 0.56, 0.42, 0, 0.015, 0);
+      // Acid-lime neon underglow decal right beneath skateboard
+      const skateGlowDecal = new THREE.Mesh(new THREE.PlaneGeometry(1.75, 1.05), skateGlowDecalMat);
+      skateGlowDecal.rotation.x = -Math.PI / 2;
+      skateGlowDecal.position.set(0, 0.022, 0);
+      g.add(skateGlowDecal);
+
+      // Compact plump white T-shirt torso (1:1.8 toy proportions!)
+      const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.16, 10, 18), MAT.shirtWhite);
+      torso.scale.set(1.02, 1.0, 1.12);
+      torso.position.y = 0.56;
       torso.castShadow = true;
       body.add(torso);
 
-      // Cute small canvas adventure backpack on back
-      const pack = makeRoundedBlock(0.22, 0.34, 0.34, 0.08, MAT.capOrange);
-      pack.position.set(-0.24, 0.64, 0);
-      body.add(pack);
-
-      // Blue shorts hip block
-      const shorts = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.25, 0.22, 16), MAT.shortsBlue);
-      shorts.position.y = 0.42;
+      // Muted denim-blue shorts hip block
+      const shorts = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.23, 0.20, 16), MAT.shortsBlue);
+      shorts.position.y = 0.37;
       shorts.castShadow = true;
       body.add(shorts);
 
-      // Sculpted Head (kawaii vinyl-toy proportion + ears + hair tufts + rosy cheeks + glossy eyes!)
+      // Bigger, rounder Designer-Toy Head (kawaii proportions matching cover!)
       const headGroup = new THREE.Group();
-      headGroup.position.y = 1.12;
+      headGroup.position.y = 1.04;
       body.add(headGroup);
 
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 24, 20), MAT.skin);
-      head.scale.set(1.04, 0.96, 1.06);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.35, 26, 22), MAT.skin);
+      head.scale.set(1.03, 0.94, 1.05);
       head.castShadow = true;
       headGroup.add(head);
 
-      // Cute rounded ears
-      [-0.31, 0.31].forEach(ez => {
+      // Rounded toy ears
+      [-0.34, 0.34].forEach(ez => {
         const ear = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 10), MAT.skin);
         ear.position.set(-0.02, -0.02, ez);
         headGroup.add(ear);
       });
 
-      // Hair fringe peeking cleanly under the baseball cap
+      // Soft warm brown hair fringe curving beneath cap
       for (let i = -2; i <= 2; i++) {
-        const tuft = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 8), MAT.hair);
-        tuft.scale.set(1.2, 0.85, 0.9);
-        tuft.position.set(-0.18 + Math.abs(i) * 0.04, 0.06, i * 0.11);
+        const tuft = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), MAT.hair);
+        tuft.scale.set(1.1, 0.85, 0.95);
+        tuft.position.set(-0.20 + Math.abs(i) * 0.04, 0.04, i * 0.12);
         headGroup.add(tuft);
       }
-      const bangs = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), MAT.hair);
-      bangs.scale.set(0.8, 0.7, 2.2);
-      bangs.position.set(0.25, 0.12, 0);
-      headGroup.add(bangs);
+      const frontHair = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), MAT.hair);
+      frontHair.scale.set(0.75, 0.65, 2.3);
+      frontHair.position.set(0.27, 0.12, 0);
+      headGroup.add(frontHair);
 
-      // Glossy dark eyes + crisp white specular catchlight + warm rosy cheeks
-      [-0.11, 0.11].forEach(ez => {
-        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.048, 12, 10), MAT.eye);
-        eye.position.set(0.295, 0.01, ez);
-        const shine = new THREE.Mesh(new THREE.SphereGeometry(0.016, 6, 6), MAT.eyeShine);
-        shine.position.set(0.335, 0.028, ez + 0.012);
-        const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 8), MAT.cheek);
-        cheek.scale.set(0.45, 0.65, 1.0);
-        cheek.position.set(0.285, -0.065, ez * 1.48);
+      // Expressive glossy eyes with specular catchlight + warm rosy cheeks
+      [-0.12, 0.12].forEach(ez => {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.052, 12, 10), MAT.eye);
+        eye.position.set(0.315, 0.0, ez);
+        const shine = new THREE.Mesh(new THREE.SphereGeometry(0.017, 6, 6), MAT.eyeShine);
+        shine.position.set(0.358, 0.022, ez + 0.012);
+        const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.052, 10, 8), MAT.cheek);
+        cheek.scale.set(0.42, 0.65, 1.0);
+        cheek.position.set(0.305, -0.075, ez * 1.48);
         headGroup.add(eye, shine, cheek);
       });
 
-      // Iconic Two-Tone Paneled Baseball Cap (white front + orange back + button + curved sculpted brim!)
-      const capFront = new THREE.Mesh(new THREE.SphereGeometry(0.345, 20, 14, -Math.PI * 0.45, Math.PI * 0.9, 0, Math.PI * 0.56), MAT.capWhite);
+      // Signature Two-Tone Baseball Cap (crisp white front facing +X above brim + orange back!)
+      const capFront = new THREE.Mesh(new THREE.SphereGeometry(0.375, 22, 16, Math.PI * 0.55, Math.PI * 0.90, 0, Math.PI * 0.56), MAT.capWhite);
       capFront.position.y = 0.05;
       capFront.castShadow = true;
-      const capBack = new THREE.Mesh(new THREE.SphereGeometry(0.343, 20, 14, Math.PI * 0.45, Math.PI * 1.1, 0, Math.PI * 0.56), MAT.capOrange);
+      const capBack = new THREE.Mesh(new THREE.SphereGeometry(0.373, 22, 16, Math.PI * 1.45, Math.PI * 1.10, 0, Math.PI * 0.56), MAT.capOrange);
       capBack.position.y = 0.05;
       capBack.castShadow = true;
-      const capBtn = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), MAT.capOrange);
-      capBtn.position.set(0, 0.40, 0);
-      const brim = makeRoundedBlock(0.28, 0.042, 0.42, 0.12, MAT.capOrange);
-      brim.position.set(0.22, 0.11, 0);
-      brim.rotation.z = -0.09;
+      const capBtn = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 8), MAT.capOrange);
+      capBtn.position.set(0, 0.43, 0);
+      const brim = makeRoundedMesh(0.28, 0.045, 0.44, 0.12, MAT.capOrange, 0.018);
+      brim.position.set(0.24, 0.11, 0);
+      brim.rotation.z = -0.10;
       headGroup.add(capFront, capBack, capBtn, brim);
 
-      // Articulated Legs with shorts cuff + white sneakers with orange toe!
+      // Articulated Legs with cute chunky sneakers
       function makeLeg(sideZ) {
         const lg = new THREE.Group();
-        lg.position.set(0, 0.36, sideZ);
-        const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.105, 0.12, 12), MAT.shortsBlue);
-        cuff.position.y = -0.04;
-        const shin = new THREE.Mesh(new THREE.CapsuleGeometry(0.072, 0.12, 6, 12), MAT.skin);
-        shin.position.y = -0.18;
-        const shoe = makeRoundedBlock(0.26, 0.12, 0.16, 0.06, MAT.shoeWhite);
-        shoe.position.set(0.05, -0.30, 0);
-        const toe = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 8), MAT.shoeAccent);
-        toe.scale.set(1.1, 0.85, 1.0);
-        toe.position.set(0.14, -0.29, 0);
+        lg.position.set(0, 0.31, sideZ);
+        const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.10, 0.10, 12), MAT.shortsBlue);
+        cuff.position.y = -0.03;
+        const shin = new THREE.Mesh(new THREE.CapsuleGeometry(0.068, 0.10, 6, 12), MAT.skin);
+        shin.position.y = -0.15;
+        const shoe = makeRoundedMesh(0.24, 0.11, 0.16, 0.06, MAT.shoeWhite, 0.03);
+        shoe.position.set(0.04, -0.25, 0);
+        const toe = new THREE.Mesh(new THREE.SphereGeometry(0.058, 10, 8), MAT.shoeAccent);
+        toe.position.set(0.13, -0.24, 0);
         lg.add(cuff, shin, shoe, toe);
         return lg;
       }
-      const legL = makeLeg(0.12);
-      const legR = makeLeg(-0.12);
+      const legL = makeLeg(0.115);
+      const legR = makeLeg(-0.115);
       body.add(legL, legR);
 
-      // Articulated Arms with white T-shirt sleeves + cute rounded mitten hands!
+      // Articulated Arms with crisp T-shirt sleeves + cute rounded hands
       function makeArm(sideZ) {
         const ag = new THREE.Group();
-        ag.position.set(0, 0.74, sideZ);
-        const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.095, 0.16, 12), MAT.shirtWhite);
-        sleeve.position.y = -0.04;
-        const forearm = new THREE.Mesh(new THREE.CapsuleGeometry(0.062, 0.15, 6, 10), MAT.skin);
-        forearm.position.y = -0.18;
-        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 10), MAT.skin);
-        hand.position.y = -0.30;
+        ag.position.set(0, 0.65, sideZ);
+        const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 0.14, 12), MAT.shirtWhite);
+        sleeve.position.y = -0.03;
+        const forearm = new THREE.Mesh(new THREE.CapsuleGeometry(0.058, 0.13, 6, 10), MAT.skin);
+        forearm.position.y = -0.15;
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.072, 10, 10), MAT.skin);
+        hand.position.y = -0.26;
         ag.add(sleeve, forearm, hand);
         return ag;
       }
-      const armL = makeArm(0.29);
-      const armR = makeArm(-0.29);
+      const armL = makeArm(0.27);
+      const armR = makeArm(-0.27);
       body.add(armL, armR);
 
-      // Glowing Acid-Lime Rim Skateboard (matching the exact cover hero skateboard!)
+      // Signature Cover Skateboard: Charcoal Grip Deck + Glowing Acid-Lime Rim + Red Wheels!
       const skate = new THREE.Group();
-      const deckRim = makeRoundedBlock(1.30, 0.10, 0.50, 0.22, MAT.skateNeon);
-      deckRim.position.y = 0.15;
-      const deckTop = makeRoundedBlock(1.16, 0.06, 0.38, 0.17, MAT.skateTop);
-      deckTop.position.y = 0.19;
+      const deckRim = makeRoundedMesh(1.36, 0.08, 0.54, 0.24, MAT.skateNeon, 0.025);
+      deckRim.position.y = 0.14;
+      const deckTop = makeRoundedMesh(1.20, 0.055, 0.40, 0.18, MAT.skateTop, 0.015);
+      deckTop.position.y = 0.175;
       skate.add(deckRim, deckTop);
       [[-0.36, 0.20], [-0.36, -0.20], [0.36, 0.20], [0.36, -0.20]].forEach(([wx, wz]) => {
-        const w = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.08, 14), MAT.skateWheel);
+        const w = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.075, 14), MAT.skateWheel);
         w.rotation.x = Math.PI / 2;
         w.position.set(wx, 0.08, wz);
         skate.add(w);
       });
-      skate.visible = false;
       g.add(skate);
 
       // Orbiting Invincibility Fairy Shield
       const fairy = new THREE.Group();
-      fairy.add(new THREE.Mesh(new THREE.SphereGeometry(0.15, 14, 12), MAT.fairy));
-      addHalo(fairy, '#7eeeff', 0, 0, 0, 1.1, 0.75);
-      const wingGeo = new THREE.SphereGeometry(0.12, 8, 6);
-      wingGeo.scale(0.25, 1.1, 1.6);
-      const wL = new THREE.Mesh(wingGeo, MAT.capWhite); wL.position.set(-0.08, 0.08, 0.16);
-      const wR = new THREE.Mesh(wingGeo, MAT.capWhite); wR.position.set(-0.08, 0.08, -0.16);
+      fairy.add(new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 12), MAT.fairy));
+      addSoftGlow(fairy, '#7eeeff', 0, 0, 0, 0.95, 0.55);
+      const wingGeo = new THREE.SphereGeometry(0.11, 8, 6);
+      wingGeo.scale(0.25, 1.1, 1.5);
+      const wL = new THREE.Mesh(wingGeo, MAT.capWhite); wL.position.set(-0.08, 0.07, 0.15);
+      const wR = new THREE.Mesh(wingGeo, MAT.capWhite); wR.position.set(-0.08, 0.07, -0.15);
       fairy.add(wL, wR);
       fairy.visible = false;
       g.add(fairy);
 
-      g.userData = { body, legL, legR, armL, armR, skate, fairy };
+      g.userData = { body, legL, legR, armL, armR, skate, skateGlowDecal, shadowDecal, fairy };
       return g;
     }
 
-    // 5B. Graceful Curved Palm Tree with Ringed Bark, Drooping Multi-Segment Fronds & Base Ferns!
+    // 6B. Cover-Matched Sculpted Clay Palm Tree (Stacked Plump Bark Rings + Creased Lush Fronds + AO Shadow!)
     function createPalmTree(x, y, z, scale = 1, leanDir = 1) {
       const g = new THREE.Group();
       g.position.set(x, y, z);
       g.scale.setScalar(scale);
 
-      const curve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0, 0, 0),
-        new THREE.Vector3(leanDir * 0.22, 1.05, 0.04),
-        new THREE.Vector3(leanDir * 0.44, 2.15, -0.04),
-        new THREE.Vector3(leanDir * 0.36, 3.18, 0)
-      ]);
-      const trunkGeo = new THREE.TubeGeometry(curve, 18, 0.19, 12, false);
-      // Taper trunk smoothly from sturdy root to slender crown
-      const tPos = trunkGeo.attributes.position;
-      for (let i = 0; i < tPos.count; i++) {
-        const py = tPos.getY(i);
-        const t = Math.max(0, Math.min(1, py / 3.2));
-        const center = curve.getPoint(t);
-        const factor = 1.18 - t * 0.45;
-        tPos.setXYZ(i, center.x + (tPos.getX(i) - center.x) * factor, py, center.z + (tPos.getZ(i) - center.z) * factor);
-      }
-      trunkGeo.computeVertexNormals();
-      const trunk = new THREE.Mesh(trunkGeo, MAT.wood);
-      trunk.castShadow = true;
-      trunk.receiveShadow = true;
-      g.add(trunk);
+      addContactShadow(g, 0.72, 0.62, 0.12, 0.02, 0);
 
-      // Crown of 7 gracefully arched sculpted palm fronds (with gentle breeze pivot!)
+      // 8 plump rounded clay bark segments stacked along a graceful curve
+      const segs = 8;
+      let topPos = new THREE.Vector3();
+      for (let i = 0; i < segs; i++) {
+        const t = i / (segs - 1);
+        const r = 0.24 - t * 0.095;
+        const sx = leanDir * Math.sin(t * 1.45) * 0.42;
+        const sy = 0.18 + i * 0.36;
+        const ring = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.90, r * 1.08, 0.40, 16), i % 2 === 0 ? MAT.barkLight : MAT.barkDark);
+        ring.position.set(sx, sy, 0);
+        ring.rotation.z = -leanDir * (0.20 - t * 0.22);
+        ring.castShadow = true;
+        ring.receiveShadow = true;
+        g.add(ring);
+        if (i === segs - 1) topPos.set(sx, sy + 0.22, 0);
+      }
+
+      // Sculpted Thick Creased Palm Fronds (each frond folded along its spine so light sculpts two tones!)
       const crown = new THREE.Group();
-      crown.position.copy(curve.getPoint(1));
+      crown.position.copy(topPos);
       for (let i = 0; i < 7; i++) {
-        const ang = (i / 7) * Math.PI * 2 + 0.3;
+        const ang = (i / 7) * Math.PI * 2 + 0.35;
         const frond = new THREE.Group();
         frond.rotation.y = ang;
 
         const fShape = new THREE.Shape();
         fShape.moveTo(0, 0);
-        fShape.quadraticCurveTo(0.45, 0.32, 1.18, 0.16);
-        fShape.quadraticCurveTo(1.55, 0.06, 1.72, 0);
-        fShape.quadraticCurveTo(1.55, -0.06, 1.18, -0.16);
-        fShape.quadraticCurveTo(0.45, -0.32, 0, 0);
+        fShape.quadraticCurveTo(0.45, 0.36, 1.15, 0.20);
+        fShape.quadraticCurveTo(1.52, 0.08, 1.66, 0);
+        fShape.quadraticCurveTo(1.52, -0.08, 1.15, -0.20);
+        fShape.quadraticCurveTo(0.45, -0.36, 0, 0);
 
-        const fGeo = new THREE.ExtrudeGeometry(fShape, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2 });
+        const fGeo = new THREE.ExtrudeGeometry(fShape, {
+          depth: 0.055,
+          bevelEnabled: true,
+          bevelThickness: 0.032,
+          bevelSize: 0.032,
+          bevelSegments: 3
+        });
         fGeo.rotateX(Math.PI / 2);
-        // Parabolic natural tropical droop along X!
         const fp = fGeo.attributes.position;
         for (let k = 0; k < fp.count; k++) {
           const fx = fp.getX(k);
-          const droop = -0.28 * fx * fx + 0.22 * fx;
+          const fz = fp.getZ(k);
+          // Graceful arch droop + crisp center leaf crease!
+          const droop = -0.30 * fx * fx + 0.24 * fx - Math.abs(fz) * 0.22;
           fp.setY(k, fp.getY(k) + droop);
         }
         fGeo.computeVertexNormals();
@@ -1331,21 +1440,22 @@
         crown.add(frond);
       }
 
-      // Glossy coconut cluster tucked under the crown
+      // Glossy coconuts clustered under fronds
       for (let c = 0; c < 3; c++) {
-        const coco = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), MAT.wood);
+        const coco = new THREE.Mesh(new THREE.SphereGeometry(0.145, 14, 12), MAT.barkDark);
         coco.position.set(Math.cos(c * 2.1) * 0.20, -0.18, Math.sin(c * 2.1) * 0.20);
+        coco.castShadow = true;
         crown.add(coco);
       }
       g.add(crown);
 
-      // Cute fern tufts around trunk root
-      for (let f = 0; f < 4; f++) {
-        const a = f * 1.57 + 0.4;
-        const blade = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.44, 6), MAT.palmLeaf2);
-        blade.position.set(Math.cos(a) * 0.28, 0.18, Math.sin(a) * 0.28);
-        blade.rotation.z = -Math.cos(a) * 0.55;
-        blade.rotation.x = Math.sin(a) * 0.55;
+      // Plump emerald grass blades around trunk base
+      for (let f = 0; f < 5; f++) {
+        const a = f * 1.25 + 0.3;
+        const blade = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.42, 7), f % 2 === 0 ? MAT.palmLeaf : MAT.palmLeaf2);
+        blade.position.set(Math.cos(a) * 0.30, 0.16, Math.sin(a) * 0.30);
+        blade.rotation.z = -Math.cos(a) * 0.52;
+        blade.rotation.x = Math.sin(a) * 0.52;
         g.add(blade);
       }
 
@@ -1353,144 +1463,135 @@
       return g;
     }
 
-    // 5C. Carved Bamboo Tiki Torch (matching cover's glowing woven tiki torch!)
+    // 6C. Cover-Matched Bamboo Tiki Torch with Real Warm Flame Glow
     function createTorch(x, y, z) {
       const g = new THREE.Group();
       g.position.set(x, y, z);
-      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.09, 1.48, 12), MAT.wood);
-      shaft.position.y = 0.74;
+      addContactShadow(g, 0.36, 0.32, 0, 0.02, 0);
+
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.088, 1.38, 14), MAT.barkLight);
+      shaft.position.y = 0.69;
       shaft.castShadow = true;
       g.add(shaft);
-      // Woven bamboo cup + rope wrap bands
-      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.10, 0.44, 12), MAT.wood);
-      cup.position.y = 1.54;
+
+      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.10, 0.42, 14), MAT.barkDark);
+      cup.position.y = 1.44;
+      cup.castShadow = true;
       g.add(cup);
-      [1.38, 1.68].forEach(ry => {
-        const band = new THREE.Mesh(new THREE.TorusGeometry(ry > 1.5 ? 0.19 : 0.12, 0.028, 8, 16), MAT.rope);
+
+      [1.28, 1.56].forEach(ry => {
+        const band = new THREE.Mesh(new THREE.TorusGeometry(ry > 1.4 ? 0.185 : 0.115, 0.026, 8, 18), MAT.rope);
         band.rotation.x = Math.PI / 2;
         band.position.y = ry;
         g.add(band);
       });
-      // Layered glowing teardrop flame + soft warm halo
-      const fOuter = new THREE.Mesh(new THREE.ConeGeometry(0.19, 0.54, 10), MAT.fireOuter);
-      fOuter.position.y = 1.98;
-      const fInner = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.34, 10), MAT.fireInner);
-      fInner.position.y = 1.90;
+
+      const fOuter = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.50, 12), MAT.fireOuter); fOuter.position.y = 1.88;
+      const fInner = new THREE.Mesh(new THREE.ConeGeometry(0.10, 0.32, 10), MAT.fireInner); fInner.position.y = 1.80;
       g.add(fOuter, fInner);
-      addHalo(g, '#ffb24a', 0, 2.02, 0, 1.25, 0.28);
-      g.userData = { fOuter, fInner, phase: Math.random() * 6 };
+      addSoftGlow(g, '#ffaa38', 0, 1.92, 0, 1.25, 0.32);
+
+      g.userData = { x, y, z, fOuter, fInner, phase: Math.random() * 6 };
       return g;
     }
 
-    // 5D. Sculpted Collectible 3D Fruits with Soft Glowing Halos!
+    // 6D. Cover-Matched Sculpted Fruits (Glowing Crescent Banana, Cross-Hatched Pineapple, Glossy Apple & Melon)
     function createFruitMesh(kind) {
       const g = new THREE.Group();
       if (kind === 'banana') {
         const bCurve = new THREE.CatmullRomCurve3([
-          new THREE.Vector3(-0.28, -0.18, 0),
-          new THREE.Vector3(0.02, -0.26, 0),
-          new THREE.Vector3(0.24, -0.02, 0),
-          new THREE.Vector3(0.22, 0.30, 0)
+          new THREE.Vector3(-0.36, -0.14, 0),
+          new THREE.Vector3(-0.02, -0.28, 0),
+          new THREE.Vector3(0.28, -0.04, 0),
+          new THREE.Vector3(0.26, 0.34, 0)
         ]);
-        const bGeo = new THREE.TubeGeometry(bCurve, 16, 0.095, 10, false);
+        const bGeo = new THREE.TubeGeometry(bCurve, 18, 0.115, 12, false);
         const bp = bGeo.attributes.position;
         for (let i = 0; i < bp.count; i++) {
-          const t = Math.floor(i / 11) / 16;
+          const t = Math.floor(i / 13) / 18;
           const pt = bCurve.getPoint(Math.min(1, t));
-          const taper = 0.45 + Math.sin(t * Math.PI) * 0.85;
+          const taper = 0.44 + Math.sin(t * Math.PI) * 0.86;
           bp.setXYZ(i, pt.x + (bp.getX(i) - pt.x) * taper, pt.y + (bp.getY(i) - pt.y) * taper, pt.z + (bp.getZ(i) - pt.z) * taper);
         }
         bGeo.computeVertexNormals();
         const bMesh = new THREE.Mesh(bGeo, MAT.banana);
         bMesh.castShadow = true;
-        const tipTop = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.04, 0.10, 6), MAT.bananaTip);
-        tipTop.position.set(0.22, 0.34, 0);
+        const tipTop = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.042, 0.10, 6), MAT.bananaTip);
+        tipTop.position.set(0.26, 0.38, 0);
         g.add(bMesh, tipTop);
-        addHalo(g, '#ffe35c', 0.04, 0.02, 0, 0.92, 0.24);
+        g.rotation.z = -0.18;
+        addSoftGlow(g, '#ffe35c', 0.04, 0.02, 0, 0.95, 0.24);
       } else if (kind === 'pineapple') {
-        const body = new THREE.Mesh(new THREE.SphereGeometry(0.25, 16, 14), MAT.pineapple);
+        const body = new THREE.Mesh(new THREE.SphereGeometry(0.25, 18, 16), MAT.pineapple);
         body.scale.set(0.86, 1.22, 0.86);
         body.castShadow = true;
         g.add(body);
         for (let i = 0; i < 6; i++) {
           const a = (i / 6) * Math.PI * 2;
-          const lf = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.30, 5), MAT.palmLeaf2);
-          lf.position.set(Math.cos(a) * 0.07, 0.36, Math.sin(a) * 0.07);
+          const lf = new THREE.Mesh(new THREE.ConeGeometry(0.068, 0.28, 6), MAT.palmLeaf2);
+          lf.position.set(Math.cos(a) * 0.07, 0.35, Math.sin(a) * 0.07);
           lf.rotation.z = -Math.cos(a) * 0.42;
           lf.rotation.x = Math.sin(a) * 0.42;
           g.add(lf);
         }
-        addHalo(g, '#ffae42', 0, 0.06, 0, 0.95, 0.24);
+        addSoftGlow(g, '#ffae42', 0, 0.06, 0, 1.0, 0.24);
       } else if (kind === 'melon') {
-        const body = new THREE.Mesh(new THREE.SphereGeometry(0.28, 18, 16), MAT.melon);
+        const body = new THREE.Mesh(new THREE.SphereGeometry(0.27, 20, 18), MAT.melon);
         body.castShadow = true;
-        const stem = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.02, 6, 10, Math.PI), MAT.wood);
-        stem.position.y = 0.28;
+        const stem = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.02, 6, 10, Math.PI), MAT.barkDark);
+        stem.position.y = 0.27;
         g.add(body, stem);
-        addHalo(g, '#5aff9e', 0, 0.02, 0, 0.98, 0.22);
+        addSoftGlow(g, '#5aff9e', 0, 0.02, 0, 1.0, 0.22);
       } else {
-        // Lathe-sculpted glossy dimpled apple
         const pts = [];
         for (let i = 0; i <= 14; i++) {
           const t = (i / 14) * Math.PI;
-          const r = 0.24 * Math.sin(t) * (1 + 0.14 * Math.sin(t * 2));
-          const y = -0.22 * Math.cos(t);
-          pts.push(new THREE.Vector2(Math.max(0.004, r), y));
+          pts.push(new THREE.Vector2(Math.max(0.004, 0.24 * Math.sin(t) * (1 + 0.14 * Math.sin(t * 2))), -0.22 * Math.cos(t)));
         }
         const appleMesh = new THREE.Mesh(new THREE.LatheGeometry(pts, 18), MAT.apple);
         appleMesh.castShadow = true;
-        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.025, 0.14, 6), MAT.wood);
-        stem.position.y = 0.24;
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.025, 0.14, 6), MAT.barkDark); stem.position.y = 0.24;
         const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.085, 8, 6), MAT.palmLeaf2);
-        leaf.scale.set(1.5, 0.35, 0.8);
-        leaf.position.set(0.10, 0.26, 0);
-        leaf.rotation.z = 0.35;
+        leaf.scale.set(1.5, 0.35, 0.8); leaf.position.set(0.10, 0.26, 0); leaf.rotation.z = 0.35;
         g.add(appleMesh, stem, leaf);
-        addHalo(g, '#ff6a6a', 0, 0.02, 0, 0.88, 0.22);
+        addSoftGlow(g, '#ff6a6a', 0, 0.02, 0, 0.9, 0.22);
       }
       return g;
     }
 
-    // 5E. Lathe-Sculpted True Organic Egg Shape + Cozy Mossy Nest!
+    // 6E. Cover-Matched Spotted Dinosaur Egg (True Ovoid Curve + Deep Grounding AO Shadow!)
     function createEggMesh(reward) {
       const g = new THREE.Group();
+      addContactShadow(g, 0.54, 0.46, 0, 0.02, 0);
       const pts = [];
-      for (let i = 0; i <= 20; i++) {
-        const t = i / 20;
-        const angle = t * Math.PI;
-        // True ovoid formula: fuller bottom, gracefully tapered top
+      for (let i = 0; i <= 22; i++) {
+        const angle = (i / 22) * Math.PI;
         const y = 0.56 - Math.cos(angle) * 0.56;
         const r = Math.sin(angle) * (0.42 - 0.11 * Math.cos(angle));
         pts.push(new THREE.Vector2(Math.max(0.002, r), y));
       }
       const eggMat = reward === 'skateboard' ? MAT.eggSkate : reward === 'fairy' ? MAT.eggFairy : MAT.eggAxe;
-      const shell = new THREE.Mesh(new THREE.LatheGeometry(pts, 24), eggMat);
+      const shell = new THREE.Mesh(new THREE.LatheGeometry(pts, 26), eggMat);
       shell.castShadow = true;
       shell.receiveShadow = true;
       g.add(shell);
-
-      // Cozy miniature grass/twig nest beneath the egg
-      const nest = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.075, 8, 18), MAT.rope);
-      nest.rotation.x = Math.PI / 2;
-      nest.position.y = 0.06;
-      g.add(nest);
       return g;
     }
 
     function createAxeMesh() {
       const g = new THREE.Group();
-      const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.05, 0.68, 10), MAT.wood);
-      const blade = makeRoundedBlock(0.36, 0.24, 0.08, 0.06, MAT.axeStone);
+      g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.05, 0.68, 10), MAT.barkLight));
+      const blade = makeRoundedMesh(0.36, 0.24, 0.08, 0.06, MAT.axeStone, 0.02);
       blade.position.set(0.14, 0.18, 0);
       const wrap = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.025, 6, 10), MAT.rope);
       wrap.position.set(0.02, 0.18, 0);
-      g.add(handle, blade, wrap);
+      g.add(blade, wrap);
       return g;
     }
 
-    // 5F. Cute Spiral-Shelled Vinyl Snail
     function createSnailMesh() {
       const g = new THREE.Group();
+      addContactShadow(g, 0.52, 0.34, 0, 0.018, 0);
       const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.18, 0.48, 8, 14), MAT.snailBody);
       body.rotation.z = Math.PI / 2;
       body.position.y = 0.19;
@@ -1503,8 +1604,7 @@
       g.add(shell);
       [-0.08, 0.08].forEach(ez => {
         const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.028, 0.26, 8), MAT.snailBody);
-        stalk.position.set(-0.34, 0.39, ez);
-        stalk.rotation.z = 0.28;
+        stalk.position.set(-0.34, 0.39, ez); stalk.rotation.z = 0.28;
         const eye = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), MAT.eye);
         eye.position.set(-0.39, 0.52, ez);
         const shine = new THREE.Mesh(new THREE.SphereGeometry(0.018, 6, 6), MAT.eyeShine);
@@ -1521,18 +1621,15 @@
       body.castShadow = true;
       g.add(body);
       const beak = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.28, 8), MAT.crowBeak);
-      beak.rotation.z = Math.PI / 2;
-      beak.position.set(-0.40, -0.02, 0);
+      beak.rotation.z = Math.PI / 2; beak.position.set(-0.40, -0.02, 0);
       g.add(beak);
       [-0.14, 0.14].forEach(ez => {
-        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), MAT.capWhite);
-        eye.position.set(-0.24, 0.06, ez);
-        const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.025, 6, 6), MAT.eye);
-        pupil.position.set(-0.27, 0.06, ez * 1.15);
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), MAT.capWhite); eye.position.set(-0.24, 0.06, ez);
+        const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.025, 6, 6), MAT.eye); pupil.position.set(-0.27, 0.06, ez * 1.15);
         g.add(eye, pupil);
       });
-      const wL = makeRoundedBlock(0.36, 0.06, 0.62, 0.14, MAT.crowBody); wL.position.set(0.04, 0.08, 0.38);
-      const wR = makeRoundedBlock(0.36, 0.06, 0.62, 0.14, MAT.crowBody); wR.position.set(0.04, 0.08, -0.38);
+      const wL = makeRoundedMesh(0.36, 0.06, 0.62, 0.14, MAT.crowBody, 0.02); wL.position.set(0.04, 0.08, 0.38);
+      const wR = makeRoundedMesh(0.36, 0.06, 0.62, 0.14, MAT.crowBody, 0.02); wR.position.set(0.04, 0.08, -0.38);
       g.add(wL, wR);
       g.userData = { wL, wR };
       return g;
@@ -1540,6 +1637,7 @@
 
     function createFirePitMesh() {
       const g = new THREE.Group();
+      addContactShadow(g, 0.58, 0.52, 0, 0.018, 0);
       for (let i = 0; i < 7; i++) {
         const a = (i / 7) * Math.PI * 2;
         const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.15, 1), MAT.stoneDark);
@@ -1547,35 +1645,31 @@
         rock.position.set(Math.cos(a) * 0.38, 0.09, Math.sin(a) * 0.38);
         g.add(rock);
       }
-      // Crossed firewood logs
       [-0.5, 0.5].forEach(ang => {
-        const log = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.62, 8), MAT.wood);
-        log.rotation.z = Math.PI / 2 - 0.25;
-        log.rotation.y = ang;
-        log.position.y = 0.14;
+        const log = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.62, 8), MAT.barkDark);
+        log.rotation.z = Math.PI / 2 - 0.25; log.rotation.y = ang; log.position.y = 0.14;
         g.add(log);
       });
-      const f1 = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.84, 10), MAT.fireOuter); f1.position.y = 0.48;
-      const f2 = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.58, 10), MAT.fireInner); f2.position.y = 0.38;
+      const f1 = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.82, 12), MAT.fireOuter); f1.position.y = 0.46;
+      const f2 = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.56, 10), MAT.fireInner); f2.position.y = 0.36;
       g.add(f1, f2);
-      addHalo(g, '#ff8e38', 0, 0.58, 0, 1.35, 0.26);
+      addSoftGlow(g, '#ff8e38', 0, 0.56, 0, 1.4, 0.30);
       g.userData = { f1, f2, phase: Math.random() * 6 };
       return g;
     }
 
-    // Lush Tiny Flowers, Grass Tufts & Mossy Pebbles scattered along each island!
     function createFloraCluster(x, y, z) {
       const g = new THREE.Group();
       g.position.set(x, y, z);
       for (let i = 0; i < 3; i++) {
-        const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.24, 5), MAT.palmLeaf2);
-        tuft.position.set((i - 1) * 0.11, 0.10, (i % 2) * 0.08);
-        tuft.rotation.z = (i - 1) * 0.25;
+        const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.22, 6), MAT.palmLeaf2);
+        tuft.position.set((i - 1) * 0.11, 0.09, (i % 2) * 0.08);
+        tuft.rotation.z = (i - 1) * 0.24;
         g.add(tuft);
       }
       const fMats = [MAT.flowerW, MAT.flowerC, MAT.flowerY];
-      const flower = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 8), fMats[Math.floor(Math.abs(x * 7)) % 3]);
-      flower.position.set(0.06, 0.24, 0.04);
+      const flower = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), fMats[Math.floor(Math.abs(x * 7)) % 3]);
+      flower.position.set(0.05, 0.21, 0.04);
       g.add(flower);
       return g;
     }
@@ -1584,21 +1678,22 @@
       const g = new THREE.Group();
       g.position.set(x, y, 0);
       [-1.25, 1.25].forEach(pz => {
-        const pillar = makeRoundedBlock(0.62, 3.25, 0.62, 0.16, MAT.stone);
-        pillar.position.set(0, 1.62, pz);
+        addContactShadow(g, 0.55, 0.55, 0, 0.02, pz);
+        const pillar = makeRoundedMesh(0.62, 3.2, 0.62, 0.16, MAT.stone, 0.08);
+        pillar.position.set(0, 1.6, pz);
         g.add(pillar);
         const rune = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.26, 0.34), MAT.totemGold);
-        rune.position.set(0, 2.30, pz);
+        rune.position.set(0, 2.28, pz);
         g.add(rune);
       });
-      const lintel = makeRoundedBlock(0.84, 0.62, 3.35, 0.20, MAT.stoneDark);
-      lintel.position.set(0, 3.35, 0);
+      const lintel = makeRoundedMesh(0.84, 0.62, 3.35, 0.20, MAT.stoneDark, 0.09);
+      lintel.position.set(0, 3.3, 0);
       g.add(lintel);
       const emblem = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), MAT.totemGold);
-      emblem.position.set(0, 4.05, 0);
+      emblem.position.set(0, 4.0, 0);
       g.add(emblem);
-      addHalo(g, '#ffd25a', 0, 4.05, 0, 2.2, 0.6);
-      const goalLight = new THREE.PointLight('#ffca52', 7.2, 11, 1.5);
+      addSoftGlow(g, '#ffd25a', 0, 4.0, 0, 1.8, 0.45);
+      const goalLight = new THREE.PointLight('#ffca52', 6.0, 10, 1.6);
       goalLight.position.set(0, 2.6, 0);
       g.add(goalLight);
       g.userData = { emblem };
@@ -1606,7 +1701,7 @@
     }
 
     // =========================================================================
-    // 6. WORLD CONTAINER, PARTICLE SYSTEM & GAME STATE
+    // 7. WORLD CONTAINER, PARTICLES & GAME STATE
     // =========================================================================
     const worldGroup = new THREE.Group();
     scene.add(worldGroup);
@@ -1622,13 +1717,8 @@
         const m = new THREE.Mesh(partGeo, mat);
         m.position.set(x, y, z);
         const a = Math.random() * Math.PI * 2;
-        const spd = 2.5 + Math.random() * 4.5;
-        m.userData = {
-          vx: Math.cos(a) * spd,
-          vy: 3.2 + Math.random() * 4.5,
-          vz: Math.sin(a) * spd * 0.6,
-          life: 0.45 + Math.random() * 0.35
-        };
+        const spd = 2.4 + Math.random() * 4.2;
+        m.userData = { vx: Math.cos(a) * spd, vy: 3.0 + Math.random() * 4.2, vz: Math.sin(a) * spd * 0.6, life: 0.45 + Math.random() * 0.35 };
         scene.add(m);
         particles.push(m);
       }
@@ -1643,13 +1733,13 @@
       vitality: 100,
       checkpointReached: false,
       shake: 0,
-      px: 2.2, py: 0.05, vx: 0, vy: 0,
+      px: 6.8, py: 0.02, vx: 0, vy: 0,
       facing: 1,
-      grounded: false,
+      grounded: true,
       coyote: 0,
       jumpBuf: 0,
       hasAxe: false,
-      hasSkate: false,
+      hasSkate: true,   // Start surfing the glowing acid-lime skateboard right on the cover-homage island!
       fairyTimer: 0,
       invulnTimer: 0,
       stumbleTimer: 0,
@@ -1664,7 +1754,7 @@
     };
 
     // =========================================================================
-    // 7. STAGE LOADER (COVER-GRADE LAYERED ISLANDS + CRYSTAL WATER + PARALLAX)
+    // 8. STAGE LOADER (BUILD FLOATING DIORAMA ISLANDS + COVER HOMAGE OPENING!)
     // =========================================================================
     function clearWorld() {
       while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
@@ -1684,33 +1774,29 @@
         gameState.score = 0;
         gameState.lives = 3;
         gameState.hasAxe = false;
-        gameState.hasSkate = false;
+        gameState.hasSkate = true;
       }
       gameState.vitality = 100;
       gameState.checkpointReached = false;
       gameState.fairyTimer = 0;
       gameState.invulnTimer = 0;
       gameState.stumbleTimer = 0;
-      gameState.px = 2.2;
-      gameState.py = 0.15;
+      // Start Hero prominently on Island 1 right beside the twin palms, torch, egg & banana (exact cover composition!)
+      gameState.px = idx === 0 ? 6.4 : 2.6;
+      gameState.py = 0.04;
       gameState.vx = 0;
       gameState.vy = 0;
       gameState.facing = 1;
 
-      const grassMat = new THREE.MeshStandardMaterial({
-        map: makeGrassTexture(theme.grass, theme.grassPath, theme.grassAccent),
-        roughness: 0.50,
-        metalness: 0.02
-      });
       const soilMat = new THREE.MeshStandardMaterial({
-        map: makeTerracottaTexture(theme.soilTop, theme.soilMid, theme.soilBot),
-        roughness: 0.68
+        map: makeClayPlinthTex(theme.soilTop, theme.soilMid, theme.soilBot),
+        roughness: 0.72
       });
-      const soilBaseMat = new THREE.MeshStandardMaterial({ color: theme.soilBot, roughness: 0.78 });
+      const soilDarkMat = new THREE.MeshStandardMaterial({ color: theme.soilBot, roughness: 0.85 });
 
       waterUniforms.uShallow.value.set(theme.waterShallow);
       waterUniforms.uDeep.value.set(theme.waterDeep);
-      waterUniforms.uFoam.value.set(theme.waterFoam);
+      waterUniforms.uRim.value.set(theme.waterRim);
 
       stageEntities = {
         platforms: [], movers: [], fruits: [], eggs: [], powerups: [],
@@ -1719,110 +1805,70 @@
         goalX: theme.length - 6
       };
 
-      // Build Sculpted Layered Diorama Island Blocks (emerald cap + warm terracotta plinth + flora!)
-      data.platforms.forEach(p => {
-        const cx = p.x + p.w / 2;
-        if (p.thin) {
-          const cap = makeRoundedBlock(p.w, 0.44, 3.0, 0.44, grassMat);
-          cap.position.set(cx, p.y - 0.22, 0);
-          worldGroup.add(cap);
-          const under = makeRoundedBlock(p.w - 0.22, 0.40, 2.7, 0.36, soilMat);
-          under.position.set(cx, p.y - 0.58, 0);
-          worldGroup.add(under);
-        } else {
-          // Lush rounded grass overhang cap
-          const cap = makeRoundedBlock(p.w, 0.54, 4.8, 0.56, grassMat);
-          cap.position.set(cx, p.y - 0.27, 0);
-          worldGroup.add(cap);
+      // Build every floating diorama island block independently!
+      data.platforms.forEach((p, pIdx) => {
+        worldGroup.add(buildDioramaIsland(p, theme, soilMat, soilDarkMat));
 
-          // Warm sculpted terracotta cliff cross-section
-          const mid = makeRoundedBlock(p.w - 0.24, 1.25, 4.45, 0.50, soilMat);
-          mid.position.set(cx, p.y - 1.12, 0);
-          worldGroup.add(mid);
-
-          // Deep sturdy rounded base slab beneath crystal water
-          const deep = makeRoundedBlock(p.w + 0.55, 0.92, 5.55, 0.62, soilBaseMat);
-          deep.position.set(cx, p.y - 2.38, 0);
-          worldGroup.add(deep);
-
-          // Lush background palm trees + scattered tropical flowers & smooth river pebbles!
-          const trees = Math.max(1, Math.floor(p.w / 6.2));
-          for (let t = 0; t < trees; t++) {
-            const tx = p.x + 2.0 + t * 5.8 + Math.sin(p.x + t * 2) * 0.8;
-            if (tx < p.x + p.w - 1.8 && Math.abs(tx - stageEntities.goalX) > 3.5) {
-              const palm = createPalmTree(tx, p.y, -1.78, 0.82 + (t % 3) * 0.16, t % 2 === 0 ? 1 : -1);
-              worldGroup.add(palm);
-              stageEntities.palms.push(palm);
+        if (!p.thin) {
+          // Island 0 gets the iconic cover twin palm trees!
+          if (idx === 0 && pIdx === 0) {
+            const p1 = createPalmTree(2.4, p.y, -1.35, 0.88, -1);
+            const p2 = createPalmTree(4.4, p.y, -1.78, 1.08, 1);
+            const p3 = createPalmTree(12.2, p.y, -1.82, 0.94, 1);
+            worldGroup.add(p1, p2, p3);
+            stageEntities.palms.push(p1, p2, p3);
+          } else {
+            const trees = Math.max(1, Math.floor(p.w / 6.8));
+            for (let t = 0; t < trees; t++) {
+              const tx = p.x + 2.2 + t * 6.2 + Math.sin(p.x + t * 2) * 0.7;
+              if (tx < p.x + p.w - 2.0 && Math.abs(tx - stageEntities.goalX) > 3.5) {
+                const palm = createPalmTree(tx, p.y, -1.75, 0.84 + (t % 3) * 0.15, t % 2 === 0 ? 1 : -1);
+                worldGroup.add(palm);
+                stageEntities.palms.push(palm);
+              }
             }
           }
-          // Tiny decorative flora tufts & smooth pebbles along front & back grass margins
-          const floras = Math.floor(p.w / 3.4);
+
+          // Scattered miniature flowers & grass tufts
+          const floras = Math.floor(p.w / 3.8);
           for (let f = 0; f < floras; f++) {
-            const fx = p.x + 1.4 + f * 3.2 + Math.cos(f * 3) * 0.4;
-            if (fx < p.x + p.w - 1.2) {
-              const fz = f % 2 === 0 ? -1.45 : 1.72;
-              worldGroup.add(createFloraCluster(fx, p.y, fz));
+            const fx = p.x + 1.5 + f * 3.5 + Math.cos(f * 3) * 0.35;
+            if (fx < p.x + p.w - 1.4) {
+              worldGroup.add(createFloraCluster(fx, p.y, f % 2 === 0 ? -1.45 : 1.72));
             }
           }
         }
         stageEntities.platforms.push({ minX: p.x, maxX: p.x + p.w, topY: p.y });
       });
 
-      // Crystal Jelly-Water Block surrounding the entire diorama base (just like the cover's translucent ocean rim!)
-      const crystalSea = makeRoundedBlock(theme.length + 14, 1.05, 6.2, 0.72, crystalWaterMat);
-      crystalSea.position.set(theme.length / 2, -1.32, 0);
-      crystalSea.castShadow = false;
-      crystalSea.receiveShadow = false;
-      worldGroup.add(crystalSea);
-
-      // Warm terracotta seabed slab underneath the crystal water so water refracts warm glow!
-      const seabedPlinth = makeRoundedBlock(theme.length + 14.2, 0.75, 6.3, 0.74, soilMat);
-      seabedPlinth.position.set(theme.length / 2, -2.22, 0);
-      seabedPlinth.castShadow = false;
-      worldGroup.add(seabedPlinth);
-
-      // Background Floating Mini-Diorama Parallax Islands (adds rich cinematic depth!)
-      for (let bx = 6; bx < theme.length + 6; bx += 22) {
-        const bgIs = new THREE.Group();
-        const bz = -9.5 - (bx % 3) * 2.2;
-        const by = 0.8 + Math.sin(bx) * 1.4;
-        bgIs.position.set(bx, by, bz);
-        bgIs.add(makeRoundedBlock(4.8, 0.45, 3.6, 0.55, grassMat));
-        const bgSoil = makeRoundedBlock(4.5, 1.1, 3.3, 0.48, soilMat);
-        bgSoil.position.y = -0.75;
-        bgIs.add(bgSoil);
-        bgIs.add(createPalmTree(-0.8, 0.22, 0, 0.72, 1));
-        bgIs.add(createTorch(1.0, 0.22, 0.4));
-        worldGroup.add(bgIs);
-      }
-
-      // Moving golden totem platforms
+      // Moving golden totem stepping platforms
       data.movers.forEach(mv => {
-        const mesh = makeRoundedBlock(mv.w, 0.48, 3.0, 0.38, MAT.totemGold);
+        const mesh = makeRoundedMesh(mv.w, 0.48, 3.0, 0.42, MAT.totemGold, 0.10);
         mesh.position.set(mv.x, mv.y - 0.24, 0);
         worldGroup.add(mesh);
         stageEntities.movers.push({ ...mv, baseX: mv.x, baseY: mv.y, prevX: mv.x, prevY: mv.y, mesh });
       });
 
-      // Glowing Bamboo Tiki Torches
-      data.torches.forEach(tx => {
-        const plat = stageEntities.platforms.find(p => tx >= p.minX && tx <= p.maxX && p.topY < 1.5);
+      // Bamboo Tiki Torches
+      data.torches.forEach(tc => {
+        const plat = stageEntities.platforms.find(p => tc.x >= p.minX && tc.x <= p.maxX && p.topY < 1.5);
         const ty = plat ? plat.topY : 0;
-        const torch = createTorch(tx, ty, -1.35);
+        const torch = createTorch(tc.x, ty, tc.z);
         worldGroup.add(torch);
         stageEntities.torches.push(torch);
       });
 
-      // Mid-Stage Checkpoint Flag
+      // Mid-stage Checkpoint Flag
       const cpPlat = stageEntities.platforms.find(p => theme.checkpointX >= p.minX && theme.checkpointX <= p.maxX && p.topY < 1.5);
       const cpY = cpPlat ? cpPlat.topY : 0;
       const cpGroup = new THREE.Group();
-      cpGroup.position.set(theme.checkpointX, cpY, -1.0);
+      cpGroup.position.set(theme.checkpointX, cpY, -1.1);
+      addContactShadow(cpGroup, 0.36, 0.36, 0, 0.02, 0);
       const cpPole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 2.3, 10), MAT.stone);
       cpPole.position.y = 1.15;
       cpGroup.add(cpPole);
-      const flagMat = new THREE.MeshStandardMaterial({ color: '#ff6b4a', emissive: '#b82810', emissiveIntensity: 0.6, roughness: 0.35 });
-      const flag = makeRoundedBlock(0.92, 0.50, 0.10, 0.12, flagMat);
+      const flagMat = new THREE.MeshStandardMaterial({ color: '#ff6b4a', emissive: '#b82810', emissiveIntensity: 0.65, roughness: 0.35 });
+      const flag = makeRoundedMesh(0.92, 0.50, 0.10, 0.12, flagMat, 0.03);
       flag.position.set(0.48, 1.98, 0);
       cpGroup.add(flag);
       worldGroup.add(cpGroup);
@@ -1846,21 +1892,26 @@
       // Giant Spotted Dinosaur Eggs
       data.eggs.forEach(e => {
         const mesh = createEggMesh(e.reward);
-        mesh.position.set(e.x, e.y, 0);
+        const ez = e.z || 0;
+        mesh.position.set(e.x, e.y, ez);
         worldGroup.add(mesh);
-        stageEntities.eggs.push({ x: e.x, y: e.y, reward: e.reward, hp: 2, mesh, opened: false });
+        stageEntities.eggs.push({ x: e.x, y: e.y, z: ez, reward: e.reward, hp: 2, mesh, opened: false });
       });
 
       // Smooth Mossy Trip Stones
       data.stones.forEach(sx => {
         const plat = stageEntities.platforms.find(p => sx >= p.minX && sx <= p.maxX && p.topY < 1.5);
         const sy = plat ? plat.topY : 0;
+        const g = new THREE.Group();
+        g.position.set(sx, sy, 0);
+        addContactShadow(g, 0.45, 0.38, 0, 0.018, 0);
         const mesh = new THREE.Mesh(new THREE.DodecahedronGeometry(0.32, 2), MAT.stone);
         mesh.scale.set(1.18, 0.68, 0.96);
-        mesh.position.set(sx, sy + 0.16, 0);
+        mesh.position.y = 0.16;
         mesh.castShadow = true;
-        worldGroup.add(mesh);
-        stageEntities.stones.push({ x: sx, y: sy, mesh, broken: false });
+        g.add(mesh);
+        worldGroup.add(g);
+        stageEntities.stones.push({ x: sx, y: sy, mesh: g, broken: false });
       });
 
       // Campfires
@@ -1877,10 +1928,9 @@
       data.springs.forEach(sp => {
         const g = new THREE.Group();
         g.position.set(sp.x, sp.y, 0);
-        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 0.18, 16), MAT.stoneDark);
-        base.position.y = 0.09;
-        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.16, 18), MAT.springPad);
-        cap.position.y = 0.28;
+        addContactShadow(g, 0.46, 0.42, 0, 0.018, 0);
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 0.18, 16), MAT.stoneDark); base.position.y = 0.09;
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.16, 18), MAT.springPad); cap.position.y = 0.28;
         g.add(base, cap);
         worldGroup.add(g);
         stageEntities.springs.push({ x: sp.x, y: sp.y, cap, bounce: 0 });
@@ -1894,7 +1944,7 @@
         stageEntities.snails.push({ ...sn, dir: -1, alive: true, mesh });
       });
 
-      // Swooping Crows
+      // Crows
       data.crows.forEach(cr => {
         const mesh = createCrowMesh();
         mesh.position.set(cr.x, cr.y, 0);
@@ -1911,30 +1961,28 @@
         stageEntities.boulders.push({ ...bd, x: bd.spawnX, mesh });
       });
 
+      // Position camera cleanly on Island 1 immediately on load!
+      camera.position.set(gameState.px - 6.8, 13.8, 22.8);
+      camera.lookAt(gameState.px + 0.6, 0.35, -0.35);
+
       applyTheme(gameState.theme);
       syncHUD();
     }
 
     // =========================================================================
-    // 8. THEME SWITCHER & HUD
+    // 9. THEME SWITCHER & HUD CONTROLS
     // =========================================================================
     const btnTheme = document.getElementById('btn-theme');
     function applyTheme(t) {
       gameState.theme = t;
-      const st = STAGE_THEMES[gameState.stageIndex];
       const isDay = t === 'day';
       document.body.classList.toggle('theme-day', isDay);
-      document.body.style.backgroundColor = isDay ? st.dayBg : st.nightBg;
       scene.background = isDay ? bgTexDay[gameState.stageIndex] : bgTexNight[gameState.stageIndex];
-      scene.fog.color.set(isDay ? st.dayBg : st.nightBg);
-      scene.fog.density = isDay ? 0.005 : 0.0085;
-
-      hemiLight.color.set(isDay ? '#e8fbff' : '#85a6e8');
-      hemiLight.groundColor.set(isDay ? '#88a894' : '#2c2228');
-      hemiLight.intensity = isDay ? 1.15 : 0.85;
-      keyLight.intensity = isDay ? 2.0 : 1.75;
-      heroLight.intensity = isDay ? 0.9 : 1.85;
-      bloomPass.strength = isDay ? 0.14 : 0.26;
+      hemiLight.color.set(isDay ? '#e8fbff' : '#84a4dc');
+      hemiLight.groundColor.set(isDay ? '#8ea894' : '#332422');
+      hemiLight.intensity = isDay ? 1.05 : 0.68;
+      keyLight.intensity = isDay ? 1.75 : 1.38;
+      bloomPass.strength = isDay ? 0.14 : 0.24;
       btnTheme.textContent = isDay ? '白天' : '夜岛';
       btnTheme.classList.toggle('is-active', isDay);
     }
@@ -2000,14 +2048,14 @@
       stageSelectRow.style.display = (kind === 'menu' || kind === 'gameover' || kind === 'victory') ? 'flex' : 'none';
 
       if (kind === 'menu') {
-        modalEyebrow.textContent = 'FC 经典重制 · 3D 微缩手办版';
+        modalEyebrow.textContent = 'FC 经典重制 · 封面级 3D 手办微缩盒';
         modalTitle.textContent = '暗黑微缩 · 冒险岛 3D';
-        modalDesc.textContent = '在圆润 3D 浮空微缩海岛与晶莹海水间奔跑跳跃，吃发光水果续命，敲开斑点蛋获取石斧、霓虹滑板与护盾精灵，闯过三大主题关卡！';
+        modalDesc.textContent = '在玻璃果冻海面包裹的圆润浮空微缩岛块间疾驰，踩上酸柠绿发光滑板、吃发光水果续命、砸斑点恐龙蛋获取石斧与护盾精灵，闯过三大主题关卡！';
         btnStart.textContent = '开始冒险 (Space)';
       } else if (kind === 'clear') {
         modalEyebrow.textContent = `STAGE ${STAGE_THEMES[gameState.stageIndex].id} CLEAR!`;
         modalTitle.textContent = `${STAGE_THEMES[gameState.stageIndex].name} 通关！`;
-        modalDesc.textContent = `当前得分 ${gameState.score} 分。下一关地形更惊险，带上你的装备继续向岛屿深处进发！`;
+        modalDesc.textContent = `当前得分 ${gameState.score} 分。下一关浮空岛链更加惊险，带上装备继续前进！`;
         btnStart.textContent = `前往下一关：${STAGE_THEMES[gameState.stageIndex + 1].name}`;
       } else if (kind === 'victory') {
         modalEyebrow.textContent = 'ALL 3 STAGES CLEARED · 冒险大师';
@@ -2017,7 +2065,7 @@
       } else if (kind === 'gameover') {
         modalEyebrow.textContent = 'GAME OVER';
         modalTitle.textContent = '体力耗尽，冒险暂歇';
-        modalDesc.textContent = `本次冒险得分 ${gameState.score} 分。记住多吃水果、砸开斑点蛋拿滑板与石斧会轻松很多！`;
+        modalDesc.textContent = `本次冒险得分 ${gameState.score} 分。多吃发光水果、活用滑板挡伤与石斧清怪会轻松很多！`;
         btnStart.textContent = '重新开始当前关';
       }
     }
@@ -2058,7 +2106,7 @@
     document.getElementById('btn-menu').addEventListener('click', () => showOverlay('menu'));
 
     // =========================================================================
-    // 9. INPUTS & GAMEPLAY MECHANICS
+    // 10. INPUT HANDLING & GAMEPLAY MECHANICS
     // =========================================================================
     const keys = { left: false, right: false, jump: false };
 
@@ -2073,7 +2121,7 @@
 
       let kickedEgg = false;
       stageEntities.eggs.forEach(egg => {
-        if (!egg.opened && Math.abs(egg.x - gameState.px) < 1.55 && Math.abs(egg.y - gameState.py) < 1.2) {
+        if (!egg.opened && Math.abs(egg.x - gameState.px) < 1.85 && Math.abs(egg.y - gameState.py) < 1.3) {
           hitEgg(egg);
           kickedEgg = true;
         }
@@ -2091,14 +2139,7 @@
       const mesh = createAxeMesh();
       mesh.position.set(gameState.px + gameState.facing * 0.45, gameState.py + 0.85, 0);
       scene.add(mesh);
-      stageEntities.axes.push({
-        x: mesh.position.x,
-        y: mesh.position.y,
-        vx: gameState.facing * 12.8 + gameState.vx * 0.35,
-        vy: 5.6,
-        life: 1.15,
-        mesh
-      });
+      stageEntities.axes.push({ x: mesh.position.x, y: mesh.position.y, vx: gameState.facing * 12.8 + gameState.vx * 0.35, vy: 5.6, life: 1.15, mesh });
     }
 
     window.addEventListener('keydown', e => {
@@ -2143,16 +2184,16 @@
       if (egg.opened) return;
       egg.hp -= 1;
       sfx.crack();
-      spawnBurst(egg.x, egg.y + 0.6, 0, '#faf6ec', 8);
+      spawnBurst(egg.x, egg.y + 0.6, egg.z || 0, '#f3ebd8', 8);
       egg.mesh.scale.set(1.18, 0.84, 1.18);
       if (egg.hp <= 0) {
         egg.opened = true;
         worldGroup.remove(egg.mesh);
         gameState.score += 150;
-        spawnBurst(egg.x, egg.y + 0.6, 0, '#d2ff4d', 14);
+        spawnBurst(egg.x, egg.y + 0.6, egg.z || 0, '#d2ff4d', 14);
         let pMesh;
         if (egg.reward === 'axe') pMesh = createAxeMesh();
-        else if (egg.reward === 'skateboard') pMesh = makeRoundedBlock(0.96, 0.12, 0.42, 0.18, MAT.skateNeon);
+        else if (egg.reward === 'skateboard') pMesh = makeRoundedMesh(0.96, 0.10, 0.42, 0.18, MAT.skateNeon, 0.02);
         else pMesh = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 12), MAT.fairy);
         pMesh.position.set(egg.x, egg.y + 0.75, 0);
         scene.add(pMesh);
@@ -2167,7 +2208,7 @@
         gameState.hasSkate = false;
         gameState.invulnTimer = 1.45;
         gameState.vy = 6.2;
-        gameState.shake = 0.35;
+        gameState.shake = 0.25;
         sfx.stumble();
         spawnBurst(gameState.px, gameState.py + 0.4, 0, '#d2ff4d', 14);
         showToast('霓虹滑板替你挡下了一次伤害！');
@@ -2178,7 +2219,7 @@
       sfx.hurt();
       gameState.lives -= 1;
       gameState.hasSkate = false;
-      gameState.shake = 0.48;
+      gameState.shake = 0.36;
       spawnBurst(gameState.px, gameState.py + 0.6, 0, '#ff5d3a', 18);
 
       if (gameState.lives <= 0) {
@@ -2188,10 +2229,10 @@
       }
 
       const st = STAGE_THEMES[gameState.stageIndex];
-      const spawnX = gameState.checkpointReached ? st.checkpointX : 2.2;
+      const spawnX = gameState.checkpointReached ? st.checkpointX : (gameState.stageIndex === 0 ? 6.4 : 2.6);
       const plat = stageEntities.platforms.find(p => spawnX >= p.minX && spawnX <= p.maxX && p.topY < 1.5);
       gameState.px = spawnX;
-      gameState.py = (plat ? plat.topY : 0) + 0.8;
+      gameState.py = (plat ? plat.topY : 0) + 0.6;
       gameState.vx = 0;
       gameState.vy = 0;
       gameState.vitality = 100;
@@ -2201,7 +2242,7 @@
     }
 
     // =========================================================================
-    // 10. SIMULATION & RENDER LOOP
+    // 11. SIMULATION & STUDIO RENDER LOOP
     // =========================================================================
     const clock = new THREE.Clock();
 
@@ -2214,12 +2255,8 @@
       if (gameState.stumbleTimer > 0) gameState.stumbleTimer -= dt;
       if (gameState.fairyTimer > 0) gameState.fairyTimer = Math.max(0, gameState.fairyTimer - dt);
 
-      gameState.vitality -= (gameState.hasSkate ? 2.8 : 3.4) * dt;
-      if (gameState.vitality <= 0) {
-        gameState.vitality = 0;
-        hurtHero(true);
-        return;
-      }
+      gameState.vitality -= (gameState.hasSkate ? 2.6 : 3.2) * dt;
+      if (gameState.vitality <= 0) { gameState.vitality = 0; hurtHero(true); return; }
 
       stageEntities.movers.forEach(mv => {
         mv.prevX = mv.x; mv.prevY = mv.y;
@@ -2228,23 +2265,20 @@
         mv.mesh.position.set(mv.x, mv.y - 0.24, 0);
       });
 
-      const maxSpd = gameState.hasSkate ? 9.6 : 6.8;
-      const accel = gameState.grounded ? 42 : 24;
+      // Responsive Skateboard & On-Foot controls (smooth brake/reverse even on skateboard!)
+      const maxSpd = gameState.hasSkate ? 8.8 : 6.8;
+      const accel = gameState.grounded ? 38 : 22;
       let targetVx = 0;
-      if (gameState.hasSkate) {
-        targetVx = keys.left ? 3.8 : keys.right ? maxSpd + 1.4 : maxSpd * 0.86;
-        gameState.facing = 1;
-      } else {
-        if (keys.left) { targetVx = -maxSpd; gameState.facing = -1; }
-        else if (keys.right) { targetVx = maxSpd; gameState.facing = 1; }
-      }
-      if (gameState.stumbleTimer > 0) targetVx *= 0.35;
+      if (keys.left) { targetVx = gameState.hasSkate ? -5.2 : -maxSpd; gameState.facing = -1; }
+      else if (keys.right) { targetVx = maxSpd; gameState.facing = 1; }
+      else if (gameState.hasSkate) { targetVx = 0; } // Lets player admire diorama & control speed cleanly!
 
+      if (gameState.stumbleTimer > 0) targetVx *= 0.35;
       const diff = targetVx - gameState.vx;
       gameState.vx += Math.sign(diff) * Math.min(Math.abs(diff), accel * dt);
 
       if (gameState.jumpBuf > 0 && gameState.coyote > 0) {
-        gameState.vy = gameState.hasSkate ? 12.2 : 11.4;
+        gameState.vy = gameState.hasSkate ? 12.6 : 11.8;
         gameState.grounded = false;
         gameState.coyote = 0;
         gameState.jumpBuf = 0;
@@ -2255,22 +2289,21 @@
 
       const prevY = gameState.py;
       gameState.vy -= 29.5 * dt;
-      gameState.px = Math.max(0.5, gameState.px + gameState.vx * dt);
+      gameState.px = Math.max(0.6, gameState.px + gameState.vx * dt);
       gameState.py += gameState.vy * dt;
 
       gameState.grounded = false;
       const checkSurface = (minX, maxX, topY, carryDx = 0) => {
-        if (gameState.px + 0.28 >= minX && gameState.px - 0.28 <= maxX) {
+        if (gameState.px + 0.30 >= minX && gameState.px - 0.30 <= maxX) {
           if (gameState.vy <= 0 && prevY >= topY - 0.16 && gameState.py <= topY + 0.06) {
             gameState.py = topY;
             gameState.vy = 0;
             gameState.grounded = true;
-            gameState.coyote = 0.11;
+            gameState.coyote = 0.12;
             gameState.px += carryDx;
           }
         }
       };
-
       stageEntities.platforms.forEach(p => checkSurface(p.minX, p.maxX, p.topY, 0));
       stageEntities.movers.forEach(mv => checkSurface(mv.x - mv.w / 2, mv.x + mv.w / 2, mv.y, mv.x - mv.prevX));
 
@@ -2299,9 +2332,9 @@
 
       stageEntities.fruits.forEach(f => {
         if (f.collected) return;
-        f.mesh.rotation.y = t * 2.2 + f.phase;
-        f.mesh.position.y = f.y + Math.sin(t * 3.1 + f.phase) * 0.12;
-        if (Math.hypot(f.x - gameState.px, f.y - (gameState.py + 0.65)) < 0.88) {
+        f.mesh.rotation.y = f.kind === 'banana' ? (Math.sin(t * 1.4 + f.phase) * 0.45) : (t * 2.0 + f.phase);
+        f.mesh.position.y = f.y + Math.sin(t * 2.9 + f.phase) * 0.10;
+        if (Math.hypot(f.x - gameState.px, f.y - (gameState.py + 0.65)) < 0.92) {
           f.collected = true;
           worldGroup.remove(f.mesh);
           gameState.vitality = Math.min(100, gameState.vitality + f.val);
@@ -2314,7 +2347,7 @@
       stageEntities.eggs.forEach(egg => {
         if (egg.opened) return;
         egg.mesh.scale.lerp(new THREE.Vector3(1, 1, 1), 10 * dt);
-        if (Math.abs(egg.x - gameState.px) < 0.72 && Math.abs(egg.y - gameState.py) < 0.7 && gameState.vy < -1.5) {
+        if (Math.abs(egg.x - gameState.px) < 0.85 && Math.abs(egg.y - gameState.py) < 0.75 && gameState.vy < -1.5) {
           hitEgg(egg);
           gameState.vy = 6.8;
         }
@@ -2326,7 +2359,7 @@
         p.y = Math.max(p.y + p.vy * dt, 0.55);
         p.mesh.position.set(p.x, p.y + Math.sin(t * 4) * 0.08, 0);
         p.mesh.rotation.y = t * 2.8;
-        if (Math.hypot(p.x - gameState.px, p.y - (gameState.py + 0.65)) < 0.95) {
+        if (Math.hypot(p.x - gameState.px, p.y - (gameState.py + 0.65)) < 0.98) {
           p.taken = true;
           scene.remove(p.mesh);
           sfx.powerup();
@@ -2344,7 +2377,7 @@
           sp.cap.position.y = 0.28 + Math.sin(sp.bounce * Math.PI) * 0.25;
         }
         if (Math.abs(sp.x - gameState.px) < 0.68 && Math.abs(sp.y - gameState.py) < 0.55 && gameState.vy <= 1) {
-          gameState.vy = 15.6;
+          gameState.vy = 15.8;
           gameState.grounded = false;
           sp.bounce = 1;
           sfx.spring();
@@ -2365,7 +2398,7 @@
             gameState.stumbleTimer = 0.75;
             gameState.vitality = Math.max(0, gameState.vitality - 14);
             gameState.vy = 4.2;
-            gameState.shake = 0.22;
+            gameState.shake = 0.18;
             sfx.stumble();
             showToast('绊到石头！体力 -14%');
           }
@@ -2429,7 +2462,7 @@
 
         let hit = false;
         stageEntities.eggs.forEach(egg => {
-          if (!hit && !egg.opened && Math.hypot(ax.x - egg.x, ax.y - (egg.y + 0.55)) < 0.72) { hitEgg(egg); hit = true; }
+          if (!hit && !egg.opened && Math.hypot(ax.x - egg.x, ax.y - (egg.y + 0.55)) < 0.85) { hitEgg(egg); hit = true; }
         });
         stageEntities.snails.forEach(sn => {
           if (!hit && sn.alive && Math.hypot(ax.x - sn.x, ax.y - (sn.y + 0.4)) < 0.68) {
@@ -2457,15 +2490,21 @@
 
       if (gameState.mode === 'playing') updateGameplay(dt, t);
 
-      // Animate Sculpted Toy Hero (slight 3/4 turn toward +Z camera shows rosy cheeks & glossy eyes!)
+      // Animate Sculpted Vinyl-Toy Hero (3/4 turned toward camera so cute eyes & cheeks shine!)
       const h = hero.userData;
       hero.position.set(gameState.px, gameState.py + (gameState.hasSkate ? 0.16 : 0), 0);
-      hero.rotation.y = gameState.facing > 0 ? -0.42 : Math.PI + 0.42;
+      hero.rotation.y = gameState.facing > 0 ? -0.52 : Math.PI + 0.52;
       h.skate.visible = gameState.hasSkate;
+      h.skateGlowDecal.visible = gameState.hasSkate && gameState.grounded;
+      h.shadowDecal.visible = gameState.grounded;
       h.fairy.visible = gameState.fairyTimer > 0;
       if (h.fairy.visible) {
         h.fairy.position.set(Math.cos(t * 5.2) * 0.85, 1.38 + Math.sin(t * 4.5) * 0.22, Math.sin(t * 5.2) * 0.65);
       }
+
+      // Real Acid-Lime Skateboard Underglow Light
+      skateGlowLight.intensity = gameState.hasSkate ? 1.55 : 0;
+      skateGlowLight.position.set(gameState.px, gameState.py + 0.30, 0.35);
 
       const speedRatio = Math.min(1, Math.abs(gameState.vx) / 6.5);
       if (gameState.grounded && !gameState.hasSkate) {
@@ -2475,14 +2514,14 @@
         h.armL.rotation.z = -swing * 0.85;
         h.armR.rotation.z = gameState.throwAnim > 0 ? 1.45 : swing * 0.85;
         h.body.position.y = Math.abs(Math.sin(t * 15)) * 0.07 * speedRatio;
-        h.body.rotation.z = -0.08 * speedRatio;
+        h.body.rotation.z = -0.07 * speedRatio;
       } else if (gameState.hasSkate) {
         h.legL.rotation.z = 0.22;
         h.legR.rotation.z = -0.22;
-        h.armL.rotation.z = 0.55;
-        h.armR.rotation.z = gameState.throwAnim > 0 ? 1.45 : -0.45;
-        h.body.position.y = Math.sin(t * 12) * 0.03;
-        h.body.rotation.z = -0.12;
+        h.armL.rotation.z = 0.58;
+        h.armR.rotation.z = gameState.throwAnim > 0 ? 1.45 : -0.52;
+        h.body.position.y = Math.sin(t * 10) * 0.025;
+        h.body.rotation.z = -0.08 * speedRatio;
       } else {
         h.legL.rotation.z = 0.45;
         h.legR.rotation.z = -0.45;
@@ -2491,26 +2530,38 @@
       }
       hero.visible = !(gameState.invulnTimer > 0 && Math.floor(t * 16) % 2 === 0);
 
-      // Swaying palm crowns, flickering torches, idle fruit bobbing even on menu
-      stageEntities.palms.forEach(p => {
-        p.userData.crown.rotation.z = Math.sin(t * 1.4 + p.userData.phase) * 0.05;
-      });
+      // Bind the 2 dynamic warm PointLights to the 2 nearest Tiki Torches -> real warm fire spill on grass & eggs!
+      if (stageEntities.torches.length > 0) {
+        const sorted = [...stageEntities.torches].sort((a, b) => Math.abs(a.userData.x - gameState.px) - Math.abs(b.userData.x - gameState.px));
+        torchLights.forEach((tl, idx) => {
+          const tc = sorted[idx];
+          if (tc) {
+            tl.position.set(tc.userData.x, tc.userData.y + 2.05, tc.userData.z + 0.35);
+            tl.intensity = (gameState.theme === 'day' ? 1.4 : 4.8) + Math.sin(t * 11 + idx * 2) * 0.45;
+          } else {
+            tl.intensity = 0;
+          }
+        });
+      }
+
+      // Gentle ambient motion
+      stageEntities.palms.forEach(p => { p.userData.crown.rotation.z = Math.sin(t * 1.3 + p.userData.phase) * 0.04; });
       stageEntities.torches.forEach(tc => {
         const ph = tc.userData.phase;
-        tc.userData.fOuter.scale.y = 0.88 + Math.sin(t * 12 + ph) * 0.22;
-        tc.userData.fInner.scale.y = 0.9 + Math.cos(t * 16 + ph) * 0.2;
+        tc.userData.fOuter.scale.y = 0.88 + Math.sin(t * 12 + ph) * 0.2;
+        tc.userData.fInner.scale.y = 0.9 + Math.cos(t * 16 + ph) * 0.18;
       });
       if (gameState.mode !== 'playing') {
         stageEntities.fruits.forEach(f => {
           if (!f.collected) {
-            f.mesh.rotation.y = t * 1.6 + f.phase;
-            f.mesh.position.y = f.y + Math.sin(t * 2.5 + f.phase) * 0.10;
+            f.mesh.rotation.y = f.kind === 'banana' ? (Math.sin(t * 1.2 + f.phase) * 0.42) : (t * 1.4 + f.phase);
+            f.mesh.position.y = f.y + Math.sin(t * 2.4 + f.phase) * 0.09;
           }
         });
       }
       if (stageEntities.goalTotem) {
         stageEntities.goalTotem.userData.emblem.rotation.y = t * 1.6;
-        stageEntities.goalTotem.userData.emblem.position.y = 4.05 + Math.sin(t * 2.8) * 0.14;
+        stageEntities.goalTotem.userData.emblem.position.y = 4.0 + Math.sin(t * 2.8) * 0.14;
       }
 
       for (let i = particles.length - 1; i >= 0; i--) {
@@ -2524,25 +2575,25 @@
         if (p.userData.life <= 0) { scene.remove(p); particles.splice(i, 1); }
       }
 
-      // Isometric-Tilted Diorama Follow Camera (reveals grass path, jelly water & terracotta plinth!)
-      const lookAhead = gameState.facing * 2.4 + (gameState.hasSkate ? 1.3 : 0);
-      const targetCamX = Math.max(4.0, gameState.px + lookAhead);
-      const targetCamY = 6.6 + Math.max(0, gameState.py * 0.42);
+      // Telephoto 3/4 Isometric Diorama Follow Camera (exact collector-box aesthetic!)
+      const focusX = Math.max(6.8, gameState.px + (gameState.vx * 0.18));
+      const focusY = Math.max(0.2, gameState.py * 0.30 + 0.25);
       if (gameState.shake > 0) gameState.shake = Math.max(0, gameState.shake - dt * 1.8);
       const sx = (Math.random() - 0.5) * gameState.shake;
       const sy = (Math.random() - 0.5) * gameState.shake;
 
-      camera.position.x += (targetCamX - 2.6 - camera.position.x) * Math.min(1, dt * 5.0);
-      camera.position.y += (targetCamY - camera.position.y) * Math.min(1, dt * 4.5);
-      camera.position.z += (14.8 - camera.position.z) * Math.min(1, dt * 4.5);
-      camera.position.x += sx;
-      camera.position.y += sy;
-      camera.lookAt(camera.position.x + 2.3, Math.max(0.4, gameState.py * 0.35 + 0.75), -0.35);
+      const targetCamX = focusX - 8.2;
+      const targetCamY = focusY + 13.4;
+      const targetCamZ = 22.8;
 
-      keyLight.position.set(gameState.px + 10, 24, 15);
-      keyLight.target.position.set(gameState.px, 0, 0);
+      camera.position.x += (targetCamX - camera.position.x) * Math.min(1, dt * 4.5) + sx;
+      camera.position.y += (targetCamY - camera.position.y) * Math.min(1, dt * 4.2) + sy;
+      camera.position.z += (targetCamZ - camera.position.z) * Math.min(1, dt * 4.2);
+      camera.lookAt(focusX + 0.4, focusY, -0.35);
+
+      keyLight.position.set(focusX + 12, 26, 16);
+      keyLight.target.position.set(focusX, 0, 0);
       keyLight.target.updateMatrixWorld();
-      heroLight.position.set(gameState.px + 0.6, gameState.py + 2.6, 3.2);
 
       composer.render();
     }
