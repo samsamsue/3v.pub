@@ -414,11 +414,6 @@
 
   <script type="module">
     import * as THREE from 'three';
-    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
     // =========================================================================
     // 1. PURE WEBAUDIO 8-BIT NES CHIPTUNE SYNTHESIZER
@@ -496,28 +491,72 @@
     const sfx = new RetroAudio();
 
     // =========================================================================
-    // 2. BLENDER-STUDIO RENDERER, TELEPHOTO ISOMETRIC CAMERA & SOFT BLOOM
+    // 2. ZERO-LIGHT PURE-COLOR CLAY RENDERER & TELEPHOTO ISOMETRIC CAMERA
+    //    (No dynamic lights, no RoomEnvironment haze, no Bloom washout!)
     // =========================================================================
     const canvas = document.getElementById('game-canvas');
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.98;
+    renderer.toneMapping = THREE.NoToneMapping; // 100% faithful pure sRGB colors!
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     const scene = new THREE.Scene();
 
-    // Velvety Studio Softbox Environment (controlled low intensity prevents washed-out highlights!)
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
-    scene.environment = envRT.texture;
-    scene.environmentIntensity = 0.28;
-    pmrem.dispose();
+    // Velvety Matte-Clay MatCap Textures (pure 3D volume without any light color-muddying!)
+    function makeClayMatcap(brightMode = false) {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = brightMode ? '#8a92a4' : '#586074';
+      ctx.fillRect(0, 0, 256, 256);
 
-    // Signature Dark Obsidian Micro-Dot Grid Background (matching cover pixel-for-pixel!)
+      // Soft sculpted top-left clay studio shading (pure neutral, zero plastic glare!)
+      const g = ctx.createRadialGradient(96, 80, 10, 128, 128, 134);
+      if (brightMode) {
+        g.addColorStop(0.00, '#ffffff');
+        g.addColorStop(0.45, '#f2f3f6');
+        g.addColorStop(0.78, '#b8becb');
+        g.addColorStop(1.00, '#788092');
+      } else {
+        g.addColorStop(0.00, '#ffffff');
+        g.addColorStop(0.38, '#e8eaf0');
+        g.addColorStop(0.74, '#9ea5b6');
+        g.addColorStop(1.00, '#5a6275');
+      }
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(128, 128, 128, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Gentle soft rim highlight along edge to separate dark clay silhouettes cleanly
+      const rim = ctx.createRadialGradient(128, 128, 96, 128, 128, 128);
+      rim.addColorStop(0.0, 'rgba(255,255,255,0)');
+      rim.addColorStop(0.82, 'rgba(255,255,255,0)');
+      rim.addColorStop(1.0, 'rgba(210,228,255,0.22)');
+      ctx.fillStyle = rim;
+      ctx.beginPath();
+      ctx.arc(128, 128, 128, 0, Math.PI * 2);
+      ctx.fill();
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+    const clayMatcapNight = makeClayMatcap(false);
+    const clayMatcapDay = makeClayMatcap(true);
+    const clayMaterials = [];
+
+    function makeClayMat(opts) {
+      const m = new THREE.MeshMatcapMaterial({
+        matcap: clayMatcapNight,
+        ...opts
+      });
+      clayMaterials.push(m);
+      return m;
+    }
+
+    // Signature Dark Obsidian Micro-Dot Grid Background
     function makeDotBgTexture(bgHex, dotRgba) {
       const c = document.createElement('canvas');
       c.width = 512; c.height = 512;
@@ -552,59 +591,9 @@
     ];
     scene.background = bgTexNight[0];
 
-    // TELEPHOTO LOW-FOV 3/4 ISOMETRIC CAMERA (FOV 21 deg eliminates wide-angle distortion!)
+    // TELEPHOTO LOW-FOV 3/4 ISOMETRIC CAMERA
     const camera = new THREE.PerspectiveCamera(21, window.innerWidth / window.innerHeight, 1, 200);
     camera.position.set(-7.5, 15.8, 22.8);
-
-    // Post-processing: crisp subtle bloom ONLY on flames, golden fruit & neon skateboard rim
-    const renderTarget = new THREE.WebGLRenderTarget(window.innerWidth, window.innerHeight, {
-      samples: 4,
-      type: THREE.HalfFloatType
-    });
-    const composer = new EffectComposer(renderer, renderTarget);
-    composer.addPass(new RenderPass(scene, camera));
-    const bloomPass = new UnrealBloomPass(
-      new THREE.Vector2(window.innerWidth, window.innerHeight),
-      0.24,  // silky subtle studio bloom
-      0.48,  // soft glow radius
-      0.88   // keeps clay whites & grass crisp, never blown out
-    );
-    composer.addPass(bloomPass);
-    composer.addPass(new OutputPass());
-
-    // Restrained Cycles-inspired 3-Point Studio Lighting
-    const hemiLight = new THREE.HemisphereLight('#84a4dc', '#332422', 0.68);
-    scene.add(hemiLight);
-
-    const keyLight = new THREE.DirectionalLight('#ffebd2', 1.38);
-    keyLight.position.set(14, 26, 16);
-    keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(2048, 2048);
-    keyLight.shadow.camera.near = 4;
-    keyLight.shadow.camera.far = 75;
-    keyLight.shadow.camera.left = -22;
-    keyLight.shadow.camera.right = 22;
-    keyLight.shadow.camera.top = 18;
-    keyLight.shadow.camera.bottom = -16;
-    keyLight.shadow.bias = -0.0004;
-    keyLight.shadow.normalBias = 0.025;
-    scene.add(keyLight);
-
-    // Cool turquoise studio rim light from rear-left (catches grass bevels & crystal water edge!)
-    const rimLight = new THREE.DirectionalLight('#62d8f0', 0.68);
-    rimLight.position.set(-14, 12, -16);
-    scene.add(rimLight);
-
-    // Dynamic local pool of warm Torch PointLights (assigned to nearest 2 torches -> real warm grass spill!)
-    const torchLights = [
-      new THREE.PointLight('#ff9234', 4.6, 6.2, 1.85),
-      new THREE.PointLight('#ff9234', 4.6, 6.2, 1.85)
-    ];
-    torchLights.forEach(l => scene.add(l));
-
-    // Real acid-lime underglow light under the skateboard (paints grass green right beneath the hero!)
-    const skateGlowLight = new THREE.PointLight('#c8ff3d', 2.4, 3.6, 1.8);
-    scene.add(skateGlowLight);
 
     // =========================================================================
     // 3. PROCEDURAL CLAY TEXTURES & CONTACT SHADOW (AO) DECAL SYSTEM
@@ -755,50 +744,50 @@
       }
     });
 
-    // Cover-Matched Matte Clay & Vinyl-Toy PBR Palette (restrained, velvety, zero blow-out!)
+    // Cover-Matched Pure-Color Matte Clay Palette (Zero Dynamic Lights -> 100% True, Rich, Clean Colors!)
     const MAT = {
-      skin:       new THREE.MeshStandardMaterial({ color: '#ecae86', roughness: 0.50 }),
-      cheek:      new THREE.MeshStandardMaterial({ color: '#e67e70', roughness: 0.52 }),
-      hair:       new THREE.MeshStandardMaterial({ color: '#422518', roughness: 0.68 }),
-      capWhite:   new THREE.MeshStandardMaterial({ color: '#e6e8ef', roughness: 0.38 }),
-      capOrange:  new THREE.MeshStandardMaterial({ color: '#e0622c', roughness: 0.38 }),
-      shirtWhite: new THREE.MeshStandardMaterial({ color: '#dfe3ec', roughness: 0.48 }),
-      shortsBlue: new THREE.MeshStandardMaterial({ color: '#446b94', roughness: 0.56 }),
-      shoeWhite:  new THREE.MeshStandardMaterial({ color: '#dfe3ea', roughness: 0.40 }),
-      shoeAccent: new THREE.MeshStandardMaterial({ color: '#e0622c', roughness: 0.40 }),
-      eye:        new THREE.MeshStandardMaterial({ color: '#141720', roughness: 0.14 }),
+      skin:       makeClayMat({ color: '#f2b88f' }),
+      cheek:      makeClayMat({ color: '#eb7d6d' }),
+      hair:       makeClayMat({ color: '#452619' }),
+      capWhite:   makeClayMat({ color: '#f5f6fa' }),
+      capOrange:  makeClayMat({ color: '#ee652d' }),
+      shirtWhite: makeClayMat({ color: '#f2f4f8' }),
+      shortsBlue: makeClayMat({ color: '#3f6da3' }),
+      shoeWhite:  makeClayMat({ color: '#f0f2f6' }),
+      shoeAccent: makeClayMat({ color: '#ee652d' }),
+      eye:        new THREE.MeshBasicMaterial({ color: '#141720' }),
       eyeShine:   new THREE.MeshBasicMaterial({ color: '#ffffff' }),
-      axeStone:   new THREE.MeshStandardMaterial({ color: '#cfd8e6', roughness: 0.32, metalness: 0.25 }),
-      barkLight:  new THREE.MeshStandardMaterial({ color: '#9c623d', roughness: 0.68 }),
-      barkDark:   new THREE.MeshStandardMaterial({ color: '#7d4b2c', roughness: 0.72 }),
-      rope:       new THREE.MeshStandardMaterial({ color: '#cfa96e', roughness: 0.78 }),
-      palmLeaf:   new THREE.MeshStandardMaterial({ color: '#399e68', roughness: 0.48, side: THREE.DoubleSide }),
-      palmLeaf2:  new THREE.MeshStandardMaterial({ color: '#4ab377', roughness: 0.48, side: THREE.DoubleSide }),
-      flowerW:    new THREE.MeshStandardMaterial({ color: '#f0eadc', roughness: 0.42 }),
-      flowerC:    new THREE.MeshStandardMaterial({ color: '#eb7462', roughness: 0.42 }),
-      flowerY:    new THREE.MeshStandardMaterial({ color: '#f2c84e', roughness: 0.42 }),
-      stone:      new THREE.MeshStandardMaterial({ color: '#757f94', roughness: 0.66 }),
-      stoneDark:  new THREE.MeshStandardMaterial({ color: '#3d4559', roughness: 0.75 }),
-      totemGold:  new THREE.MeshStandardMaterial({ color: '#ebb646', emissive: '#c87c16', emissiveIntensity: 0.75, roughness: 0.28, metalness: 0.25 }),
-      skateTop:   new THREE.MeshStandardMaterial({ color: '#1c232d', roughness: 0.78 }),
-      skateNeon:  new THREE.MeshStandardMaterial({ color: '#d2ff4d', emissive: '#9ee014', emissiveIntensity: 1.15, roughness: 0.22 }),
-      skateWheel: new THREE.MeshStandardMaterial({ color: '#ff643c', roughness: 0.35 }),
-      eggAxe:     new THREE.MeshStandardMaterial({ map: makeCoverEggTex('#b68b5a'), roughness: 0.36 }),
-      eggSkate:   new THREE.MeshStandardMaterial({ map: makeCoverEggTex('#d46c42'), roughness: 0.36 }),
-      eggFairy:   new THREE.MeshStandardMaterial({ map: makeCoverEggTex('#38a38d'), roughness: 0.36 }),
-      snailShell: new THREE.MeshStandardMaterial({ map: snailShellTex, roughness: 0.36 }),
-      snailBody:  new THREE.MeshStandardMaterial({ color: '#e6ce96', roughness: 0.48 }),
-      crowBody:   new THREE.MeshStandardMaterial({ color: '#4a3d72', roughness: 0.46 }),
-      crowBeak:   new THREE.MeshStandardMaterial({ color: '#f2ae34', roughness: 0.36 }),
-      fireOuter:  new THREE.MeshStandardMaterial({ color: '#ff7028', emissive: '#ff5212', emissiveIntensity: 2.1, roughness: 0.2 }),
-      fireInner:  new THREE.MeshStandardMaterial({ color: '#fff39e', emissive: '#ffcf40', emissiveIntensity: 2.5, roughness: 0.15 }),
-      springPad:  new THREE.MeshStandardMaterial({ color: '#d2ff4d', emissive: '#9ad61d', emissiveIntensity: 0.75, roughness: 0.28 }),
-      banana:     new THREE.MeshStandardMaterial({ color: '#ffd942', emissive: '#d6980c', emissiveIntensity: 0.65, roughness: 0.28 }),
-      bananaTip:  new THREE.MeshStandardMaterial({ color: '#6b4222', roughness: 0.7 }),
-      apple:      new THREE.MeshStandardMaterial({ color: '#eb4b4b', emissive: '#a61818', emissiveIntensity: 0.45, roughness: 0.26 }),
-      pineapple:  new THREE.MeshStandardMaterial({ map: pineappleTex, emissive: '#9a4a0a', emissiveIntensity: 0.38, roughness: 0.35 }),
-      melon:      new THREE.MeshStandardMaterial({ map: melonTex, emissive: '#146234', emissiveIntensity: 0.35, roughness: 0.30 }),
-      fairy:      new THREE.MeshStandardMaterial({ color: '#8af2ff', emissive: '#3cdbff', emissiveIntensity: 2.1, roughness: 0.15 })
+      axeStone:   makeClayMat({ color: '#d4dde9' }),
+      barkLight:  makeClayMat({ color: '#a8643c' }),
+      barkDark:   makeClayMat({ color: '#844b2a' }),
+      rope:       makeClayMat({ color: '#d6ae6c' }),
+      palmLeaf:   makeClayMat({ color: '#319b63', side: THREE.DoubleSide }),
+      palmLeaf2:  makeClayMat({ color: '#42b374', side: THREE.DoubleSide }),
+      flowerW:    makeClayMat({ color: '#f6f0e4' }),
+      flowerC:    makeClayMat({ color: '#f2705c' }),
+      flowerY:    makeClayMat({ color: '#f7cc46' }),
+      stone:      makeClayMat({ color: '#788296' }),
+      stoneDark:  makeClayMat({ color: '#40485c' }),
+      totemGold:  makeClayMat({ color: '#f5be44' }),
+      skateTop:   makeClayMat({ color: '#222a36' }),
+      skateNeon:  new THREE.MeshBasicMaterial({ color: '#d2ff4d' }),
+      skateWheel: makeClayMat({ color: '#ff643c' }),
+      eggAxe:     makeClayMat({ map: makeCoverEggTex('#b68652') }),
+      eggSkate:   makeClayMat({ map: makeCoverEggTex('#de6b3f') }),
+      eggFairy:   makeClayMat({ map: makeCoverEggTex('#33a68e') }),
+      snailShell: makeClayMat({ map: snailShellTex }),
+      snailBody:  makeClayMat({ color: '#edd498' }),
+      crowBody:   makeClayMat({ color: '#51417d' }),
+      crowBeak:   makeClayMat({ color: '#f7b232' }),
+      fireOuter:  new THREE.MeshBasicMaterial({ color: '#ff7426' }),
+      fireInner:  new THREE.MeshBasicMaterial({ color: '#fff082' }),
+      springPad:  makeClayMat({ color: '#d2ff4d' }),
+      banana:     makeClayMat({ color: '#ffd93b' }),
+      bananaTip:  makeClayMat({ color: '#6b4222' }),
+      apple:      makeClayMat({ color: '#f24848' }),
+      pineapple:  makeClayMat({ map: pineappleTex }),
+      melon:      makeClayMat({ map: melonTex }),
+      fairy:      new THREE.MeshBasicMaterial({ color: '#86f2ff' })
     };
 
     // =========================================================================
@@ -905,14 +894,8 @@
       geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
       geo.computeVertexNormals();
 
-      const mat = new THREE.MeshStandardMaterial({
-        vertexColors: true,
-        roughness: 0.62,
-        metalness: 0.02
-      });
+      const mat = makeClayMat({ vertexColors: true });
       const m = new THREE.Mesh(geo, mat);
-      m.castShadow = true;
-      m.receiveShadow = true;
       return m;
     }
 
@@ -1692,10 +1675,7 @@
       const emblem = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), MAT.totemGold);
       emblem.position.set(0, 4.0, 0);
       g.add(emblem);
-      addSoftGlow(g, '#ffd25a', 0, 4.0, 0, 1.8, 0.45);
-      const goalLight = new THREE.PointLight('#ffca52', 6.0, 10, 1.6);
-      goalLight.position.set(0, 2.6, 0);
-      g.add(goalLight);
+      addSoftGlow(g, '#ffd25a', 0, 4.0, 0, 1.8, 0.42);
       g.userData = { emblem };
       return g;
     }
@@ -1712,7 +1692,7 @@
     const particles = [];
     const partGeo = new THREE.SphereGeometry(0.10, 8, 8);
     function spawnBurst(x, y, z, colorHex, count = 10) {
-      const mat = new THREE.MeshStandardMaterial({ color: colorHex, emissive: colorHex, emissiveIntensity: 1.1, roughness: 0.25 });
+      const mat = new THREE.MeshBasicMaterial({ color: colorHex });
       for (let i = 0; i < count; i++) {
         const m = new THREE.Mesh(partGeo, mat);
         m.position.set(x, y, z);
@@ -1788,11 +1768,8 @@
       gameState.vy = 0;
       gameState.facing = 1;
 
-      const soilMat = new THREE.MeshStandardMaterial({
-        map: makeClayPlinthTex(theme.soilTop, theme.soilMid, theme.soilBot),
-        roughness: 0.72
-      });
-      const soilDarkMat = new THREE.MeshStandardMaterial({ color: theme.soilBot, roughness: 0.85 });
+      const soilMat = makeClayMat({ map: makeClayPlinthTex(theme.soilTop, theme.soilMid, theme.soilBot) });
+      const soilDarkMat = makeClayMat({ color: theme.soilBot });
 
       waterUniforms.uShallow.value.set(theme.waterShallow);
       waterUniforms.uDeep.value.set(theme.waterDeep);
@@ -1867,7 +1844,7 @@
       const cpPole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 2.3, 10), MAT.stone);
       cpPole.position.y = 1.15;
       cpGroup.add(cpPole);
-      const flagMat = new THREE.MeshStandardMaterial({ color: '#ff6b4a', emissive: '#b82810', emissiveIntensity: 0.65, roughness: 0.35 });
+      const flagMat = makeClayMat({ color: '#ff6b4a' });
       const flag = makeRoundedMesh(0.92, 0.50, 0.10, 0.12, flagMat, 0.03);
       flag.position.set(0.48, 1.98, 0);
       cpGroup.add(flag);
@@ -1978,11 +1955,8 @@
       const isDay = t === 'day';
       document.body.classList.toggle('theme-day', isDay);
       scene.background = isDay ? bgTexDay[gameState.stageIndex] : bgTexNight[gameState.stageIndex];
-      hemiLight.color.set(isDay ? '#e8fbff' : '#84a4dc');
-      hemiLight.groundColor.set(isDay ? '#8ea894' : '#332422');
-      hemiLight.intensity = isDay ? 1.05 : 0.68;
-      keyLight.intensity = isDay ? 1.75 : 1.38;
-      bloomPass.strength = isDay ? 0.14 : 0.24;
+      const nextCap = isDay ? clayMatcapDay : clayMatcapNight;
+      clayMaterials.forEach(m => { m.matcap = nextCap; });
       btnTheme.textContent = isDay ? '白天' : '夜岛';
       btnTheme.classList.toggle('is-active', isDay);
     }
@@ -2313,7 +2287,6 @@
       if (cp && !gameState.checkpointReached && gameState.px >= cp.x) {
         gameState.checkpointReached = true;
         cp.flagMat.color.set('#d2ff4d');
-        cp.flagMat.emissive.set('#80c410');
         sfx.powerup();
         spawnBurst(cp.x, cp.y + 1.4, -0.5, '#d2ff4d', 14);
         showToast('中继红旗激活！');
@@ -2502,10 +2475,6 @@
         h.fairy.position.set(Math.cos(t * 5.2) * 0.85, 1.38 + Math.sin(t * 4.5) * 0.22, Math.sin(t * 5.2) * 0.65);
       }
 
-      // Real Acid-Lime Skateboard Underglow Light
-      skateGlowLight.intensity = gameState.hasSkate ? 1.55 : 0;
-      skateGlowLight.position.set(gameState.px, gameState.py + 0.30, 0.35);
-
       const speedRatio = Math.min(1, Math.abs(gameState.vx) / 6.5);
       if (gameState.grounded && !gameState.hasSkate) {
         const swing = Math.sin(t * 15) * 0.65 * speedRatio;
@@ -2529,20 +2498,6 @@
         h.armR.rotation.z = gameState.throwAnim > 0 ? 1.55 : 0.85;
       }
       hero.visible = !(gameState.invulnTimer > 0 && Math.floor(t * 16) % 2 === 0);
-
-      // Bind the 2 dynamic warm PointLights to the 2 nearest Tiki Torches -> real warm fire spill on grass & eggs!
-      if (stageEntities.torches.length > 0) {
-        const sorted = [...stageEntities.torches].sort((a, b) => Math.abs(a.userData.x - gameState.px) - Math.abs(b.userData.x - gameState.px));
-        torchLights.forEach((tl, idx) => {
-          const tc = sorted[idx];
-          if (tc) {
-            tl.position.set(tc.userData.x, tc.userData.y + 2.05, tc.userData.z + 0.35);
-            tl.intensity = (gameState.theme === 'day' ? 1.4 : 4.8) + Math.sin(t * 11 + idx * 2) * 0.45;
-          } else {
-            tl.intensity = 0;
-          }
-        });
-      }
 
       // Gentle ambient motion
       stageEntities.palms.forEach(p => { p.userData.crown.rotation.z = Math.sin(t * 1.3 + p.userData.phase) * 0.04; });
@@ -2591,11 +2546,7 @@
       camera.position.z += (targetCamZ - camera.position.z) * Math.min(1, dt * 4.2);
       camera.lookAt(focusX + 0.4, focusY, -0.35);
 
-      keyLight.position.set(focusX + 12, 26, 16);
-      keyLight.target.position.set(focusX, 0, 0);
-      keyLight.target.updateMatrixWorld();
-
-      composer.render();
+      renderer.render(scene, camera);
     }
 
     window.addEventListener('resize', () => {
@@ -2603,7 +2554,6 @@
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
-      composer.setSize(w, h);
     });
 
     loadStage(0, true);
