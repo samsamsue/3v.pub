@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3v.pub — 网页作品集 & 数字交互实验室</title>
+  <meta name="description" content="3v.pub 精选网页作品展示：黑色极简、扁平圆润与现代前端交互设计。" />
+  <meta name="theme-color" content="#060608" />
+
+  <!-- Inline geometric pebble SVG favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='22' fill='%230B0C0F'/%3E%3Crect x='14' y='18' width='22' height='28' rx='11' fill='%23F4F5F8'/%3E%3Ccircle cx='44' cy='24' r='7' fill='%23D2FF4D'/%3E%3Crect x='39' y='35' width='10' height='11' rx='5' fill='%233A3F4B'/%3E%3C/svg%3E" />
+
+  <!-- Editorial & Monospace Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Floating Capsule Navigation Dock -->
+  <header class="nav-shell" id="top">
+    <nav class="nav-dock" aria-label="主导航">
+      <a href="#top" class="brand-pill" aria-label="返回顶部">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="mark-pill"></span>
+          <span class="mark-dot"></span>
+        </span>
+        <span class="brand-name" id="nav-brand">3v.pub</span>
+      </a>
+
+      <div class="nav-links" role="navigation">
+        <a href="#works" class="nav-link is-active">作品</a>
+        <a href="#craft" class="nav-link">主张</a>
+        <a href="#contact" class="nav-link">联系</a>
+      </div>
+
+      <div class="nav-meta">
+        <button type="button" class="cmd-trigger" id="open-cmd" title="快速搜索作品 (⌘K / Ctrl+K)" aria-label="打开作品快速搜索">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+          <span class="cmd-label">检索</span>
+          <kbd class="kbd-chip">⌘K</kbd>
+        </button>
+
+        <div class="live-status" title="当前所在时区与合作状态">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="live-clock" id="live-clock">00:00</span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <!-- Editorial Asymmetric Hero Bento -->
+    <section class="hero-bento" aria-labelledby="hero-heading">
+      <div class="hero-primary flat-card" data-spotlight>
+        <div class="hero-eyebrow-row">
+          <span class="pill-badge pill-badge--accent">
+            <span class="dot-inline"></span>
+            <span id="hero-status">接受新项目合作</span>
+          </span>
+          <span class="pill-badge pill-badge--subtle mono" id="hero-location">SHANGHAI / REMOTE</span>
+        </div>
+
+        <h1 class="hero-title" id="hero-heading">
+          <span class="title-line">做克制、圆润、</span>
+          <span class="title-line">
+            令人过目不忘的
+            <span class="inline-capsule" aria-hidden="true">
+              <span class="inline-capsule-track">
+                <span>WEB WORKS</span>
+                <span>INTERACTION</span>
+                <span>DARK CRAFT</span>
+                <span>WEB WORKS</span>
+              </span>
+            </span>
+          </span>
+          <span class="title-line title-line--muted">数字网页作品。</span>
+        </h1>
+
+        <p class="hero-desc">
+          聚焦黑色极简美学与扁平化交互体验。这里收录我独立设计与开发的 Web 应用、品牌官网、效率工具与前端视觉实验——少即是多，但每一处圆角与动效都经得起细看。
+        </p>
+
+        <div class="hero-actions">
+          <a href="#works" class="btn-pill btn-pill--primary">
+            <span>探索精选作品</span>
+            <span class="btn-icon-circle" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <polyline points="19 12 12 19 5 12"></polyline>
+              </svg>
+            </span>
+          </a>
+
+          <button type="button" class="btn-pill btn-pill--ghost" id="hero-random-work">
+            <span>随机翻开一件</span>
+            <span class="mono-tag">LUCKY</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Kinetic Visual Sculpture Card -->
+      <aside class="hero-visual flat-card" data-spotlight aria-label="交互视觉装饰与作品统计">
+        <div class="hero-visual-top">
+          <span class="mono label-micro">INDEX · 2025—2026</span>
+          <span class="pill-mini mono">LIVE CANVAS</span>
+        </div>
+
+        <div class="orbit-stage" id="orbit-stage" aria-hidden="true">
+          <svg class="orbit-svg" viewBox="0 0 320 260" fill="none">
+            <!-- Concentric rounded stadium tracks -->
+            <rect x="26" y="26" width="268" height="208" rx="104" stroke="rgba(255,255,255,0.08)" stroke-width="1.2" />
+            <rect x="56" y="52" width="208" height="156" rx="78" stroke="rgba(255,255,255,0.12)" stroke-width="1.2" />
+            <rect x="88" y="80" width="144" height="100" rx="50" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+            <!-- Sculptural floating pebble pieces animated via pointer & CSS -->
+            <g class="orbit-group" id="orbit-group">
+              <rect x="114" y="102" width="92" height="56" rx="28" fill="#171920" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+              <rect x="130" y="121" width="38" height="18" rx="9" fill="#F4F5F8" />
+              <circle cx="182" cy="130" r="9" fill="#D2FF4D" />
+              <circle class="orbit-satellite sat-1" cx="264" cy="96" r="8" fill="#D2FF4D" />
+              <rect class="orbit-satellite sat-2" x="48" y="156" width="28" height="14" rx="7" fill="#F4F5F8" />
+              <circle class="orbit-satellite sat-3" cx="222" cy="198" r="5" fill="#7CE8FF" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="hero-stats-grid">
+          <div class="stat-pill">
+            <span class="stat-num mono" id="stat-total">06</span>
+            <span class="stat-label">在线作品</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num mono">04</span>
+            <span class="stat-label">核心品类</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num mono">100<small>%</small></span>
+            <span class="stat-label">原创实现</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Portfolio Showcase Section -->
+    <section class="works-section" id="works" aria-labelledby="works-heading">
+      <div class="section-toolbar">
+        <div class="section-heading-group">
+          <span class="mono section-kicker">SELECTED ARCHIVE</span>
+          <h2 class="section-title" id="works-heading">
+            精选作品
+            <span class="count-pill mono" id="visible-count">06</span>
+          </h2>
+        </div>
+
+        <div class="toolbar-controls">
+          <!-- Sliding Pill Category Filter -->
+          <div class="filter-rail" id="filter-rail" role="tablist" aria-label="按分类筛选作品">
+            <span class="filter-indicator" id="filter-indicator" aria-hidden="true"></span>
+            <!-- Injected by app.js -->
+          </div>
+
+          <!-- Dual View Switcher: Bento Gallery vs Swiss Index -->
+          <div class="view-switcher" role="group" aria-label="切换浏览视图">
+            <button type="button" class="view-btn is-active" data-view="bento" aria-pressed="true" title="画廊 Bento 视图">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="11" height="8" rx="3"></rect>
+                <rect x="16" y="3" width="5" height="8" rx="2.5"></rect>
+                <rect x="3" y="13" width="5" height="8" rx="2.5"></rect>
+                <rect x="10" y="13" width="11" height="8" rx="3"></rect>
+              </svg>
+              <span>画廊</span>
+            </button>
+            <button type="button" class="view-btn" data-view="index" aria-pressed="false" title="极简索引清单视图">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="6" x2="20" y2="6"></line>
+                <line x1="4" y1="12" x2="20" y2="12"></line>
+                <line x1="4" y1="18" x2="20" y2="18"></line>
+              </svg>
+              <span>索引</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Asymmetric Editorial Bento Grid -->
+      <div class="bento-grid" id="bento-grid" aria-live="polite">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <!-- Swiss Index List View -->
+      <div class="index-list" id="index-list" hidden aria-live="polite">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- Craft & Capabilities Tactile Strip -->
+    <section class="craft-section" id="craft" aria-labelledby="craft-heading">
+      <div class="section-heading-group craft-header">
+        <span class="mono section-kicker">DESIGN PHILOSOPHY</span>
+        <h2 class="section-title" id="craft-heading">设计主张与能力</h2>
+      </div>
+
+      <div class="craft-bento">
+        <article class="craft-card craft-card--wide flat-card" data-spotlight>
+          <span class="pill-mini mono">01 · AESTHETIC</span>
+          <h3 class="craft-title">扁平，但不寡淡；<br />圆润，但不幼稚。</h3>
+          <p class="craft-copy">
+            拒绝堆砌拟物阴影与千篇一律的模板渐变。我更偏爱纯黑哑光基底、1px 克制细线与同心圆角几何，用留白、字体比例和细腻的物理反馈来制造高级感。
+          </p>
+        </article>
+
+        <article class="craft-card flat-card" data-spotlight>
+          <span class="pill-mini mono">02 · STACK</span>
+          <h3 class="craft-title">工程与直觉并行</h3>
+          <div class="stack-pills">
+            <span class="stack-chip">HTML / CSS</span>
+            <span class="stack-chip">TypeScript</span>
+            <span class="stack-chip">React / Next.js</span>
+            <span class="stack-chip">Vue / Vite</span>
+            <span class="stack-chip">SVG / Canvas</span>
+            <span class="stack-chip">WebAudio</span>
+            <span class="stack-chip">Motion</span>
+            <span class="stack-chip">Design System</span>
+          </div>
+        </article>
+
+        <article class="craft-card flat-card" data-spotlight>
+          <span class="pill-mini mono">03 · FOCUS</span>
+          <h3 class="craft-title">专注三类合作</h3>
+          <ul class="focus-list">
+            <li>
+              <span class="focus-dot"></span>
+              <span>高识别度品牌官网与产品发布页</span>
+            </li>
+            <li>
+              <span class="focus-dot"></span>
+              <span>工具类 Web 应用界面与前端落地</span>
+            </li>
+            <li>
+              <span class="focus-dot"></span>
+              <span>创意交互原型与视觉系统重构</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Monumental Rounded Footer Card -->
+    <footer class="footer-card flat-card" id="contact" data-spotlight>
+      <div class="footer-top">
+        <div class="footer-cta-block">
+          <span class="pill-badge pill-badge--accent">
+            <span class="dot-inline"></span>
+            <span>OPEN FOR COLLABORATION</span>
+          </span>
+          <h2 class="footer-heading">
+            有意思的想法？<br />
+            <span>一起把它做成线上作品。</span>
+          </h2>
+        </div>
+
+        <div class="footer-action-block">
+          <button type="button" class="email-copy-pill" id="copy-email-btn" aria-label="复制联系邮箱">
+            <span class="email-text mono" id="footer-email">hello@3v.pub</span>
+            <span class="copy-badge" id="copy-badge">复制邮箱</span>
+          </button>
+          <p class="footer-note">通常会在 24 小时内回复，欢迎附带你的项目背景或灵感链接。</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="social-pills" id="social-pills">
+          <!-- Injected by app.js -->
+        </div>
+
+        <div class="footer-meta">
+          <span class="mono copyright" id="footer-copyright">© 2026 3v.pub · Craft in Black</span>
+          <a href="#top" class="back-top-btn" aria-label="回到顶部" title="回到顶部">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Hover Floating Preview Card (for Index List mode on desktop) -->
+  <div class="hover-preview" id="hover-preview" aria-hidden="true">
+    <div class="hover-preview-inner" id="hover-preview-inner"></div>
+  </div>
+
+  <!-- Project Detail Modal Sheet -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-sheet" id="modal-sheet">
+      <div class="modal-bar">
+        <div class="modal-bar-left">
+          <span class="mono modal-index" id="modal-index">01</span>
+          <span class="pill-mini" id="modal-category">Web 应用</span>
+          <span class="mono modal-year" id="modal-year">2026</span>
+        </div>
+        <div class="modal-bar-right">
+          <button type="button" class="icon-pill-btn" id="modal-prev" title="上一个作品 (←)" aria-label="上一个作品">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="icon-pill-btn" id="modal-next" title="下一个作品 (→)" aria-label="下一个作品">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="icon-pill-btn icon-pill-btn--close" id="modal-close" title="关闭 (Esc)" aria-label="关闭弹窗">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-scroll">
+        <div class="modal-media" id="modal-media"></div>
+
+        <div class="modal-content-grid">
+          <div class="modal-main-col">
+            <h2 class="modal-title" id="modal-title">Project Title</h2>
+            <p class="modal-subtitle" id="modal-subtitle">Project subtitle</p>
+            <p class="modal-summary" id="modal-summary"></p>
+
+            <div class="modal-section-label mono">HIGHLIGHTS</div>
+            <ul class="modal-highlights" id="modal-highlights"></ul>
+          </div>
+
+          <aside class="modal-side-col">
+            <div class="modal-metrics" id="modal-metrics"></div>
+
+            <div class="modal-meta-box">
+              <div class="meta-row">
+                <span class="meta-key mono">ROLE</span>
+                <span class="meta-val" id="modal-role"></span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-key mono">YEAR</span>
+                <span class="meta-val mono" id="modal-meta-year"></span>
+              </div>
+            </div>
+
+            <div class="modal-tags" id="modal-tags"></div>
+
+            <div class="modal-cta-stack">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill--primary btn-pill--full" id="modal-live-link">
+                <span>访问在线作品</span>
+                <span class="btn-icon-circle" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </a>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill--ghost btn-pill--full" id="modal-repo-link">
+                <span>查看项目源码 / 说明</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Command Palette (⌘K) -->
+  <div class="cmd-backdrop" id="cmd-palette" role="dialog" aria-modal="true" aria-label="快速检索作品" hidden>
+    <div class="cmd-dialog">
+      <div class="cmd-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="输入作品名称、技术标签或分类..." autocomplete="off" />
+        <button type="button" class="kbd-chip kbd-btn" id="cmd-close">ESC</button>
+      </div>
+      <div class="cmd-results" id="cmd-results" role="listbox"></div>
+    </div>
+  </div>
+
+  <!-- Minimal Toast Feedback -->
+  <div class="toast-pill" id="toast-pill" role="status" aria-live="polite"></div>
+
+  <script src="projects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
