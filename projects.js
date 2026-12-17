@@ -45,7 +45,7 @@ window.PORTFOLIO_CONFIG = {
       accent: "#E95A35",
       span: "wide",
       featured: true,
-      cover: "assets/work-harbor.png",
+      cover: "assets/work-harbor.jpg",
       liveUrl: "works/harbor_diorama_3d.html",
       repoUrl: "",
       tags: ["Three.js", "WebGL", "3D Diorama", "Single HTML"],
