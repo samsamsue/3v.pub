@@ -161,33 +161,33 @@ window.PORTFOLIO_CONFIG = {
       ]
     },
     {
-      id: "tactile-rhythm",
+      id: "adventure-island-3d",
       index: "05",
-      title: "Pebble Matrix",
-      subtitle: "原生实时交互矩阵 · 触觉律动微实验",
+      title: "3D 冒险岛 · 暗黑微缩",
+      subtitle: "致敬红白机经典《高桥名人之冒险岛》的 2.5D 圆润微缩闯关游戏",
       category: "lab",
-      categoryLabel: "交互实验",
-      year: "2025",
-      role: "独立创作 · 交互原型",
+      categoryLabel: "3D 游戏",
+      year: "2026",
+      role: "游戏引擎 · 3D 场景与 8-bit 合成",
       accent: "#D2FF4D",
       span: "half",
-      featured: false,
-      cover: "",
-      livePreview: "matrix",
-      liveUrl: "https://3v.pub/pebble-matrix",
-      repoUrl: "https://github.com",
-      tags: ["Interactive DOM", "Spring Physics", "Micro-UI", "Pure CSS"],
+      featured: true,
+      cover: "assets/work-adventure.jpg",
+      liveUrl: "works/adventure_island_3d.html",
+      liveLabel: "立即开始游玩",
+      repoUrl: "",
+      tags: ["Three.js", "WebAudio 8-bit", "Platformer", "3 Stages"],
       summary:
-        "一组研究微交互触感与视觉反馈的在线实验室合集。不依赖重型 WebGL，仅用原生 CSS 变量与轻量级物理弹簧模型，即可实现极度温润、跟手的圆角矩阵响应效果。",
+        "以暗黑点阵微缩手办美学重塑老式小霸王《冒险岛》。采用圆角浮空 3D 岛块、透明发光海面与暖光图腾火把构建椰林海岸、暮色断崖与熔岩遗迹三大主题关卡，原汁原味还原体力衰减、吃发光水果续命、砸斑点恐龙蛋获取抛物线石斧 / 高速滑板 / 无敌精灵等核心机制，并支持一键切换夜岛与热带白天。",
       highlights: [
-        "直接在当前卡片上移动指针即可体验实时磁吸律动预览",
-        "零重绘开销的 GPU 合成层动画，在移动端同样保持 120Hz 顺滑",
-        "开源 16 组可直接复用的扁平圆润微交互代码片段"
+        "经典 3 关闯关（1-1 椰林海岸 → 1-2 暮色断崖 → 1-3 熔岩遗迹），包含移动平台、弹簧跳板、中继红旗与终点石碑",
+        "完整还原红白机灵魂手感：体力槽持续衰减、石斧抛物线打怪、滑板高速冲刺并抵挡一次撞击、绊脚石与篝火",
+        "纯 WebAudio 代码实时合成 8-bit 芯片音效与热带 BGM，零外部模型与音频依赖，兼容键鼠与触控手柄"
       ],
       metrics: [
-        { label: "刷新率", value: "120 Hz" },
-        { label: "实验组件", value: "16 组" },
-        { label: "开源协议", value: "MIT" }
+        { label: "主题关卡", value: "3 大关" },
+        { label: "核心道具", value: "斧/板/盾" },
+        { label: "音频方案", value: "8-bit 合成" }
       ]
     },
     {
