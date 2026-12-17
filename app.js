@@ -144,11 +144,63 @@
   }
 
   /* ------------------------------------------------------------------------
+     Platform Vector Logos (Crisp SVG Emblems for Cover Badges)
+     ------------------------------------------------------------------------ */
+  const PLATFORM_LOGOS = {
+    linuxdo: `
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5" fill="#F4F5F8"/>
+        <path d="M 3.055 8.8 A 9.5 9.5 0 0 1 20.945 8.8 Z" fill="#1C1C1E"/>
+        <path d="M 20.945 15.2 A 9.5 9.5 0 0 1 3.055 15.2 Z" fill="#FFB003"/>
+        <circle cx="12" cy="12" r="9.5" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1"/>
+      </svg>
+    `,
+    v2ex: `
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="6" fill="#1E2028" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+        <text x="12" y="15.3" text-anchor="middle" fill="#F4F5F8" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="9.5" letter-spacing="-0.6">V2</text>
+      </svg>
+    `,
+    juejin: `
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M12 4.2L15.1 6.7L12 9.2L8.9 6.7L12 4.2Z" fill="#1E80FF"/>
+        <path d="M12 11.4L17.4 7.1L19.1 8.5L12 14.2L4.9 8.5L6.6 7.1L12 11.4Z" fill="#1E80FF"/>
+        <path d="M12 16.4L19.5 10.4L21.2 11.8L12 19.2L2.8 11.8L4.5 10.4L12 16.4Z" fill="#1E80FF"/>
+      </svg>
+    `,
+    zhihu: `
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="6" fill="#0066FF"/>
+        <text x="12" y="16.1" text-anchor="middle" fill="#FFFFFF" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="11.5">知</text>
+      </svg>
+    `
+  };
+
+  function buildPlatformDock(platforms) {
+    if (!Array.isArray(platforms) || !platforms.length) return "";
+    const pills = platforms
+      .map(
+        (item) => `
+          <span class="cover-platform-pill" title="支持 ${escapeHtml(item.label)}">
+            <span class="cover-platform-icon">${PLATFORM_LOGOS[item.id] || ""}</span>
+            <span class="cover-platform-name">${escapeHtml(item.label)}</span>
+          </span>
+        `
+      )
+      .join("");
+    return `<div class="cover-platform-dock" aria-label="支持平台">${pills}</div>`;
+  }
+
+  /* ------------------------------------------------------------------------
      Live Interactive Miniature Previews (Projects 05 & 06)
      ------------------------------------------------------------------------ */
   function buildMediaMarkup(project, isModal = false) {
+    const platformDock = buildPlatformDock(project.platforms);
     if (project.cover) {
-      return `<img class="work-cover-img" src="${escapeHtml(project.cover)}" alt="${escapeHtml(project.title)} 作品预览" loading="${isModal ? "eager" : "lazy"}" />`;
+      return `
+        <img class="work-cover-img" src="${escapeHtml(project.cover)}" alt="${escapeHtml(project.title)} 作品预览" loading="${isModal ? "eager" : "lazy"}" />
+        ${platformDock}
+      `;
     }
 
     if (project.livePreview === "matrix") {

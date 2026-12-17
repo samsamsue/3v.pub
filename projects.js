@@ -75,6 +75,12 @@ window.PORTFOLIO_CONFIG = {
       span: "tall",
       featured: true,
       cover: "assets/work-wecom.jpg",
+      platforms: [
+        { id: "linuxdo", label: "Linux.do" },
+        { id: "v2ex", label: "V2EX" },
+        { id: "juejin", label: "掘金" },
+        { id: "zhihu", label: "知乎" }
+      ],
       liveUrl: "https://greasyfork.org/zh-CN/scripts/595716-linux-do-v2ex-%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E4%B8%BB%E9%A2%98",
       liveLabel: "前往 GreasyFork 主页",
       repoUrl: "https://update.greasyfork.org/scripts/595716/Linuxdo%20%20V2EX%20%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E4%B8%BB%E9%A2%98.user.js",

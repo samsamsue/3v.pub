@@ -971,6 +971,90 @@ img {
   transform: scale(1.06) rotate(45deg);
 }
 
+/* Platform Logos Dock overlaid cleanly at bottom of cover */
+.cover-platform-dock {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.cover-platform-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px 6px 8px;
+  border-radius: var(--r-pill);
+  background-color: rgba(11, 12, 16, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  transition: transform 0.35s var(--ease-spring), border-color 0.25s var(--ease-out), background-color 0.25s var(--ease-out);
+}
+
+.work-card:hover .cover-platform-pill {
+  border-color: rgba(255, 255, 255, 0.24);
+  background-color: rgba(18, 20, 27, 0.94);
+  transform: translateY(-2px);
+}
+
+.cover-platform-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cover-platform-name {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+  line-height: 1;
+}
+
+/* Keep cover dock compact in hover preview & modal */
+.hover-preview .cover-platform-dock {
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  gap: 4px;
+}
+
+.hover-preview .cover-platform-pill {
+  padding: 3px 7px 3px 5px;
+  gap: 4px;
+}
+
+.hover-preview .cover-platform-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.hover-preview .cover-platform-name {
+  font-size: 10px;
+}
+
+.modal-media {
+  position: relative;
+}
+
+.modal-media .cover-platform-dock {
+  bottom: 18px;
+  gap: 10px;
+}
+
+.modal-media .cover-platform-pill {
+  padding: 8px 15px 8px 10px;
+}
+
 /* Card Body Info */
 .work-body {
   padding: 18px 12px 10px;
