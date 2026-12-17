@@ -191,33 +191,33 @@ window.PORTFOLIO_CONFIG = {
       ]
     },
     {
-      id: "mono-type-deck",
+      id: "adventure-island-25d",
       index: "06",
-      title: "Specimen 06",
-      subtitle: "面向中文与等宽字体的网页排印校准工具",
-      category: "tool",
-      categoryLabel: "效率工具",
-      year: "2025",
-      role: "设计系统 · 工具开发",
-      accent: "#F4F5F8",
+      title: "黏土冒险岛 2.5D · 微缩群岛",
+      subtitle: "纯 2D Canvas 驱动的全套黏土手办质感多帧 PNG 横版冒险岛",
+      category: "lab",
+      categoryLabel: "2.5D 游戏",
+      year: "2026",
+      role: "2.5D 引擎 · 多帧黏土精灵与音效",
+      accent: "#FF8A50",
       span: "half",
-      featured: false,
-      cover: "",
-      livePreview: "specimen",
-      liveUrl: "https://3v.pub/specimen",
-      repoUrl: "https://github.com",
-      tags: ["Typography", "Design Tokens", "Fluid Scale", "CSS Clamp"],
+      featured: true,
+      cover: "assets/work-adventure-25d.jpg",
+      liveUrl: "works/adventure_island_25d.html",
+      liveLabel: "立即开始游玩",
+      repoUrl: "",
+      tags: ["HTML5 Canvas", "Clay Sprite Sheets", "WebAudio 8-bit", "3 Stages"],
       summary:
-        "专为中文混排网页设计的流体字阶与行高视觉校准器。实时对比不同字重、字距与圆角容器的视觉平衡度，一键生成生产级 CSS `clamp()` 排版变量表。",
+        "零 3D 引擎依赖的纯 2D Canvas 黏土微缩横版闯关游戏。内置 24 张无缝黏土海岸/悬崖/远山环境贴图与 15 组多帧 PNG 逐帧精灵表，构建 1-1 椰林海岸、1-2 暮色断崖与 1-3 熔岩遗迹三大主题关卡；还原香蕉菠萝续体力、砸恐龙蛋拿石斧与滑板、长按高跳与 8-bit 合成 BGM，并完整兼容移动端触控手柄。",
       highlights: [
-        "内置中英文混排基线对齐检测与阅读视宽参考线",
-        "实时生成 CSS Custom Properties 与 Tailwind 主题配置",
-        "极简无干扰暗黑界面，让注意力 100% 聚焦于字体比例本身"
+        "15 组手作黏土质感多帧 PNG 逐帧动画（待机/奔跑/跳跃/掷斧/滑板、蜗牛/螃蟹/毒蛇、摇曳椰树与火把）",
+        "3 大主题视差群岛关卡（碧海远山、日落木桥、火山高台），带无缝海浪层、云海视差与进度中继旗",
+        "纯前端零外部 CDN 依赖：HTML5 2D Canvas 60FPS 渲染 + WebAudio 实时 8-bit 芯片音效与触控手柄"
       ],
       metrics: [
-        { label: "预设比例", value: "8 套字阶" },
-        { label: "一键导出", value: "CSS / JSON" },
-        { label: "团队采用", value: "300+" }
+        { label: "主题关卡", value: "3 大关" },
+        { label: "精灵动画", value: "15 组" },
+        { label: "渲染引擎", value: "Pure 2D" }
       ]
     }
   ]
