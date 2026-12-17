@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>3D 冒险岛 · 暗黑微缩红白机经典 (Adventure Island 3D)</title>
+  <title>3D 冒险岛 · 暗黑微缩手办版 (Adventure Island 3D)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #0b0e17;
+      background-color: #0c101a;
       background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1.2px, transparent 1.2px);
       background-size: 26px 26px;
       font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
@@ -53,10 +53,10 @@
       gap: 10px;
       padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(13, 15, 22, 0.84);
+      background: rgba(13, 16, 24, 0.84);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
     .stage-pill {
       display: inline-flex;
@@ -72,26 +72,10 @@
       letter-spacing: 0.03em;
       white-space: nowrap;
     }
-    .stage-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #d2ff4d;
-    }
+    .stage-dot { width: 7px; height: 7px; border-radius: 50%; background: #d2ff4d; }
 
-    /* Classic Segmented Vitality (Hunger) Bar */
-    .vitality-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .vitality-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: #9ba2b4;
-      letter-spacing: 0.05em;
-      white-space: nowrap;
-    }
+    .vitality-wrap { display: flex; align-items: center; gap: 8px; }
+    .vitality-label { font-size: 11px; font-weight: 700; color: #9ba2b4; letter-spacing: 0.05em; white-space: nowrap; }
     .vitality-segments {
       display: flex;
       align-items: center;
@@ -101,13 +85,7 @@
       background: #08090e;
       border: 1px solid rgba(255, 255, 255, 0.09);
     }
-    .v-seg {
-      width: 10px;
-      height: 12px;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.08);
-      transition: background-color 0.18s ease, transform 0.18s ease;
-    }
+    .v-seg { width: 10px; height: 12px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); transition: background-color 0.18s ease; }
     .v-seg.on { background: #d2ff4d; }
     .v-seg.on.mid { background: #ffbd38; }
     .v-seg.on.low { background: #ff4e4e; animation: lowPulse 0.45s ease-in-out infinite alternate; }
@@ -129,11 +107,7 @@
     }
     .stat-chip small { color: #8c93a5; font-weight: 500; font-size: 11px; }
 
-    .gear-badges {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .gear-badges { display: flex; align-items: center; gap: 6px; }
     .gear-pill {
       padding: 4px 10px;
       border-radius: 999px;
@@ -144,16 +118,8 @@
       color: #676e80;
       transition: all 0.2s ease;
     }
-    .gear-pill.is-on {
-      background: rgba(210, 255, 77, 0.16);
-      border-color: rgba(210, 255, 77, 0.48);
-      color: #d2ff4d;
-    }
-    .gear-pill.is-shield {
-      background: rgba(92, 225, 230, 0.18);
-      border-color: rgba(92, 225, 230, 0.55);
-      color: #7eeeff;
-    }
+    .gear-pill.is-on { background: rgba(210, 255, 77, 0.16); border-color: rgba(210, 255, 77, 0.48); color: #d2ff4d; }
+    .gear-pill.is-shield { background: rgba(92, 225, 230, 0.18); border-color: rgba(92, 225, 230, 0.55); color: #7eeeff; }
 
     .hud-btn {
       height: 32px;
@@ -171,18 +137,9 @@
       transition: all 0.18s ease;
       white-space: nowrap;
     }
-    .hud-btn:hover {
-      background: rgba(255, 255, 255, 0.15);
-      border-color: rgba(255, 255, 255, 0.28);
-      transform: translateY(-1px);
-    }
-    .hud-btn.is-active {
-      background: #d2ff4d;
-      color: #090b0f;
-      border-color: #d2ff4d;
-    }
+    .hud-btn:hover { background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.28); transform: translateY(-1px); }
+    .hud-btn.is-active { background: #d2ff4d; color: #090b0f; border-color: #d2ff4d; }
 
-    /* Progress Bar along top-center */
     .stage-progress-track {
       position: fixed;
       top: 70px;
@@ -197,15 +154,8 @@
       overflow: hidden;
       pointer-events: none;
     }
-    .stage-progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #2fb89a, #d2ff4d);
-      transition: width 0.12s linear;
-    }
+    .stage-progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #32c9b8, #d2ff4d); transition: width 0.12s linear; }
 
-    /* Floating Popup Toast (e.g. "+200", "石斧 GET!", "中继点!") */
     .game-toast {
       position: fixed;
       top: 94px;
@@ -224,12 +174,8 @@
       pointer-events: none;
       transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .game-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .game-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Rounded Obsidian Overlay Card (Start / Stage Clear / Game Over / Victory) */
     .overlay {
       position: fixed;
       inset: 0;
@@ -238,15 +184,12 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(6, 8, 14, 0.56);
+      background: rgba(6, 8, 14, 0.52);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       transition: opacity 0.3s ease;
     }
-    .overlay.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
+    .overlay.hidden { opacity: 0; pointer-events: none; }
     .modal-card {
       width: 100%;
       max-width: 510px;
@@ -257,7 +200,6 @@
       display: flex;
       flex-direction: column;
       gap: 18px;
-      text-align: left;
     }
     .modal-eyebrow {
       display: inline-flex;
@@ -273,23 +215,9 @@
       font-weight: 700;
       letter-spacing: 0.06em;
     }
-    .modal-title {
-      font-size: 30px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.18;
-      color: #f6f7fa;
-    }
-    .modal-desc {
-      font-size: 14px;
-      line-height: 1.7;
-      color: #9ba2b4;
-    }
-    .key-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
+    .modal-title { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.18; color: #f6f7fa; }
+    .modal-desc { font-size: 14px; line-height: 1.7; color: #9ba2b4; }
+    .key-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .key-box {
       padding: 10px 12px;
       border-radius: 18px;
@@ -299,20 +227,9 @@
       flex-direction: column;
       gap: 4px;
     }
-    .key-box kbd {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      font-weight: 700;
-      color: #d2ff4d;
-    }
-    .key-box span {
-      font-size: 12px;
-      color: #9ba2b4;
-    }
-    .stage-select-row {
-      display: flex;
-      gap: 8px;
-    }
+    .key-box kbd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; color: #d2ff4d; }
+    .key-box span { font-size: 12px; color: #9ba2b4; }
+    .stage-select-row { display: flex; gap: 8px; }
     .stage-choice {
       flex: 1;
       padding: 10px 10px;
@@ -325,20 +242,9 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .stage-choice:hover {
-      border-color: rgba(255, 255, 255, 0.28);
-      background: #1d2130;
-    }
-    .stage-choice.selected {
-      background: rgba(210, 255, 77, 0.14);
-      border-color: #d2ff4d;
-      color: #d2ff4d;
-    }
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 4px;
-    }
+    .stage-choice:hover { border-color: rgba(255, 255, 255, 0.28); background: #1d2130; }
+    .stage-choice.selected { background: rgba(210, 255, 77, 0.14); border-color: #d2ff4d; color: #d2ff4d; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 4px; }
     .btn-primary {
       flex: 1;
       height: 50px;
@@ -365,7 +271,6 @@
     }
     .btn-secondary:hover { background: #222736; }
 
-    /* Bottom Subtle Hint / Touch Gamepad */
     .bottom-controls {
       position: fixed;
       bottom: 16px;
@@ -377,11 +282,7 @@
       justify-content: space-between;
       pointer-events: none;
     }
-    .touch-pad {
-      pointer-events: auto;
-      display: flex;
-      gap: 10px;
-    }
+    .touch-pad { pointer-events: auto; display: flex; gap: 10px; }
     .pad-btn {
       width: 54px;
       height: 54px;
@@ -399,28 +300,9 @@
       cursor: pointer;
       transition: transform 0.1s ease, background-color 0.12s ease;
     }
-    .pad-btn:active, .pad-btn.pressed {
-      transform: scale(0.92);
-      background: rgba(210, 255, 77, 0.28);
-      border-color: #d2ff4d;
-      color: #d2ff4d;
-    }
-    .pad-btn--accent {
-      width: 62px;
-      height: 62px;
-      background: rgba(210, 255, 77, 0.16);
-      border-color: rgba(210, 255, 77, 0.48);
-      color: #d2ff4d;
-      font-size: 13px;
-    }
-    .pad-btn--axe {
-      width: 58px;
-      height: 58px;
-      background: rgba(235, 118, 56, 0.18);
-      border-color: rgba(235, 118, 56, 0.52);
-      color: #ffad66;
-      font-size: 13px;
-    }
+    .pad-btn:active, .pad-btn.pressed { transform: scale(0.92); background: rgba(210, 255, 77, 0.28); border-color: #d2ff4d; color: #d2ff4d; }
+    .pad-btn--accent { width: 62px; height: 62px; background: rgba(210, 255, 77, 0.16); border-color: rgba(210, 255, 77, 0.48); color: #d2ff4d; font-size: 13px; }
+    .pad-btn--axe { width: 58px; height: 58px; background: rgba(235, 118, 56, 0.18); border-color: rgba(235, 118, 56, 0.52); color: #ffad66; font-size: 13px; }
     .kbd-hint {
       pointer-events: none;
       padding: 7px 14px;
@@ -475,13 +357,12 @@
 
   <div class="game-toast" id="game-toast">石斧 GET!</div>
 
-  <!-- Rounded Overlay Modal -->
   <div class="overlay" id="overlay">
     <div class="modal-card">
-      <span class="modal-eyebrow" id="modal-eyebrow">FC 经典重制 · 3D 微缩玩具版</span>
+      <span class="modal-eyebrow" id="modal-eyebrow">FC 经典重制 · 3D 微缩手办版</span>
       <h1 class="modal-title" id="modal-title">暗黑微缩 · 冒险岛 3D</h1>
       <p class="modal-desc" id="modal-desc">
-        致敬小霸王经典《高桥名人之冒险岛》。在浮空圆润 3D 微缩岛块上疾驰，沿途狂吃发光水果维持体力，敲开斑点恐龙蛋获取石斧、高速滑板与无敌精灵，闯过三大主题海岛！
+        致敬小霸王经典《高桥名人之冒险岛》。在浮空圆润 3D 雕塑岛块与晶莹海水间疾驰，吃发光水果续命，敲开斑点恐龙蛋获取石斧、霓虹滑板与护盾精灵，闯过三大主题海岛！
       </p>
 
       <div class="stage-select-row" id="stage-select-row">
@@ -503,7 +384,6 @@
     </div>
   </div>
 
-  <!-- Tactile Touch / Mouse Controls + Desktop Hint -->
   <div class="bottom-controls">
     <div class="touch-pad">
       <button class="pad-btn" id="pad-left" aria-label="向左">◀</button>
@@ -519,16 +399,22 @@
   <script type="importmap">
   {
     "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
     }
   }
   </script>
 
   <script type="module">
     import * as THREE from 'three';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
     // =========================================================================
-    // 1. PURE WEBAUDIO 8-BIT NES CHIPTUNE SOUND & BGM SYNTHESIZER
+    // 1. PURE WEBAUDIO 8-BIT NES CHIPTUNE SYNTHESIZER
     // =========================================================================
     class RetroAudio {
       constructor() {
@@ -576,7 +462,6 @@
       startBGM() {
         this.stopBGM();
         if (!this.enabled || !this.bgmOn) return;
-        // Upbeat classic tropical island 8-bit loop
         const melody = [
           523, 659, 784, 659, 880, 784, 659, 587,
           523, 659, 784, 1046, 880, 784, 659, 0,
@@ -592,10 +477,8 @@
         this.bgmTimer = setInterval(() => {
           if (!this.enabled || !this.bgmOn || gameState.mode !== 'playing') return;
           const idx = this.step % melody.length;
-          const m = melody[idx];
-          const b = bass[idx];
-          if (m > 0) this.tone(m, 0.11, 'square', 0.028);
-          if (b > 0) this.tone(b, 0.13, 'triangle', 0.045);
+          if (melody[idx] > 0) this.tone(melody[idx], 0.11, 'square', 0.025);
+          if (bass[idx] > 0) this.tone(bass[idx], 0.13, 'triangle', 0.04);
           this.step++;
         }, 165);
       }
@@ -606,7 +489,7 @@
     const sfx = new RetroAudio();
 
     // =========================================================================
-    // 2. THREE.JS RENDERER, SCENE, LIGHTING & TOY-DIORAMA MATERIAL LIBRARY
+    // 2. STUDIO RENDERER, PMREM SOFTBOX ENVIRONMENT & BLOOM POST-PROCESSING
     // =========================================================================
     const canvas = document.getElementById('game-canvas');
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -615,75 +498,333 @@
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.08;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2('#0b0e17', 0.0115);
+    scene.fog = new THREE.FogExp2('#0c101a', 0.0085);
 
-    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 140);
-    camera.position.set(2, 6.2, 17.5);
+    // Studio Softbox Environment Reflection Map (gives vinyl toy sheen & crystal water highlights!)
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
+    scene.environment = envRT.texture;
+    scene.environmentIntensity = 0.48;
+    pmrem.dispose();
 
-    // Lighting Rig (supports instant Night Obsidian Diorama <-> Tropical Day toggle)
-    const hemiLight = new THREE.HemisphereLight('#6884c8', '#1a1f2e', 0.92);
+    // Crisp Dark & Day Micro-Dot Grid Background Textures (visible cleanly through EffectComposer!)
+    function makeDotBgTexture(bgHex, dotRgba) {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = bgHex;
+      ctx.fillRect(0, 0, 512, 512);
+      ctx.fillStyle = dotRgba;
+      const step = 24;
+      for (let y = 12; y < 512; y += step) {
+        for (let x = 12; x < 512; x += step) {
+          ctx.beginPath();
+          ctx.arc(x, y, 1.35, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(3.2, 2.0);
+      return tex;
+    }
+    const bgTexNight = [
+      makeDotBgTexture('#0c101a', 'rgba(185, 204, 240, 0.16)'),
+      makeDotBgTexture('#100d1e', 'rgba(195, 185, 245, 0.16)'),
+      makeDotBgTexture('#130b12', 'rgba(245, 185, 175, 0.15)')
+    ];
+    const bgTexDay = [
+      makeDotBgTexture('#bfe9f0', 'rgba(24, 92, 108, 0.13)'),
+      makeDotBgTexture('#d8cef0', 'rgba(72, 58, 128, 0.12)'),
+      makeDotBgTexture('#f0cbbd', 'rgba(130, 62, 48, 0.12)')
+    ];
+    scene.background = bgTexNight[0];
+
+    const camera = new THREE.PerspectiveCamera(31, window.innerWidth / window.innerHeight, 0.1, 150);
+    camera.position.set(1.2, 7.2, 16.2);
+
+    // Post-Processing Composer (Bloom tuned gently for torches, neon skateboard, fruits & water!)
+    const renderTarget = new THREE.WebGLRenderTarget(window.innerWidth, window.innerHeight, {
+      samples: 4,
+      type: THREE.HalfFloatType
+    });
+    const composer = new EffectComposer(renderer, renderTarget);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(window.innerWidth, window.innerHeight),
+      0.26,  // refined vinyl-studio bloom strength
+      0.52,  // soft spread radius
+      0.90   // only true emissive highlights bloom
+    );
+    composer.addPass(bloomPass);
+    composer.addPass(new OutputPass());
+
+    // 3-Point Toy Studio Lighting Rig
+    const hemiLight = new THREE.HemisphereLight('#85a6e8', '#2c2228', 0.85);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight('#ffe4bc', 1.45);
-    keyLight.position.set(12, 22, 16);
+    const keyLight = new THREE.DirectionalLight('#ffebd0', 1.75);
+    keyLight.position.set(12, 24, 15);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
     keyLight.shadow.camera.near = 2;
-    keyLight.shadow.camera.far = 65;
-    keyLight.shadow.camera.left = -24;
-    keyLight.shadow.camera.right = 24;
+    keyLight.shadow.camera.far = 70;
+    keyLight.shadow.camera.left = -26;
+    keyLight.shadow.camera.right = 26;
     keyLight.shadow.camera.top = 18;
-    keyLight.shadow.camera.bottom = -14;
-    keyLight.shadow.bias = -0.0005;
+    keyLight.shadow.camera.bottom = -16;
+    keyLight.shadow.bias = -0.0004;
+    keyLight.shadow.normalBias = 0.02;
     scene.add(keyLight);
 
-    // Rim backlight gives every rounded 3D toy block a crisp studio silhouette against dark backdrop
-    const rimLight = new THREE.DirectionalLight('#62e0f5', 0.65);
-    rimLight.position.set(-10, 10, -14);
+    const rimLight = new THREE.DirectionalLight('#64e4ff', 0.82);
+    rimLight.position.set(-12, 11, -14);
     scene.add(rimLight);
 
-    // Hero local warm follow-light so the player & nearby fruits glow cleanly in Dark Island mode
-    const heroLight = new THREE.PointLight('#ffdf9e', 4.6, 13, 1.5);
+    const heroLight = new THREE.PointLight('#ffe0a8', 1.85, 11, 1.6);
     scene.add(heroLight);
 
-    // Shared Materials (matte rounded toy aesthetic matching the user's dark micro-dot diorama!)
+    // =========================================================================
+    // 3. PROCEDURAL CANVAS TEXTURE STUDIO (GRASS PATH, BARK, EGG, SNAIL, FRUIT)
+    // =========================================================================
+    function makeTex(w, h, fn, repeat = null) {
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      fn(c.getContext('2d'), w, h);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      if (repeat) {
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(repeat[0], repeat[1]);
+      }
+      return tex;
+    }
+
+    // Lush stylized grass top with winding lighter mint trail & subtle organic clover speckles!
+    function makeGrassTexture(baseHex, pathHex, accentHex) {
+      return makeTex(512, 512, (ctx, w, h) => {
+        ctx.fillStyle = baseHex;
+        ctx.fillRect(0, 0, w, h);
+
+        // Soft organic mossy tone patches
+        for (let i = 0; i < 42; i++) {
+          const x = Math.random() * w, y = Math.random() * h;
+          const r = 24 + Math.random() * 58;
+          const g = ctx.createRadialGradient(x, y, 2, x, y, r);
+          g.addColorStop(0, accentHex);
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.globalAlpha = 0.22;
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Signature smooth winding trail across the top of the diorama island (just like cover!)
+        ctx.strokeStyle = pathHex;
+        ctx.lineWidth = 76;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-20, h * 0.54);
+        ctx.bezierCurveTo(w * 0.28, h * 0.36, w * 0.68, h * 0.72, w + 20, h * 0.54);
+        ctx.stroke();
+
+        // Crisp subtle darker edge stroke framing the winding path
+        ctx.strokeStyle = 'rgba(0,0,0,0.09)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(-20, h * 0.54 - 38);
+        ctx.bezierCurveTo(w * 0.28, h * 0.36 - 38, w * 0.68, h * 0.72 - 38, w + 20, h * 0.54 - 38);
+        ctx.stroke();
+
+        // Delicate tiny grass blades & pebble dots
+        for (let i = 0; i < 240; i++) {
+          ctx.fillStyle = i % 3 === 0 ? 'rgba(255,255,255,0.09)' : 'rgba(10,35,24,0.12)';
+          ctx.beginPath();
+          ctx.arc(Math.random() * w, Math.random() * h, 1.5 + Math.random() * 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }, [1, 1]);
+    }
+
+    // Warm layered terracotta / sedimentary rock texture for island cross-sections
+    function makeTerracottaTexture(topCol, midCol, botCol) {
+      return makeTex(256, 256, (ctx, w, h) => {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0.0, topCol);
+        g.addColorStop(0.45, midCol);
+        g.addColorStop(1.0, botCol);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        // Subtle wavy strata lines
+        for (let y = 26; y < h; y += 34) {
+          ctx.strokeStyle = 'rgba(255, 228, 195, 0.12)';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.bezierCurveTo(w * 0.33, y + 8, w * 0.66, y - 8, w, y);
+          ctx.stroke();
+        }
+        for (let i = 0; i < 160; i++) {
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(0,0,0,0.08)' : 'rgba(255,240,210,0.07)';
+          ctx.beginPath();
+          ctx.arc(Math.random() * w, Math.random() * h, 2 + Math.random() * 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+    }
+
+    // Palm bark ringed texture
+    const palmBarkTex = makeTex(128, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#9c6239';
+      ctx.fillRect(0, 0, w, h);
+      for (let y = 0; y < h; y += 22) {
+        ctx.fillStyle = '#7d4a26';
+        ctx.fillRect(0, y, w, 7);
+        ctx.fillStyle = 'rgba(255, 210, 165, 0.16)';
+        ctx.fillRect(0, y + 7, w, 4);
+      }
+    }, [1, 2]);
+
+    // Spotted dinosaur egg smooth organic texture
+    function makeEggTexture(spotColor) {
+      return makeTex(256, 256, (ctx, w, h) => {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#fffbf0');
+        g.addColorStop(1, '#e8dcc2');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        const spots = [
+          [46, 62, 16, 13], [118, 48, 22, 18], [198, 72, 18, 15],
+          [72, 138, 26, 21], [156, 124, 15, 13], [220, 156, 20, 17],
+          [38, 198, 19, 15], [128, 204, 24, 18], [196, 214, 14, 12]
+        ];
+        ctx.fillStyle = spotColor;
+        spots.forEach(([sx, sy, rx, ry]) => {
+          ctx.beginPath();
+          ctx.ellipse(sx, sy, rx, ry, 0.3, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      });
+    }
+
+    // Coiled spiral snail shell texture
+    const snailShellTex = makeTex(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#eb7238';
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#ffd69e';
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      for (let t = 0; t < 38; t++) {
+        const a = t * 0.45;
+        const r = 4 + t * 2.8;
+        const x = w / 2 + Math.cos(a) * r;
+        const y = h / 2 + Math.sin(a) * r;
+        if (t === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    });
+
+    // Cross-hatched golden pineapple texture
+    const pineappleTex = makeTex(128, 128, (ctx, w, h) => {
+      ctx.fillStyle = '#ffaa2b';
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#cf6f12';
+      ctx.lineWidth = 3;
+      for (let i = -128; i < 256; i += 22) {
+        ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + 128, 128); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(i + 128, 0); ctx.lineTo(i, 128); ctx.stroke();
+      }
+    });
+
+    // Striped glossy watermelon texture
+    const melonTex = makeTex(256, 128, (ctx, w, h) => {
+      ctx.fillStyle = '#4ad884';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#1b7a4a';
+      for (let x = 0; x < w; x += 32) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0); ctx.lineTo(x + 12, 0);
+        ctx.lineTo(x + 16, h / 2); ctx.lineTo(x + 12, h);
+        ctx.lineTo(x, h); ctx.lineTo(x + 4, h / 2);
+        ctx.closePath(); ctx.fill();
+      }
+    });
+
+    // Soft additive halo sprite texture for torches & glowing fruits
+    const glowTex = makeTex(128, 128, (ctx, w, h) => {
+      const g = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+      g.addColorStop(0, 'rgba(255, 236, 180, 1)');
+      g.addColorStop(0.35, 'rgba(255, 192, 96, 0.45)');
+      g.addColorStop(1, 'rgba(255, 150, 60, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    });
+
+    function addHalo(parent, color, x, y, z, s, opacity = 0.55) {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: glowTex, color, transparent: true, opacity,
+        blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      sp.position.set(x, y, z);
+      sp.scale.set(s, s, 1);
+      parent.add(sp);
+      return sp;
+    }
+
+    // Shared Vinyl-Toy PBR Materials
     const MAT = {
-      skin:      new THREE.MeshStandardMaterial({ color: '#f7c59f', roughness: 0.52 }),
-      capWhite:  new THREE.MeshStandardMaterial({ color: '#f6f7fb', roughness: 0.42 }),
-      capOrange: new THREE.MeshStandardMaterial({ color: '#f06a35', roughness: 0.4 }),
-      skirt:     new THREE.MeshStandardMaterial({ color: '#4db870', roughness: 0.65 }),
-      eye:       new THREE.MeshStandardMaterial({ color: '#141720', roughness: 0.2 }),
-      axeStone:  new THREE.MeshStandardMaterial({ color: '#d8e0ec', roughness: 0.35, metalness: 0.25 }),
-      wood:      new THREE.MeshStandardMaterial({ color: '#8f5934', roughness: 0.72 }),
-      palmLeaf:  new THREE.MeshStandardMaterial({ color: '#278d6a', roughness: 0.52 }),
-      palmLeaf2: new THREE.MeshStandardMaterial({ color: '#38ab7b', roughness: 0.52 }),
-      stone:     new THREE.MeshStandardMaterial({ color: '#697286', roughness: 0.75 }),
-      stoneDark: new THREE.MeshStandardMaterial({ color: '#394052', roughness: 0.8 }),
-      totemGold: new THREE.MeshStandardMaterial({ color: '#f5be48', emissive: '#e08f20', emissiveIntensity: 0.55, roughness: 0.32 }),
-      skateDeck: new THREE.MeshStandardMaterial({ color: '#d2ff4d', emissive: '#87b818', emissiveIntensity: 0.35, roughness: 0.3 }),
-      skateWheel:new THREE.MeshStandardMaterial({ color: '#ff5d3a', roughness: 0.35 }),
-      eggWhite:  new THREE.MeshStandardMaterial({ color: '#faf6ec', roughness: 0.35 }),
-      eggSpot:   new THREE.MeshStandardMaterial({ color: '#32a88c', roughness: 0.4 }),
-      eggSpotRed:new THREE.MeshStandardMaterial({ color: '#ef6a3b', roughness: 0.4 }),
-      snailShell:new THREE.MeshStandardMaterial({ color: '#e86f3a', roughness: 0.42 }),
-      snailBody: new THREE.MeshStandardMaterial({ color: '#e8d298', roughness: 0.55 }),
-      crowBody:  new THREE.MeshStandardMaterial({ color: '#50427a', roughness: 0.45 }),
-      crowBeak:  new THREE.MeshStandardMaterial({ color: '#ffb838', roughness: 0.35 }),
-      fireOuter: new THREE.MeshStandardMaterial({ color: '#ff5d28', emissive: '#ff4214', emissiveIntensity: 1.6, roughness: 0.3 }),
-      fireInner: new THREE.MeshStandardMaterial({ color: '#ffe169', emissive: '#ffbe32', emissiveIntensity: 1.8, roughness: 0.2 }),
-      springPad: new THREE.MeshStandardMaterial({ color: '#d2ff4d', emissive: '#9ad61d', emissiveIntensity: 0.45, roughness: 0.28 }),
-      banana:    new THREE.MeshStandardMaterial({ color: '#ffe047', emissive: '#c9930e', emissiveIntensity: 0.38, roughness: 0.32 }),
-      apple:     new THREE.MeshStandardMaterial({ color: '#ff4e4e', emissive: '#b81d1d', emissiveIntensity: 0.38, roughness: 0.28 }),
-      pineapple: new THREE.MeshStandardMaterial({ color: '#ff9d2e', emissive: '#c45b0e', emissiveIntensity: 0.4, roughness: 0.35 }),
-      melon:     new THREE.MeshStandardMaterial({ color: '#4ae08a', emissive: '#1e8c4c', emissiveIntensity: 0.38, roughness: 0.3 }),
-      fairy:     new THREE.MeshStandardMaterial({ color: '#7eeeff', emissive: '#42dcff', emissiveIntensity: 1.7, roughness: 0.2 })
+      skin:       new THREE.MeshStandardMaterial({ color: '#f6c29b', roughness: 0.44, metalness: 0.02 }),
+      cheek:      new THREE.MeshStandardMaterial({ color: '#f28b7d', roughness: 0.5 }),
+      hair:       new THREE.MeshStandardMaterial({ color: '#45281c', roughness: 0.65 }),
+      capWhite:   new THREE.MeshStandardMaterial({ color: '#f8f9fc', roughness: 0.32 }),
+      capOrange:  new THREE.MeshStandardMaterial({ color: '#f0672f', roughness: 0.34 }),
+      shirtWhite: new THREE.MeshStandardMaterial({ color: '#f4f6fa', roughness: 0.42 }),
+      shortsBlue: new THREE.MeshStandardMaterial({ color: '#3b6ea5', roughness: 0.55 }),
+      shoeWhite:  new THREE.MeshStandardMaterial({ color: '#f5f5f7', roughness: 0.35 }),
+      shoeAccent: new THREE.MeshStandardMaterial({ color: '#e86832', roughness: 0.35 }),
+      eye:        new THREE.MeshStandardMaterial({ color: '#141720', roughness: 0.12, metalness: 0.1 }),
+      eyeShine:   new THREE.MeshBasicMaterial({ color: '#ffffff' }),
+      axeStone:   new THREE.MeshStandardMaterial({ color: '#dce4f0', roughness: 0.28, metalness: 0.3 }),
+      wood:       new THREE.MeshStandardMaterial({ map: palmBarkTex, roughness: 0.68 }),
+      rope:       new THREE.MeshStandardMaterial({ color: '#d8b474', roughness: 0.8 }),
+      palmLeaf:   new THREE.MeshStandardMaterial({ color: '#2b9c6c', roughness: 0.42, side: THREE.DoubleSide }),
+      palmLeaf2:  new THREE.MeshStandardMaterial({ color: '#3fb87e', roughness: 0.42, side: THREE.DoubleSide }),
+      flowerW:    new THREE.MeshStandardMaterial({ color: '#fff8ec', roughness: 0.35 }),
+      flowerC:    new THREE.MeshStandardMaterial({ color: '#ff7b6b', roughness: 0.35 }),
+      flowerY:    new THREE.MeshStandardMaterial({ color: '#ffd859', roughness: 0.35 }),
+      stone:      new THREE.MeshStandardMaterial({ color: '#798399', roughness: 0.62 }),
+      stoneDark:  new THREE.MeshStandardMaterial({ color: '#3f475c', roughness: 0.72 }),
+      totemGold:  new THREE.MeshStandardMaterial({ color: '#f7c44f', emissive: '#e08e1c', emissiveIntensity: 0.75, roughness: 0.25, metalness: 0.3 }),
+      skateTop:   new THREE.MeshStandardMaterial({ color: '#1e2430', roughness: 0.75 }),
+      skateNeon:  new THREE.MeshStandardMaterial({ color: '#d2ff4d', emissive: '#a4e615', emissiveIntensity: 1.45, roughness: 0.2 }),
+      skateWheel: new THREE.MeshStandardMaterial({ color: '#ff643c', emissive: '#a8280e', emissiveIntensity: 0.3, roughness: 0.3 }),
+      eggAxe:     new THREE.MeshStandardMaterial({ map: makeEggTexture('#d2a46c'), roughness: 0.28 }),
+      eggSkate:   new THREE.MeshStandardMaterial({ map: makeEggTexture('#e86d42'), roughness: 0.28 }),
+      eggFairy:   new THREE.MeshStandardMaterial({ map: makeEggTexture('#35b59b'), roughness: 0.28 }),
+      snailShell: new THREE.MeshStandardMaterial({ map: snailShellTex, roughness: 0.32 }),
+      snailBody:  new THREE.MeshStandardMaterial({ color: '#f2dba2', roughness: 0.45 }),
+      crowBody:   new THREE.MeshStandardMaterial({ color: '#4c3e78', roughness: 0.42 }),
+      crowBeak:   new THREE.MeshStandardMaterial({ color: '#ffb838', roughness: 0.32 }),
+      fireOuter:  new THREE.MeshStandardMaterial({ color: '#ff6624', emissive: '#ff4810', emissiveIntensity: 1.9, roughness: 0.25 }),
+      fireInner:  new THREE.MeshStandardMaterial({ color: '#fff08a', emissive: '#ffc938', emissiveIntensity: 2.2, roughness: 0.2 }),
+      springPad:  new THREE.MeshStandardMaterial({ color: '#d2ff4d', emissive: '#9ad61d', emissiveIntensity: 0.75, roughness: 0.25 }),
+      banana:     new THREE.MeshStandardMaterial({ color: '#ffe34f', emissive: '#d69c0c', emissiveIntensity: 0.65, roughness: 0.26 }),
+      bananaTip:  new THREE.MeshStandardMaterial({ color: '#6b4222', roughness: 0.7 }),
+      apple:      new THREE.MeshStandardMaterial({ color: '#ff4e4e', emissive: '#b81a1a', emissiveIntensity: 0.55, roughness: 0.22 }),
+      pineapple:  new THREE.MeshStandardMaterial({ map: pineappleTex, emissive: '#a85208', emissiveIntensity: 0.42, roughness: 0.32 }),
+      melon:      new THREE.MeshStandardMaterial({ map: melonTex, emissive: '#146b38', emissiveIntensity: 0.4, roughness: 0.26 }),
+      fairy:      new THREE.MeshStandardMaterial({ color: '#8af2ff', emissive: '#3cdbff', emissiveIntensity: 2.0, roughness: 0.15 })
     };
 
-    // Helper for generously rounded 3D diorama island blocks (ExtrudeGeometry with smooth bevels!)
+    // Smoothly beveled rounded diorama island block generator
     function makeRoundedBlock(w, h, d, radius, mat) {
       const r = Math.min(radius, w * 0.45, d * 0.45);
       const shape = new THREE.Shape();
@@ -699,33 +840,100 @@
       shape.quadraticCurveTo(-hw, -hd, -hw + r, -hd);
 
       const geo = new THREE.ExtrudeGeometry(shape, {
-        depth: Math.max(0.05, h - 0.12),
+        depth: Math.max(0.06, h - 0.18),
         bevelEnabled: true,
-        bevelThickness: 0.08,
-        bevelSize: 0.08,
-        bevelSegments: 3
+        bevelThickness: 0.11,
+        bevelSize: 0.11,
+        bevelSegments: 4
       });
       geo.rotateX(Math.PI / 2);
       geo.center();
+
+      // Normalize planar UVs across top/sides so grass path & strata textures map cleanly!
+      const pos = geo.attributes.position;
+      const uv = geo.attributes.uv;
+      for (let i = 0; i < pos.count; i++) {
+        const px = pos.getX(i), py = pos.getY(i), pz = pos.getZ(i);
+        uv.setXY(i, (px + hw) / Math.max(4, w * 0.5), (pz + hd) / Math.max(3, d));
+      }
+      uv.needsUpdate = true;
+
       const m = new THREE.Mesh(geo, mat);
       m.castShadow = true;
       m.receiveShadow = true;
       return m;
     }
 
+    // Crystal Jelly-Water Diorama Shader (animated caustics + translucent depth + glossy rim!)
+    const waterUniforms = {
+      uTime: { value: 0 },
+      uShallow: { value: new THREE.Color('#4be3ed') },
+      uDeep: { value: new THREE.Color('#136b84') },
+      uFoam: { value: new THREE.Color('#c8fbff') }
+    };
+    const crystalWaterMat = new THREE.ShaderMaterial({
+      uniforms: waterUniforms,
+      transparent: true,
+      depthWrite: false,
+      vertexShader: `
+        varying vec3 vWorldPos;
+        varying vec3 vNormal;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          vNormal = normalize(mat3(modelMatrix) * normal);
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform vec3 uShallow;
+        uniform vec3 uDeep;
+        uniform vec3 uFoam;
+        varying vec3 vWorldPos;
+        varying vec3 vNormal;
+
+        void main() {
+          vec2 p = vWorldPos.xz * 0.65;
+          float w1 = sin(p.x * 2.2 + uTime * 1.8) * cos(p.y * 2.6 - uTime * 1.4);
+          float w2 = sin((p.x - p.y) * 3.1 - uTime * 2.1);
+          float caustic = smoothstep(0.45, 0.95, 0.5 + 0.35 * w1 + 0.25 * w2);
+
+          // Top surface vs translucent crystal side glass cut
+          float topMask = smoothstep(0.4, 0.85, vNormal.y);
+          float edgeFresnel = pow(1.0 - abs(vNormal.y), 1.6);
+
+          vec3 baseCol = mix(uDeep, uShallow, 0.45 + 0.45 * topMask + 0.15 * w1);
+          baseCol += uFoam * caustic * (0.28 * topMask + 0.12);
+          baseCol += uFoam * edgeFresnel * 0.22;
+
+          // Subtle glossy horizontal rim highlight along top edge of the jelly-water block
+          float topRim = smoothstep(-0.92, -0.78, vWorldPos.y) * (1.0 - topMask);
+          baseCol += uFoam * topRim * 0.45;
+
+          float alpha = mix(0.68, 0.78, topMask) + caustic * 0.10;
+          gl_FragColor = vec4(baseCol, clamp(alpha, 0.55, 0.90));
+        }
+      `
+    });
+
     // =========================================================================
-    // 3. THREE HAND-CRAFTED CLASSIC ADVENTURE ISLAND STAGES
+    // 4. THREE HAND-CRAFTED CLASSIC ADVENTURE ISLAND STAGES
     // =========================================================================
     const STAGE_THEMES = [
       {
         id: '1-1',
         name: '1-1 椰林海岸',
-        grass: '#2d9d74',
-        soil: '#4e3c34',
-        soilDeep: '#2c2529',
-        water: '#22c7d4',
-        waterEmissive: '#0c5968',
-        nightBg: '#0b0e17',
+        grass: '#3ca978',
+        grassPath: '#58c28d',
+        grassAccent: '#257c58',
+        soilTop: '#ba7a52',
+        soilMid: '#9c5e3e',
+        soilBot: '#6e3f2c',
+        waterShallow: '#4be3ed',
+        waterDeep: '#136b84',
+        waterFoam: '#d6fcff',
+        nightBg: '#0c101a',
         dayBg: '#bfe9f0',
         length: 132,
         checkpointX: 66
@@ -733,11 +941,15 @@
       {
         id: '1-2',
         name: '1-2 暮色断崖',
-        grass: '#3b8d8e',
-        soil: '#3c3448',
-        soilDeep: '#211c2c',
-        water: '#4f86f7',
-        waterEmissive: '#1e3a78',
+        grass: '#3e9694',
+        grassPath: '#5ab5ad',
+        grassAccent: '#23686c',
+        soilTop: '#8e6c88',
+        soilMid: '#644a68',
+        soilBot: '#3c2c44',
+        waterShallow: '#6ba8ff',
+        waterDeep: '#22458c',
+        waterFoam: '#d8ebff',
         nightBg: '#100d1e',
         dayBg: '#d8cef0',
         length: 146,
@@ -746,11 +958,15 @@
       {
         id: '1-3',
         name: '1-3 熔岩遗迹',
-        grass: '#6b4846',
-        soil: '#2a242c',
-        soilDeep: '#18141c',
-        water: '#ff5d28',
-        waterEmissive: '#c42e0a',
+        grass: '#7e524e',
+        grassPath: '#9e6c62',
+        grassAccent: '#4f3234',
+        soilTop: '#4e3d44',
+        soilMid: '#362a32',
+        soilBot: '#211820',
+        waterShallow: '#ff8a38',
+        waterDeep: '#b8280e',
+        waterFoam: '#ffe285',
         nightBg: '#120a10',
         dayBg: '#f0cbbd',
         length: 158,
@@ -760,7 +976,6 @@
 
     function buildStageData(idx) {
       if (idx === 0) {
-        // STAGE 1-1: 椰林海岸 (Classic welcoming flow: fruits, egg->axe, snails, skateboard run, springs)
         return {
           platforms: [
             { x: 0, w: 22, y: 0 },
@@ -776,17 +991,17 @@
           ],
           movers: [],
           fruits: [
-            [6, 1.1, 'banana'], [8, 1.5, 'banana'], [10, 1.1, 'apple'],
-            [17, 1.2, 'pineapple'], [23.8, 2.6, 'banana'], [28, 1.1, 'apple'],
-            [33, 3.6, 'pineapple'], [35, 3.6, 'melon'], [39, 1.2, 'banana'],
-            [47, 1.2, 'apple'], [51.5, 3.8, 'banana'], [53.5, 3.8, 'pineapple'],
-            [59, 1.5, 'banana'], [68, 1.1, 'apple'], [74.5, 3.8, 'melon'],
-            [81, 1.2, 'banana'], [86.2, 2.8, 'pineapple'], [91, 1.1, 'apple'],
-            [95.5, 4.1, 'melon'], [103, 1.2, 'banana'], [108.5, 2.8, 'pineapple'],
-            [115, 1.3, 'banana'], [118, 1.3, 'apple'], [121, 1.3, 'melon']
+            [6.5, 1.3, 'banana'], [8.5, 1.75, 'banana'], [10.5, 1.3, 'apple'],
+            [17, 1.35, 'pineapple'], [23.8, 2.7, 'banana'], [28, 1.3, 'apple'],
+            [33, 3.7, 'pineapple'], [35.2, 3.7, 'melon'], [39, 1.3, 'banana'],
+            [47.5, 1.3, 'apple'], [51.5, 3.85, 'banana'], [53.5, 3.85, 'pineapple'],
+            [59, 1.55, 'banana'], [68, 1.3, 'apple'], [74.5, 3.8, 'melon'],
+            [81, 1.3, 'banana'], [86.2, 2.8, 'pineapple'], [91, 1.3, 'apple'],
+            [95.5, 4.1, 'melon'], [103, 1.3, 'banana'], [108.5, 2.8, 'pineapple'],
+            [115, 1.4, 'banana'], [118, 1.4, 'apple'], [121, 1.4, 'melon']
           ],
           eggs: [
-            { x: 12.5, y: 0, reward: 'axe' },
+            { x: 12.2, y: 0, reward: 'axe' },
             { x: 45.5, y: 0, reward: 'skateboard' },
             { x: 89.5, y: 0, reward: 'fairy' }
           ],
@@ -794,21 +1009,17 @@
           fires: [30.5, 78.5, 102.5],
           springs: [{ x: 31.8, y: 0 }, { x: 92.8, y: 0 }],
           snails: [
-            { x: 20.5, minX: 16.5, maxX: 21.2, y: 0 },
+            { x: 20.2, minX: 16.5, maxX: 21.2, y: 0 },
             { x: 56.5, minX: 50, maxX: 60.5, y: 0 },
             { x: 74, minX: 71, maxX: 77, y: 0 },
             { x: 114, minX: 111.5, maxX: 116.5, y: 0 }
           ],
-          crows: [
-            { x: 63, y: 3.1, amp: 0.7 },
-            { x: 106, y: 3.0, amp: 0.8 }
-          ],
+          crows: [{ x: 63, y: 3.2, amp: 0.7 }, { x: 106, y: 3.1, amp: 0.8 }],
           boulders: [],
-          torches: [3, 27, 46, 66, 90, 112, 126]
+          torches: [4.2, 13.8, 27, 46.8, 66, 90.8, 112, 125]
         };
       }
       if (idx === 1) {
-        // STAGE 1-2: 暮色断崖 (Moving bridges, crow patrols, skateboard cliff dash, boulders)
         return {
           platforms: [
             { x: 0, w: 18, y: 0 },
@@ -825,12 +1036,12 @@
             { x: 99.5, y: 0.7, w: 4.4, axis: 'y', range: 1.4, speed: 1.7 }
           ],
           fruits: [
-            [6, 1.1, 'apple'], [10, 1.4, 'banana'], [19.8, 2.9, 'pineapple'],
-            [26, 1.9, 'banana'], [36.5, 2.4, 'melon'], [46, 1.2, 'apple'],
+            [6, 1.3, 'apple'], [10, 1.5, 'banana'], [19.8, 2.9, 'pineapple'],
+            [26, 2.0, 'banana'], [36.5, 2.5, 'melon'], [46, 1.3, 'apple'],
             [50, 4.1, 'pineapple'], [52, 4.1, 'melon'], [60, 2.7, 'banana'],
-            [68, 1.7, 'pineapple'], [75, 1.7, 'apple'], [86, 1.2, 'banana'],
-            [92, 1.6, 'pineapple'], [99.5, 3.2, 'melon'], [110, 2.0, 'apple'],
-            [116, 2.0, 'banana'], [123.5, 3.0, 'pineapple'], [131, 1.2, 'melon'], [135, 1.2, 'banana']
+            [68, 1.8, 'pineapple'], [75, 1.8, 'apple'], [86, 1.3, 'banana'],
+            [92, 1.7, 'pineapple'], [99.5, 3.2, 'melon'], [110, 2.1, 'apple'],
+            [116, 2.1, 'banana'], [123.5, 3.0, 'pineapple'], [131, 1.3, 'melon'], [135, 1.3, 'banana']
           ],
           eggs: [
             { x: 11.5, y: 0, reward: 'axe' },
@@ -847,19 +1058,13 @@
             { x: 130, minX: 127, maxX: 137, y: 0 }
           ],
           crows: [
-            { x: 39, y: 3.1, amp: 0.85 },
-            { x: 59, y: 3.2, amp: 0.9 },
-            { x: 96, y: 3.4, amp: 0.9 },
-            { x: 122, y: 3.1, amp: 0.8 }
+            { x: 39, y: 3.1, amp: 0.85 }, { x: 59, y: 3.2, amp: 0.9 },
+            { x: 96, y: 3.4, amp: 0.9 }, { x: 122, y: 3.1, amp: 0.8 }
           ],
-          boulders: [
-            { spawnX: 57, minX: 43.5, y: 0 },
-            { spawnX: 120, minX: 106, y: 0.8 }
-          ],
-          torches: [3, 23, 45, 74, 84, 108, 128, 140]
+          boulders: [{ spawnX: 57, minX: 43.5, y: 0 }, { spawnX: 120, minX: 106, y: 0.8 }],
+          torches: [3.8, 23, 45, 74, 84, 108, 128, 139]
         };
       }
-      // STAGE 1-3: 熔岩遗迹 (High-energy finale: magma gaps, moving lifts, boulders, double powerups!)
       return {
         platforms: [
           { x: 0, w: 17, y: 0 },
@@ -877,13 +1082,13 @@
           { x: 94.2, y: 0.4, w: 4.2, axis: 'x', range: 2.5, speed: 1.8 }
         ],
         fruits: [
-          [5.5, 1.1, 'banana'], [9.5, 1.4, 'pineapple'], [18.8, 2.7, 'apple'],
-          [26, 1.7, 'melon'], [35.2, 3.2, 'banana'], [42, 2.4, 'pineapple'],
-          [51.5, 3.1, 'melon'], [60, 1.2, 'apple'], [64, 4.1, 'melon'],
-          [66.5, 4.1, 'pineapple'], [74.2, 2.8, 'banana'], [82, 1.6, 'apple'],
-          [87, 1.8, 'pineapple'], [94.2, 2.2, 'melon'], [104, 1.2, 'banana'],
-          [111, 1.5, 'pineapple'], [117.8, 3.0, 'apple'], [125, 2.0, 'melon'],
-          [134, 2.8, 'banana'], [142, 1.3, 'pineapple'], [146, 1.3, 'melon']
+          [5.5, 1.3, 'banana'], [9.5, 1.5, 'pineapple'], [18.8, 2.7, 'apple'],
+          [26, 1.8, 'melon'], [35.2, 3.2, 'banana'], [42, 2.5, 'pineapple'],
+          [51.5, 3.1, 'melon'], [60, 1.3, 'apple'], [64, 4.1, 'melon'],
+          [66.5, 4.1, 'pineapple'], [74.2, 2.8, 'banana'], [82, 1.7, 'apple'],
+          [87, 1.9, 'pineapple'], [94.2, 2.2, 'melon'], [104, 1.3, 'banana'],
+          [111, 1.6, 'pineapple'], [117.8, 3.0, 'apple'], [125, 2.1, 'melon'],
+          [134, 2.8, 'banana'], [142, 1.4, 'pineapple'], [146, 1.4, 'melon']
         ],
         eggs: [
           { x: 10.5, y: 0, reward: 'axe' },
@@ -902,91 +1107,148 @@
           { x: 140, minX: 137, maxX: 147, y: 0 }
         ],
         crows: [
-          { x: 35, y: 3.3, amp: 0.85 },
-          { x: 54, y: 3.4, amp: 0.95 },
-          { x: 73, y: 3.2, amp: 0.9 },
-          { x: 96, y: 3.1, amp: 0.95 },
-          { x: 117, y: 3.5, amp: 0.9 },
-          { x: 134, y: 3.1, amp: 0.8 }
+          { x: 35, y: 3.3, amp: 0.85 }, { x: 54, y: 3.4, amp: 0.95 },
+          { x: 73, y: 3.2, amp: 0.9 }, { x: 96, y: 3.1, amp: 0.95 },
+          { x: 117, y: 3.5, amp: 0.9 }, { x: 134, y: 3.1, amp: 0.8 }
         ],
         boulders: [
           { spawnX: 71, minX: 57, y: 0 },
           { spawnX: 114, minX: 100, y: 0 },
           { spawnX: 149, minX: 136.5, y: 0 }
         ],
-        torches: [3, 22, 39, 58, 80, 101, 121, 138, 152]
+        torches: [3.8, 22, 39, 58, 80, 101, 121, 138, 151]
       };
     }
 
     // =========================================================================
-    // 4. 3D MODEL BUILDERS (PROTAGONIST, PALM TREES, FRUITS, EGGS, ENEMIES)
+    // 5. COLLECTIBLE VINYL-TOY 3D MODEL BUILDERS (COVER-GRADE CRAFT!)
     // =========================================================================
+
+    // 5A. Sculpted Vinyl-Toy Hero (matching cover's adorable cap, t-shirt, shorts, sneakers & neon skateboard!)
     function createHeroMesh() {
       const g = new THREE.Group();
       const body = new THREE.Group();
       g.add(body);
 
-      // Rounded toy torso
-      const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.28, 8, 14), MAT.skin);
-      torso.position.y = 0.68;
+      // White crewneck T-shirt torso (plump rounded toy proportion)
+      const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.24, 0.24, 10, 18), MAT.shirtWhite);
+      torso.scale.set(1.0, 1.0, 1.08);
+      torso.position.y = 0.62;
       torso.castShadow = true;
       body.add(torso);
 
-      // Iconic tropical green leaf grass-skirt / shorts
-      const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 0.30, 12), MAT.skirt);
-      skirt.position.y = 0.44;
-      skirt.castShadow = true;
-      body.add(skirt);
+      // Cute small canvas adventure backpack on back
+      const pack = makeRoundedBlock(0.22, 0.34, 0.34, 0.08, MAT.capOrange);
+      pack.position.set(-0.24, 0.64, 0);
+      body.add(pack);
 
-      // Cute plump head
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 14), MAT.skin);
-      head.position.y = 1.18;
+      // Blue shorts hip block
+      const shorts = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.25, 0.22, 16), MAT.shortsBlue);
+      shorts.position.y = 0.42;
+      shorts.castShadow = true;
+      body.add(shorts);
+
+      // Sculpted Head (kawaii vinyl-toy proportion + ears + hair tufts + rosy cheeks + glossy eyes!)
+      const headGroup = new THREE.Group();
+      headGroup.position.y = 1.12;
+      body.add(headGroup);
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 24, 20), MAT.skin);
+      head.scale.set(1.04, 0.96, 1.06);
       head.castShadow = true;
-      body.add(head);
+      headGroup.add(head);
 
-      // Iconic white & orange adventure baseball cap
-      const capDome = new THREE.Mesh(new THREE.SphereGeometry(0.34, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.56), MAT.capWhite);
-      capDome.position.y = 1.24;
-      capDome.castShadow = true;
-      body.add(capDome);
-
-      const capBrim = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.07, 0.38), MAT.capOrange);
-      capBrim.position.set(0.24, 1.25, 0);
-      capBrim.rotation.z = -0.08;
-      body.add(capBrim);
-
-      // Crisp eyes
-      [-0.10, 0.10].forEach(ez => {
-        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), MAT.eye);
-        eye.position.set(0.27, 1.18, ez);
-        body.add(eye);
+      // Cute rounded ears
+      [-0.31, 0.31].forEach(ez => {
+        const ear = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 10), MAT.skin);
+        ear.position.set(-0.02, -0.02, ez);
+        headGroup.add(ear);
       });
 
-      // Articulated Legs
-      const legGeo = new THREE.CapsuleGeometry(0.095, 0.20, 6, 10);
-      const legL = new THREE.Mesh(legGeo, MAT.skin);
-      legL.position.set(0, 0.22, 0.13);
-      legL.castShadow = true;
-      const legR = new THREE.Mesh(legGeo, MAT.skin);
-      legR.position.set(0, 0.22, -0.13);
-      legR.castShadow = true;
+      // Hair fringe peeking cleanly under the baseball cap
+      for (let i = -2; i <= 2; i++) {
+        const tuft = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 8), MAT.hair);
+        tuft.scale.set(1.2, 0.85, 0.9);
+        tuft.position.set(-0.18 + Math.abs(i) * 0.04, 0.06, i * 0.11);
+        headGroup.add(tuft);
+      }
+      const bangs = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), MAT.hair);
+      bangs.scale.set(0.8, 0.7, 2.2);
+      bangs.position.set(0.25, 0.12, 0);
+      headGroup.add(bangs);
+
+      // Glossy dark eyes + crisp white specular catchlight + warm rosy cheeks
+      [-0.11, 0.11].forEach(ez => {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.048, 12, 10), MAT.eye);
+        eye.position.set(0.295, 0.01, ez);
+        const shine = new THREE.Mesh(new THREE.SphereGeometry(0.016, 6, 6), MAT.eyeShine);
+        shine.position.set(0.335, 0.028, ez + 0.012);
+        const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 8), MAT.cheek);
+        cheek.scale.set(0.45, 0.65, 1.0);
+        cheek.position.set(0.285, -0.065, ez * 1.48);
+        headGroup.add(eye, shine, cheek);
+      });
+
+      // Iconic Two-Tone Paneled Baseball Cap (white front + orange back + button + curved sculpted brim!)
+      const capFront = new THREE.Mesh(new THREE.SphereGeometry(0.345, 20, 14, -Math.PI * 0.45, Math.PI * 0.9, 0, Math.PI * 0.56), MAT.capWhite);
+      capFront.position.y = 0.05;
+      capFront.castShadow = true;
+      const capBack = new THREE.Mesh(new THREE.SphereGeometry(0.343, 20, 14, Math.PI * 0.45, Math.PI * 1.1, 0, Math.PI * 0.56), MAT.capOrange);
+      capBack.position.y = 0.05;
+      capBack.castShadow = true;
+      const capBtn = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), MAT.capOrange);
+      capBtn.position.set(0, 0.40, 0);
+      const brim = makeRoundedBlock(0.28, 0.042, 0.42, 0.12, MAT.capOrange);
+      brim.position.set(0.22, 0.11, 0);
+      brim.rotation.z = -0.09;
+      headGroup.add(capFront, capBack, capBtn, brim);
+
+      // Articulated Legs with shorts cuff + white sneakers with orange toe!
+      function makeLeg(sideZ) {
+        const lg = new THREE.Group();
+        lg.position.set(0, 0.36, sideZ);
+        const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.105, 0.12, 12), MAT.shortsBlue);
+        cuff.position.y = -0.04;
+        const shin = new THREE.Mesh(new THREE.CapsuleGeometry(0.072, 0.12, 6, 12), MAT.skin);
+        shin.position.y = -0.18;
+        const shoe = makeRoundedBlock(0.26, 0.12, 0.16, 0.06, MAT.shoeWhite);
+        shoe.position.set(0.05, -0.30, 0);
+        const toe = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 8), MAT.shoeAccent);
+        toe.scale.set(1.1, 0.85, 1.0);
+        toe.position.set(0.14, -0.29, 0);
+        lg.add(cuff, shin, shoe, toe);
+        return lg;
+      }
+      const legL = makeLeg(0.12);
+      const legR = makeLeg(-0.12);
       body.add(legL, legR);
 
-      // Articulated Arms
-      const armGeo = new THREE.CapsuleGeometry(0.08, 0.22, 6, 10);
-      const armL = new THREE.Mesh(armGeo, MAT.skin);
-      armL.position.set(0, 0.72, 0.33);
-      const armR = new THREE.Mesh(armGeo, MAT.skin);
-      armR.position.set(0, 0.72, -0.33);
+      // Articulated Arms with white T-shirt sleeves + cute rounded mitten hands!
+      function makeArm(sideZ) {
+        const ag = new THREE.Group();
+        ag.position.set(0, 0.74, sideZ);
+        const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.095, 0.16, 12), MAT.shirtWhite);
+        sleeve.position.y = -0.04;
+        const forearm = new THREE.Mesh(new THREE.CapsuleGeometry(0.062, 0.15, 6, 10), MAT.skin);
+        forearm.position.y = -0.18;
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 10), MAT.skin);
+        hand.position.y = -0.30;
+        ag.add(sleeve, forearm, hand);
+        return ag;
+      }
+      const armL = makeArm(0.29);
+      const armR = makeArm(-0.29);
       body.add(armL, armR);
 
-      // Acid-lime Turbo Skateboard (toggled visible when riding!)
+      // Glowing Acid-Lime Rim Skateboard (matching the exact cover hero skateboard!)
       const skate = new THREE.Group();
-      const deck = makeRoundedBlock(1.22, 0.12, 0.46, 0.18, MAT.skateDeck);
-      deck.position.y = 0.14;
-      skate.add(deck);
-      [[-0.36, 0.18], [-0.36, -0.18], [0.36, 0.18], [0.36, -0.18]].forEach(([wx, wz]) => {
-        const w = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.10, 0.08, 12), MAT.skateWheel);
+      const deckRim = makeRoundedBlock(1.30, 0.10, 0.50, 0.22, MAT.skateNeon);
+      deckRim.position.y = 0.15;
+      const deckTop = makeRoundedBlock(1.16, 0.06, 0.38, 0.17, MAT.skateTop);
+      deckTop.position.y = 0.19;
+      skate.add(deckRim, deckTop);
+      [[-0.36, 0.20], [-0.36, -0.20], [0.36, 0.20], [0.36, -0.20]].forEach(([wx, wz]) => {
+        const w = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.08, 14), MAT.skateWheel);
         w.rotation.x = Math.PI / 2;
         w.position.set(wx, 0.08, wz);
         skate.add(w);
@@ -996,14 +1258,12 @@
 
       // Orbiting Invincibility Fairy Shield
       const fairy = new THREE.Group();
-      const fairyCore = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), MAT.fairy);
-      fairy.add(fairyCore);
+      fairy.add(new THREE.Mesh(new THREE.SphereGeometry(0.15, 14, 12), MAT.fairy));
+      addHalo(fairy, '#7eeeff', 0, 0, 0, 1.1, 0.75);
       const wingGeo = new THREE.SphereGeometry(0.12, 8, 6);
-      wingGeo.scale(0.3, 1.1, 1.5);
-      const wL = new THREE.Mesh(wingGeo, MAT.capWhite);
-      wL.position.set(-0.08, 0.08, 0.16);
-      const wR = new THREE.Mesh(wingGeo, MAT.capWhite);
-      wR.position.set(-0.08, 0.08, -0.16);
+      wingGeo.scale(0.25, 1.1, 1.6);
+      const wL = new THREE.Mesh(wingGeo, MAT.capWhite); wL.position.set(-0.08, 0.08, 0.16);
+      const wR = new THREE.Mesh(wingGeo, MAT.capWhite); wR.position.set(-0.08, 0.08, -0.16);
       fairy.add(wL, wR);
       fairy.visible = false;
       g.add(fairy);
@@ -1012,152 +1272,267 @@
       return g;
     }
 
-    function createPalmTree(x, y, z, scale = 1) {
+    // 5B. Graceful Curved Palm Tree with Ringed Bark, Drooping Multi-Segment Fronds & Base Ferns!
+    function createPalmTree(x, y, z, scale = 1, leanDir = 1) {
       const g = new THREE.Group();
       g.position.set(x, y, z);
       g.scale.setScalar(scale);
-      // Curved segmented trunk
-      for (let i = 0; i < 6; i++) {
-        const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.17 - i * 0.014, 0.21 - i * 0.014, 0.56, 10), MAT.wood);
-        seg.position.set(Math.sin(i * 0.22) * 0.35, 0.26 + i * 0.48, 0);
-        seg.rotation.z = -0.06 * i;
-        seg.castShadow = true;
-        g.add(seg);
+
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 0, 0),
+        new THREE.Vector3(leanDir * 0.22, 1.05, 0.04),
+        new THREE.Vector3(leanDir * 0.44, 2.15, -0.04),
+        new THREE.Vector3(leanDir * 0.36, 3.18, 0)
+      ]);
+      const trunkGeo = new THREE.TubeGeometry(curve, 18, 0.19, 12, false);
+      // Taper trunk smoothly from sturdy root to slender crown
+      const tPos = trunkGeo.attributes.position;
+      for (let i = 0; i < tPos.count; i++) {
+        const py = tPos.getY(i);
+        const t = Math.max(0, Math.min(1, py / 3.2));
+        const center = curve.getPoint(t);
+        const factor = 1.18 - t * 0.45;
+        tPos.setXYZ(i, center.x + (tPos.getX(i) - center.x) * factor, py, center.z + (tPos.getZ(i) - center.z) * factor);
       }
+      trunkGeo.computeVertexNormals();
+      const trunk = new THREE.Mesh(trunkGeo, MAT.wood);
+      trunk.castShadow = true;
+      trunk.receiveShadow = true;
+      g.add(trunk);
+
+      // Crown of 7 gracefully arched sculpted palm fronds (with gentle breeze pivot!)
       const crown = new THREE.Group();
-      crown.position.set(0.32, 3.05, 0);
-      for (let i = 0; i < 6; i++) {
-        const ang = (i / 6) * Math.PI * 2;
-        const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.45, 10, 8), i % 2 === 0 ? MAT.palmLeaf : MAT.palmLeaf2);
-        leaf.scale.set(2.1, 0.32, 0.72);
-        leaf.position.set(Math.cos(ang) * 0.78, -0.06, Math.sin(ang) * 0.78);
-        leaf.rotation.y = -ang;
-        leaf.rotation.z = -0.34;
-        leaf.castShadow = true;
-        crown.add(leaf);
+      crown.position.copy(curve.getPoint(1));
+      for (let i = 0; i < 7; i++) {
+        const ang = (i / 7) * Math.PI * 2 + 0.3;
+        const frond = new THREE.Group();
+        frond.rotation.y = ang;
+
+        const fShape = new THREE.Shape();
+        fShape.moveTo(0, 0);
+        fShape.quadraticCurveTo(0.45, 0.32, 1.18, 0.16);
+        fShape.quadraticCurveTo(1.55, 0.06, 1.72, 0);
+        fShape.quadraticCurveTo(1.55, -0.06, 1.18, -0.16);
+        fShape.quadraticCurveTo(0.45, -0.32, 0, 0);
+
+        const fGeo = new THREE.ExtrudeGeometry(fShape, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2 });
+        fGeo.rotateX(Math.PI / 2);
+        // Parabolic natural tropical droop along X!
+        const fp = fGeo.attributes.position;
+        for (let k = 0; k < fp.count; k++) {
+          const fx = fp.getX(k);
+          const droop = -0.28 * fx * fx + 0.22 * fx;
+          fp.setY(k, fp.getY(k) + droop);
+        }
+        fGeo.computeVertexNormals();
+        const fMesh = new THREE.Mesh(fGeo, i % 2 === 0 ? MAT.palmLeaf : MAT.palmLeaf2);
+        fMesh.castShadow = true;
+        frond.add(fMesh);
+        crown.add(frond);
       }
-      // Cute coconuts
+
+      // Glossy coconut cluster tucked under the crown
       for (let c = 0; c < 3; c++) {
-        const coco = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 8), MAT.wood);
-        coco.position.set(Math.cos(c * 2.1) * 0.22, -0.22, Math.sin(c * 2.1) * 0.22);
+        const coco = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), MAT.wood);
+        coco.position.set(Math.cos(c * 2.1) * 0.20, -0.18, Math.sin(c * 2.1) * 0.20);
         crown.add(coco);
       }
       g.add(crown);
+
+      // Cute fern tufts around trunk root
+      for (let f = 0; f < 4; f++) {
+        const a = f * 1.57 + 0.4;
+        const blade = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.44, 6), MAT.palmLeaf2);
+        blade.position.set(Math.cos(a) * 0.28, 0.18, Math.sin(a) * 0.28);
+        blade.rotation.z = -Math.cos(a) * 0.55;
+        blade.rotation.x = Math.sin(a) * 0.55;
+        g.add(blade);
+      }
+
+      g.userData = { crown, phase: Math.random() * 6 };
       return g;
     }
 
+    // 5C. Carved Bamboo Tiki Torch (matching cover's glowing woven tiki torch!)
     function createTorch(x, y, z) {
       const g = new THREE.Group();
       g.position.set(x, y, z);
-      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.11, 1.55, 10), MAT.wood);
-      post.position.y = 0.78;
-      post.castShadow = true;
-      g.add(post);
-      const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.12, 0.24, 10), MAT.stoneDark);
-      bowl.position.y = 1.62;
-      g.add(bowl);
-      const fOuter = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.48, 8), MAT.fireOuter);
-      fOuter.position.y = 1.94;
-      const fInner = new THREE.Mesh(new THREE.ConeGeometry(0.10, 0.30, 8), MAT.fireInner);
-      fInner.position.y = 1.88;
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.09, 1.48, 12), MAT.wood);
+      shaft.position.y = 0.74;
+      shaft.castShadow = true;
+      g.add(shaft);
+      // Woven bamboo cup + rope wrap bands
+      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.10, 0.44, 12), MAT.wood);
+      cup.position.y = 1.54;
+      g.add(cup);
+      [1.38, 1.68].forEach(ry => {
+        const band = new THREE.Mesh(new THREE.TorusGeometry(ry > 1.5 ? 0.19 : 0.12, 0.028, 8, 16), MAT.rope);
+        band.rotation.x = Math.PI / 2;
+        band.position.y = ry;
+        g.add(band);
+      });
+      // Layered glowing teardrop flame + soft warm halo
+      const fOuter = new THREE.Mesh(new THREE.ConeGeometry(0.19, 0.54, 10), MAT.fireOuter);
+      fOuter.position.y = 1.98;
+      const fInner = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.34, 10), MAT.fireInner);
+      fInner.position.y = 1.90;
       g.add(fOuter, fInner);
+      addHalo(g, '#ffb24a', 0, 2.02, 0, 1.25, 0.28);
       g.userData = { fOuter, fInner, phase: Math.random() * 6 };
       return g;
     }
 
+    // 5D. Sculpted Collectible 3D Fruits with Soft Glowing Halos!
     function createFruitMesh(kind) {
       const g = new THREE.Group();
       if (kind === 'banana') {
-        const arc = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.085, 8, 14, Math.PI * 0.85), MAT.banana);
-        arc.rotation.z = -0.6;
-        g.add(arc);
+        const bCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-0.28, -0.18, 0),
+          new THREE.Vector3(0.02, -0.26, 0),
+          new THREE.Vector3(0.24, -0.02, 0),
+          new THREE.Vector3(0.22, 0.30, 0)
+        ]);
+        const bGeo = new THREE.TubeGeometry(bCurve, 16, 0.095, 10, false);
+        const bp = bGeo.attributes.position;
+        for (let i = 0; i < bp.count; i++) {
+          const t = Math.floor(i / 11) / 16;
+          const pt = bCurve.getPoint(Math.min(1, t));
+          const taper = 0.45 + Math.sin(t * Math.PI) * 0.85;
+          bp.setXYZ(i, pt.x + (bp.getX(i) - pt.x) * taper, pt.y + (bp.getY(i) - pt.y) * taper, pt.z + (bp.getZ(i) - pt.z) * taper);
+        }
+        bGeo.computeVertexNormals();
+        const bMesh = new THREE.Mesh(bGeo, MAT.banana);
+        bMesh.castShadow = true;
+        const tipTop = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.04, 0.10, 6), MAT.bananaTip);
+        tipTop.position.set(0.22, 0.34, 0);
+        g.add(bMesh, tipTop);
+        addHalo(g, '#ffe35c', 0.04, 0.02, 0, 0.92, 0.24);
       } else if (kind === 'pineapple') {
-        const body = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10), MAT.pineapple);
-        body.scale.set(0.85, 1.25, 0.85);
+        const body = new THREE.Mesh(new THREE.SphereGeometry(0.25, 16, 14), MAT.pineapple);
+        body.scale.set(0.86, 1.22, 0.86);
+        body.castShadow = true;
         g.add(body);
-        const top = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.26, 6), MAT.palmLeaf2);
-        top.position.y = 0.34;
-        g.add(top);
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2;
+          const lf = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.30, 5), MAT.palmLeaf2);
+          lf.position.set(Math.cos(a) * 0.07, 0.36, Math.sin(a) * 0.07);
+          lf.rotation.z = -Math.cos(a) * 0.42;
+          lf.rotation.x = Math.sin(a) * 0.42;
+          g.add(lf);
+        }
+        addHalo(g, '#ffae42', 0, 0.06, 0, 0.95, 0.24);
       } else if (kind === 'melon') {
-        const body = new THREE.Mesh(new THREE.SphereGeometry(0.27, 14, 12), MAT.melon);
-        g.add(body);
-        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.14, 6), MAT.wood);
-        stem.position.y = 0.3;
-        g.add(stem);
+        const body = new THREE.Mesh(new THREE.SphereGeometry(0.28, 18, 16), MAT.melon);
+        body.castShadow = true;
+        const stem = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.02, 6, 10, Math.PI), MAT.wood);
+        stem.position.y = 0.28;
+        g.add(body, stem);
+        addHalo(g, '#5aff9e', 0, 0.02, 0, 0.98, 0.22);
       } else {
-        const body = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 10), MAT.apple);
-        g.add(body);
-        const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 6), MAT.palmLeaf2);
-        leaf.scale.set(1.4, 0.4, 0.8);
-        leaf.position.set(0.08, 0.24, 0);
-        g.add(leaf);
+        // Lathe-sculpted glossy dimpled apple
+        const pts = [];
+        for (let i = 0; i <= 14; i++) {
+          const t = (i / 14) * Math.PI;
+          const r = 0.24 * Math.sin(t) * (1 + 0.14 * Math.sin(t * 2));
+          const y = -0.22 * Math.cos(t);
+          pts.push(new THREE.Vector2(Math.max(0.004, r), y));
+        }
+        const appleMesh = new THREE.Mesh(new THREE.LatheGeometry(pts, 18), MAT.apple);
+        appleMesh.castShadow = true;
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.025, 0.14, 6), MAT.wood);
+        stem.position.y = 0.24;
+        const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.085, 8, 6), MAT.palmLeaf2);
+        leaf.scale.set(1.5, 0.35, 0.8);
+        leaf.position.set(0.10, 0.26, 0);
+        leaf.rotation.z = 0.35;
+        g.add(appleMesh, stem, leaf);
+        addHalo(g, '#ff6a6a', 0, 0.02, 0, 0.88, 0.22);
       }
       return g;
     }
 
+    // 5E. Lathe-Sculpted True Organic Egg Shape + Cozy Mossy Nest!
     function createEggMesh(reward) {
       const g = new THREE.Group();
-      const shell = new THREE.Mesh(new THREE.SphereGeometry(0.48, 16, 14), MAT.eggWhite);
-      shell.scale.set(0.86, 1.18, 0.86);
-      shell.position.y = 0.56;
+      const pts = [];
+      for (let i = 0; i <= 20; i++) {
+        const t = i / 20;
+        const angle = t * Math.PI;
+        // True ovoid formula: fuller bottom, gracefully tapered top
+        const y = 0.56 - Math.cos(angle) * 0.56;
+        const r = Math.sin(angle) * (0.42 - 0.11 * Math.cos(angle));
+        pts.push(new THREE.Vector2(Math.max(0.002, r), y));
+      }
+      const eggMat = reward === 'skateboard' ? MAT.eggSkate : reward === 'fairy' ? MAT.eggFairy : MAT.eggAxe;
+      const shell = new THREE.Mesh(new THREE.LatheGeometry(pts, 24), eggMat);
       shell.castShadow = true;
+      shell.receiveShadow = true;
       g.add(shell);
-      const spotMat = reward === 'skateboard' ? MAT.eggSpotRed : MAT.eggSpot;
-      [[0.28, 0.65, 0.22], [-0.22, 0.45, 0.28], [0.06, 0.82, 0.32], [-0.28, 0.72, -0.18]].forEach(([sx, sy, sz]) => {
-        const sp = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), spotMat);
-        sp.position.set(sx, sy, sz);
-        g.add(sp);
-      });
+
+      // Cozy miniature grass/twig nest beneath the egg
+      const nest = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.075, 8, 18), MAT.rope);
+      nest.rotation.x = Math.PI / 2;
+      nest.position.y = 0.06;
+      g.add(nest);
       return g;
     }
 
     function createAxeMesh() {
       const g = new THREE.Group();
-      const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.62, 8), MAT.wood);
-      const blade = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.22, 0.08), MAT.axeStone);
-      blade.position.set(0.12, 0.18, 0);
-      g.add(handle, blade);
+      const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.05, 0.68, 10), MAT.wood);
+      const blade = makeRoundedBlock(0.36, 0.24, 0.08, 0.06, MAT.axeStone);
+      blade.position.set(0.14, 0.18, 0);
+      const wrap = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.025, 6, 10), MAT.rope);
+      wrap.position.set(0.02, 0.18, 0);
+      g.add(handle, blade, wrap);
       return g;
     }
 
+    // 5F. Cute Spiral-Shelled Vinyl Snail
     function createSnailMesh() {
       const g = new THREE.Group();
-      const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.18, 0.46, 6, 10), MAT.snailBody);
+      const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.18, 0.48, 8, 14), MAT.snailBody);
       body.rotation.z = Math.PI / 2;
-      body.position.y = 0.20;
+      body.position.y = 0.19;
       body.castShadow = true;
       g.add(body);
-      const shell = new THREE.Mesh(new THREE.SphereGeometry(0.34, 14, 12), MAT.snailShell);
-      shell.scale.set(1.0, 1.0, 0.72);
-      shell.position.set(0.08, 0.44, 0);
+      const shell = new THREE.Mesh(new THREE.SphereGeometry(0.35, 20, 18), MAT.snailShell);
+      shell.scale.set(1.0, 1.0, 0.68);
+      shell.position.set(0.10, 0.45, 0);
       shell.castShadow = true;
       g.add(shell);
       [-0.08, 0.08].forEach(ez => {
-        const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.24, 6), MAT.snailBody);
-        stalk.position.set(-0.32, 0.38, ez);
-        stalk.rotation.z = 0.25;
-        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 6, 6), MAT.eye);
-        eye.position.set(-0.36, 0.50, ez);
-        g.add(stalk, eye);
+        const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.028, 0.26, 8), MAT.snailBody);
+        stalk.position.set(-0.34, 0.39, ez);
+        stalk.rotation.z = 0.28;
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), MAT.eye);
+        eye.position.set(-0.39, 0.52, ez);
+        const shine = new THREE.Mesh(new THREE.SphereGeometry(0.018, 6, 6), MAT.eyeShine);
+        shine.position.set(-0.43, 0.54, ez + 0.01);
+        g.add(stalk, eye, shine);
       });
       return g;
     }
 
     function createCrowMesh() {
       const g = new THREE.Group();
-      const body = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 10), MAT.crowBody);
-      body.scale.set(1.25, 0.85, 0.85);
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 14), MAT.crowBody);
+      body.scale.set(1.28, 0.85, 0.88);
       body.castShadow = true;
       g.add(body);
-      const beak = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.26, 6), MAT.crowBeak);
+      const beak = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.28, 8), MAT.crowBeak);
       beak.rotation.z = Math.PI / 2;
-      beak.position.set(-0.40, 0, 0);
+      beak.position.set(-0.40, -0.02, 0);
       g.add(beak);
-      const wingGeo = new THREE.BoxGeometry(0.36, 0.06, 0.58);
-      const wL = new THREE.Mesh(wingGeo, MAT.crowBody);
-      wL.position.set(0.04, 0.08, 0.34);
-      const wR = new THREE.Mesh(wingGeo, MAT.crowBody);
-      wR.position.set(0.04, 0.08, -0.34);
+      [-0.14, 0.14].forEach(ez => {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), MAT.capWhite);
+        eye.position.set(-0.24, 0.06, ez);
+        const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.025, 6, 6), MAT.eye);
+        pupil.position.set(-0.27, 0.06, ez * 1.15);
+        g.add(eye, pupil);
+      });
+      const wL = makeRoundedBlock(0.36, 0.06, 0.62, 0.14, MAT.crowBody); wL.position.set(0.04, 0.08, 0.38);
+      const wR = makeRoundedBlock(0.36, 0.06, 0.62, 0.14, MAT.crowBody); wR.position.set(0.04, 0.08, -0.38);
       g.add(wL, wR);
       g.userData = { wL, wR };
       return g;
@@ -1165,48 +1540,73 @@
 
     function createFirePitMesh() {
       const g = new THREE.Group();
-      for (let i = 0; i < 6; i++) {
-        const a = (i / 6) * Math.PI * 2;
-        const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.16, 0), MAT.stoneDark);
-        rock.position.set(Math.cos(a) * 0.36, 0.12, Math.sin(a) * 0.36);
+      for (let i = 0; i < 7; i++) {
+        const a = (i / 7) * Math.PI * 2;
+        const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.15, 1), MAT.stoneDark);
+        rock.scale.set(1.1, 0.72, 1.0);
+        rock.position.set(Math.cos(a) * 0.38, 0.09, Math.sin(a) * 0.38);
         g.add(rock);
       }
-      const f1 = new THREE.Mesh(new THREE.ConeGeometry(0.30, 0.82, 8), MAT.fireOuter);
-      f1.position.y = 0.44;
-      const f2 = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.56, 8), MAT.fireInner);
-      f2.position.y = 0.36;
+      // Crossed firewood logs
+      [-0.5, 0.5].forEach(ang => {
+        const log = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.62, 8), MAT.wood);
+        log.rotation.z = Math.PI / 2 - 0.25;
+        log.rotation.y = ang;
+        log.position.y = 0.14;
+        g.add(log);
+      });
+      const f1 = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.84, 10), MAT.fireOuter); f1.position.y = 0.48;
+      const f2 = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.58, 10), MAT.fireInner); f2.position.y = 0.38;
       g.add(f1, f2);
+      addHalo(g, '#ff8e38', 0, 0.58, 0, 1.35, 0.26);
       g.userData = { f1, f2, phase: Math.random() * 6 };
+      return g;
+    }
+
+    // Lush Tiny Flowers, Grass Tufts & Mossy Pebbles scattered along each island!
+    function createFloraCluster(x, y, z) {
+      const g = new THREE.Group();
+      g.position.set(x, y, z);
+      for (let i = 0; i < 3; i++) {
+        const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.24, 5), MAT.palmLeaf2);
+        tuft.position.set((i - 1) * 0.11, 0.10, (i % 2) * 0.08);
+        tuft.rotation.z = (i - 1) * 0.25;
+        g.add(tuft);
+      }
+      const fMats = [MAT.flowerW, MAT.flowerC, MAT.flowerY];
+      const flower = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 8), fMats[Math.floor(Math.abs(x * 7)) % 3]);
+      flower.position.set(0.06, 0.24, 0.04);
+      g.add(flower);
       return g;
     }
 
     function createGoalTotem(x, y) {
       const g = new THREE.Group();
       g.position.set(x, y, 0);
-      // Carved stone gateway pillars + glowing golden crown + victory bonfire
-      [-1.15, 1.15].forEach(pz => {
-        const pillar = makeRoundedBlock(0.55, 3.1, 0.55, 0.14, MAT.stone);
-        pillar.position.set(0, 1.55, pz);
+      [-1.25, 1.25].forEach(pz => {
+        const pillar = makeRoundedBlock(0.62, 3.25, 0.62, 0.16, MAT.stone);
+        pillar.position.set(0, 1.62, pz);
         g.add(pillar);
-        const rune = new THREE.Mesh(new THREE.BoxGeometry(0.60, 0.24, 0.30), MAT.totemGold);
-        rune.position.set(0, 2.25, pz);
+        const rune = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.26, 0.34), MAT.totemGold);
+        rune.position.set(0, 2.30, pz);
         g.add(rune);
       });
-      const lintel = makeRoundedBlock(0.75, 0.58, 3.1, 0.18, MAT.stoneDark);
-      lintel.position.set(0, 3.25, 0);
+      const lintel = makeRoundedBlock(0.84, 0.62, 3.35, 0.20, MAT.stoneDark);
+      lintel.position.set(0, 3.35, 0);
       g.add(lintel);
-      const emblem = new THREE.Mesh(new THREE.OctahedronGeometry(0.38, 0), MAT.totemGold);
-      emblem.position.set(0, 3.92, 0);
+      const emblem = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), MAT.totemGold);
+      emblem.position.set(0, 4.05, 0);
       g.add(emblem);
-      const goalLight = new THREE.PointLight('#ffca52', 6.5, 10, 1.5);
-      goalLight.position.set(0, 2.5, 0);
+      addHalo(g, '#ffd25a', 0, 4.05, 0, 2.2, 0.6);
+      const goalLight = new THREE.PointLight('#ffca52', 7.2, 11, 1.5);
+      goalLight.position.set(0, 2.6, 0);
       g.add(goalLight);
       g.userData = { emblem };
       return g;
     }
 
     // =========================================================================
-    // 5. WORLD CONTAINER, PARTICLE SYSTEM & GAME STATE
+    // 6. WORLD CONTAINER, PARTICLE SYSTEM & GAME STATE
     // =========================================================================
     const worldGroup = new THREE.Group();
     scene.add(worldGroup);
@@ -1215,9 +1615,9 @@
     scene.add(hero);
 
     const particles = [];
-    const partGeo = new THREE.SphereGeometry(0.11, 6, 6);
+    const partGeo = new THREE.SphereGeometry(0.10, 8, 8);
     function spawnBurst(x, y, z, colorHex, count = 10) {
-      const mat = new THREE.MeshStandardMaterial({ color: colorHex, emissive: colorHex, emissiveIntensity: 0.9, roughness: 0.3 });
+      const mat = new THREE.MeshStandardMaterial({ color: colorHex, emissive: colorHex, emissiveIntensity: 1.1, roughness: 0.25 });
       for (let i = 0; i < count; i++) {
         const m = new THREE.Mesh(partGeo, mat);
         m.position.set(x, y, z);
@@ -1235,16 +1635,15 @@
     }
 
     const gameState = {
-      mode: 'menu',       // 'menu' | 'playing' | 'clear' | 'gameover' | 'victory'
-      theme: 'night',     // 'night' | 'day'
+      mode: 'menu',
+      theme: 'night',
       stageIndex: 0,
       score: 0,
       lives: 3,
       vitality: 100,
       checkpointReached: false,
       shake: 0,
-      // Player physics
-      px: 2, py: 0.05, vx: 0, vy: 0,
+      px: 2.2, py: 0.05, vx: 0, vy: 0,
       facing: 1,
       grounded: false,
       coyote: 0,
@@ -1259,32 +1658,16 @@
     };
 
     let stageEntities = {
-      platforms: [],
-      movers: [],
-      fruits: [],
-      eggs: [],
-      powerups: [],
-      stones: [],
-      fires: [],
-      springs: [],
-      snails: [],
-      crows: [],
-      boulders: [],
-      torches: [],
-      axes: [],
-      checkpointFlag: null,
-      goalTotem: null,
-      waterMeshes: [],
-      goalX: 126
+      platforms: [], movers: [], fruits: [], eggs: [], powerups: [],
+      stones: [], fires: [], springs: [], snails: [], crows: [], boulders: [],
+      torches: [], palms: [], axes: [], checkpointFlag: null, goalTotem: null, goalX: 126
     };
 
     // =========================================================================
-    // 6. STAGE LOADER
+    // 7. STAGE LOADER (COVER-GRADE LAYERED ISLANDS + CRYSTAL WATER + PARALLAX)
     // =========================================================================
     function clearWorld() {
-      while (worldGroup.children.length > 0) {
-        worldGroup.remove(worldGroup.children[0]);
-      }
+      while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
       stageEntities.axes.forEach(a => scene.remove(a.mesh));
       stageEntities.powerups.forEach(p => scene.remove(p.mesh));
       particles.forEach(p => scene.remove(p));
@@ -1308,112 +1691,139 @@
       gameState.fairyTimer = 0;
       gameState.invulnTimer = 0;
       gameState.stumbleTimer = 0;
-      gameState.px = 2.0;
-      gameState.py = 0.2;
+      gameState.px = 2.2;
+      gameState.py = 0.15;
       gameState.vx = 0;
       gameState.vy = 0;
       gameState.facing = 1;
 
-      const grassMat = new THREE.MeshStandardMaterial({ color: theme.grass, roughness: 0.58 });
-      const soilMat = new THREE.MeshStandardMaterial({ color: theme.soil, roughness: 0.78 });
-      const soilDeepMat = new THREE.MeshStandardMaterial({ color: theme.soilDeep, roughness: 0.86 });
-      const waterMat = new THREE.MeshPhysicalMaterial({
-        color: theme.water,
-        emissive: theme.waterEmissive,
-        emissiveIntensity: 0.55,
-        transparent: true,
-        opacity: 0.78,
-        roughness: 0.14
+      const grassMat = new THREE.MeshStandardMaterial({
+        map: makeGrassTexture(theme.grass, theme.grassPath, theme.grassAccent),
+        roughness: 0.50,
+        metalness: 0.02
       });
+      const soilMat = new THREE.MeshStandardMaterial({
+        map: makeTerracottaTexture(theme.soilTop, theme.soilMid, theme.soilBot),
+        roughness: 0.68
+      });
+      const soilBaseMat = new THREE.MeshStandardMaterial({ color: theme.soilBot, roughness: 0.78 });
+
+      waterUniforms.uShallow.value.set(theme.waterShallow);
+      waterUniforms.uDeep.value.set(theme.waterDeep);
+      waterUniforms.uFoam.value.set(theme.waterFoam);
 
       stageEntities = {
-        platforms: [],
-        movers: [],
-        fruits: [],
-        eggs: [],
-        powerups: [],
-        stones: [],
-        fires: [],
-        springs: [],
-        snails: [],
-        crows: [],
-        boulders: [],
-        torches: [],
-        axes: [],
-        checkpointFlag: null,
-        goalTotem: null,
-        waterMeshes: [],
+        platforms: [], movers: [], fruits: [], eggs: [], powerups: [],
+        stones: [], fires: [], springs: [], snails: [], crows: [], boulders: [],
+        torches: [], palms: [], axes: [], checkpointFlag: null, goalTotem: null,
         goalX: theme.length - 6
       };
 
-      // Build rounded 3D floating island blocks
+      // Build Sculpted Layered Diorama Island Blocks (emerald cap + warm terracotta plinth + flora!)
       data.platforms.forEach(p => {
         const cx = p.x + p.w / 2;
         if (p.thin) {
-          const cap = makeRoundedBlock(p.w, 0.42, 2.8, 0.35, grassMat);
-          cap.position.set(cx, p.y - 0.21, 0);
+          const cap = makeRoundedBlock(p.w, 0.44, 3.0, 0.44, grassMat);
+          cap.position.set(cx, p.y - 0.22, 0);
           worldGroup.add(cap);
-          const under = makeRoundedBlock(p.w - 0.22, 0.36, 2.5, 0.28, soilMat);
-          under.position.set(cx, p.y - 0.56, 0);
+          const under = makeRoundedBlock(p.w - 0.22, 0.40, 2.7, 0.36, soilMat);
+          under.position.set(cx, p.y - 0.58, 0);
           worldGroup.add(under);
         } else {
-          const cap = makeRoundedBlock(p.w, 0.52, 4.4, 0.45, grassMat);
-          cap.position.set(cx, p.y - 0.26, 0);
+          // Lush rounded grass overhang cap
+          const cap = makeRoundedBlock(p.w, 0.54, 4.8, 0.56, grassMat);
+          cap.position.set(cx, p.y - 0.27, 0);
           worldGroup.add(cap);
 
-          const mid = makeRoundedBlock(p.w - 0.18, 1.55, 4.1, 0.42, soilMat);
-          mid.position.set(cx, p.y - 1.25, 0);
+          // Warm sculpted terracotta cliff cross-section
+          const mid = makeRoundedBlock(p.w - 0.24, 1.25, 4.45, 0.50, soilMat);
+          mid.position.set(cx, p.y - 1.12, 0);
           worldGroup.add(mid);
 
-          const deep = makeRoundedBlock(p.w - 0.5, 1.1, 3.7, 0.38, soilDeepMat);
-          deep.position.set(cx, p.y - 2.48, 0);
+          // Deep sturdy rounded base slab beneath crystal water
+          const deep = makeRoundedBlock(p.w + 0.55, 0.92, 5.55, 0.62, soilBaseMat);
+          deep.position.set(cx, p.y - 2.38, 0);
           worldGroup.add(deep);
 
-          // Decorative rounded palm trees & pebbles in background lane (z = -1.65)
-          const trees = Math.max(1, Math.floor(p.w / 7.5));
+          // Lush background palm trees + scattered tropical flowers & smooth river pebbles!
+          const trees = Math.max(1, Math.floor(p.w / 6.2));
           for (let t = 0; t < trees; t++) {
-            const tx = p.x + 2.2 + t * 7.2 + Math.sin(p.x + t) * 1.1;
-            if (tx < p.x + p.w - 2.0 && Math.abs(tx - stageEntities.goalX) > 3.5) {
-              worldGroup.add(createPalmTree(tx, p.y, -1.65, 0.85 + (t % 3) * 0.16));
+            const tx = p.x + 2.0 + t * 5.8 + Math.sin(p.x + t * 2) * 0.8;
+            if (tx < p.x + p.w - 1.8 && Math.abs(tx - stageEntities.goalX) > 3.5) {
+              const palm = createPalmTree(tx, p.y, -1.78, 0.82 + (t % 3) * 0.16, t % 2 === 0 ? 1 : -1);
+              worldGroup.add(palm);
+              stageEntities.palms.push(palm);
+            }
+          }
+          // Tiny decorative flora tufts & smooth pebbles along front & back grass margins
+          const floras = Math.floor(p.w / 3.4);
+          for (let f = 0; f < floras; f++) {
+            const fx = p.x + 1.4 + f * 3.2 + Math.cos(f * 3) * 0.4;
+            if (fx < p.x + p.w - 1.2) {
+              const fz = f % 2 === 0 ? -1.45 : 1.72;
+              worldGroup.add(createFloraCluster(fx, p.y, fz));
             }
           }
         }
         stageEntities.platforms.push({ minX: p.x, maxX: p.x + p.w, topY: p.y });
       });
 
-      // Translucent glowing water / lava diorama strips below gaps
-      const seaBar = makeRoundedBlock(theme.length + 18, 0.85, 5.4, 0.45, waterMat);
-      seaBar.position.set(theme.length / 2, -2.15, 0);
-      seaBar.castShadow = false;
-      worldGroup.add(seaBar);
-      stageEntities.waterMeshes.push(seaBar);
+      // Crystal Jelly-Water Block surrounding the entire diorama base (just like the cover's translucent ocean rim!)
+      const crystalSea = makeRoundedBlock(theme.length + 14, 1.05, 6.2, 0.72, crystalWaterMat);
+      crystalSea.position.set(theme.length / 2, -1.32, 0);
+      crystalSea.castShadow = false;
+      crystalSea.receiveShadow = false;
+      worldGroup.add(crystalSea);
 
-      // Moving platforms
+      // Warm terracotta seabed slab underneath the crystal water so water refracts warm glow!
+      const seabedPlinth = makeRoundedBlock(theme.length + 14.2, 0.75, 6.3, 0.74, soilMat);
+      seabedPlinth.position.set(theme.length / 2, -2.22, 0);
+      seabedPlinth.castShadow = false;
+      worldGroup.add(seabedPlinth);
+
+      // Background Floating Mini-Diorama Parallax Islands (adds rich cinematic depth!)
+      for (let bx = 6; bx < theme.length + 6; bx += 22) {
+        const bgIs = new THREE.Group();
+        const bz = -9.5 - (bx % 3) * 2.2;
+        const by = 0.8 + Math.sin(bx) * 1.4;
+        bgIs.position.set(bx, by, bz);
+        bgIs.add(makeRoundedBlock(4.8, 0.45, 3.6, 0.55, grassMat));
+        const bgSoil = makeRoundedBlock(4.5, 1.1, 3.3, 0.48, soilMat);
+        bgSoil.position.y = -0.75;
+        bgIs.add(bgSoil);
+        bgIs.add(createPalmTree(-0.8, 0.22, 0, 0.72, 1));
+        bgIs.add(createTorch(1.0, 0.22, 0.4));
+        worldGroup.add(bgIs);
+      }
+
+      // Moving golden totem platforms
       data.movers.forEach(mv => {
-        const mesh = makeRoundedBlock(mv.w, 0.48, 2.8, 0.32, MAT.totemGold);
+        const mesh = makeRoundedBlock(mv.w, 0.48, 3.0, 0.38, MAT.totemGold);
         mesh.position.set(mv.x, mv.y - 0.24, 0);
         worldGroup.add(mesh);
         stageEntities.movers.push({ ...mv, baseX: mv.x, baseY: mv.y, prevX: mv.x, prevY: mv.y, mesh });
       });
 
-      // Glowing Tiki Torches
+      // Glowing Bamboo Tiki Torches
       data.torches.forEach(tx => {
         const plat = stageEntities.platforms.find(p => tx >= p.minX && tx <= p.maxX && p.topY < 1.5);
         const ty = plat ? plat.topY : 0;
-        const torch = createTorch(tx, ty, -1.55);
+        const torch = createTorch(tx, ty, -1.35);
         worldGroup.add(torch);
         stageEntities.torches.push(torch);
       });
 
-      // Mid-stage Checkpoint Totem Flag
+      // Mid-Stage Checkpoint Flag
       const cpPlat = stageEntities.platforms.find(p => theme.checkpointX >= p.minX && theme.checkpointX <= p.maxX && p.topY < 1.5);
       const cpY = cpPlat ? cpPlat.topY : 0;
       const cpGroup = new THREE.Group();
-      cpGroup.position.set(theme.checkpointX, cpY, -0.95);
-      cpGroup.add(new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 2.2, 8), MAT.stone));
-      const flagMat = new THREE.MeshStandardMaterial({ color: '#ff6b4a', emissive: '#a82814', emissiveIntensity: 0.45, roughness: 0.4 });
-      const flag = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.48, 0.08), flagMat);
-      flag.position.set(0.45, 0.85, 0);
+      cpGroup.position.set(theme.checkpointX, cpY, -1.0);
+      const cpPole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 2.3, 10), MAT.stone);
+      cpPole.position.y = 1.15;
+      cpGroup.add(cpPole);
+      const flagMat = new THREE.MeshStandardMaterial({ color: '#ff6b4a', emissive: '#b82810', emissiveIntensity: 0.6, roughness: 0.35 });
+      const flag = makeRoundedBlock(0.92, 0.50, 0.10, 0.12, flagMat);
+      flag.position.set(0.48, 1.98, 0);
       cpGroup.add(flag);
       worldGroup.add(cpGroup);
       stageEntities.checkpointFlag = { x: theme.checkpointX, y: cpY, flagMat, group: cpGroup };
@@ -1433,7 +1843,7 @@
         stageEntities.fruits.push({ x: fx, y: fy, kind, val, pts, mesh, collected: false, phase: Math.random() * 6 });
       });
 
-      // Giant Spotted Eggs
+      // Giant Spotted Dinosaur Eggs
       data.eggs.forEach(e => {
         const mesh = createEggMesh(e.reward);
         mesh.position.set(e.x, e.y, 0);
@@ -1441,13 +1851,13 @@
         stageEntities.eggs.push({ x: e.x, y: e.y, reward: e.reward, hp: 2, mesh, opened: false });
       });
 
-      // Trip Stones (classic Adventure Island!)
+      // Smooth Mossy Trip Stones
       data.stones.forEach(sx => {
         const plat = stageEntities.platforms.find(p => sx >= p.minX && sx <= p.maxX && p.topY < 1.5);
         const sy = plat ? plat.topY : 0;
-        const mesh = new THREE.Mesh(new THREE.DodecahedronGeometry(0.32, 1), MAT.stone);
-        mesh.scale.set(1.15, 0.72, 0.95);
-        mesh.position.set(sx, sy + 0.18, 0);
+        const mesh = new THREE.Mesh(new THREE.DodecahedronGeometry(0.32, 2), MAT.stone);
+        mesh.scale.set(1.18, 0.68, 0.96);
+        mesh.position.set(sx, sy + 0.16, 0);
         mesh.castShadow = true;
         worldGroup.add(mesh);
         stageEntities.stones.push({ x: sx, y: sy, mesh, broken: false });
@@ -1467,9 +1877,9 @@
       data.springs.forEach(sp => {
         const g = new THREE.Group();
         g.position.set(sp.x, sp.y, 0);
-        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.18, 12), MAT.stoneDark);
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 0.18, 16), MAT.stoneDark);
         base.position.y = 0.09;
-        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.16, 14), MAT.springPad);
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.16, 18), MAT.springPad);
         cap.position.y = 0.28;
         g.add(base, cap);
         worldGroup.add(g);
@@ -1494,7 +1904,7 @@
 
       // Rolling Boulders
       data.boulders.forEach(bd => {
-        const mesh = new THREE.Mesh(new THREE.DodecahedronGeometry(0.46, 1), MAT.stoneDark);
+        const mesh = new THREE.Mesh(new THREE.DodecahedronGeometry(0.46, 2), MAT.stoneDark);
         mesh.position.set(bd.spawnX, bd.y + 0.46, 0);
         mesh.castShadow = true;
         worldGroup.add(mesh);
@@ -1506,7 +1916,7 @@
     }
 
     // =========================================================================
-    // 7. THEME SWITCHER (DARK OBSIDIAN DIORAMA <-> TROPICAL DAYLIGHT)
+    // 8. THEME SWITCHER & HUD
     // =========================================================================
     const btnTheme = document.getElementById('btn-theme');
     function applyTheme(t) {
@@ -1515,22 +1925,20 @@
       const isDay = t === 'day';
       document.body.classList.toggle('theme-day', isDay);
       document.body.style.backgroundColor = isDay ? st.dayBg : st.nightBg;
+      scene.background = isDay ? bgTexDay[gameState.stageIndex] : bgTexNight[gameState.stageIndex];
       scene.fog.color.set(isDay ? st.dayBg : st.nightBg);
-      scene.fog.density = isDay ? 0.0065 : 0.0115;
+      scene.fog.density = isDay ? 0.005 : 0.0085;
 
-      hemiLight.color.set(isDay ? '#e8fbff' : '#6884c8');
-      hemiLight.groundColor.set(isDay ? '#7ea38e' : '#1a1f2e');
-      hemiLight.intensity = isDay ? 1.25 : 0.92;
-      keyLight.color.set(isDay ? '#fff6dd' : '#ffe4bc');
-      keyLight.intensity = isDay ? 1.85 : 1.45;
-      heroLight.intensity = isDay ? 1.2 : 4.6;
+      hemiLight.color.set(isDay ? '#e8fbff' : '#85a6e8');
+      hemiLight.groundColor.set(isDay ? '#88a894' : '#2c2228');
+      hemiLight.intensity = isDay ? 1.15 : 0.85;
+      keyLight.intensity = isDay ? 2.0 : 1.75;
+      heroLight.intensity = isDay ? 0.9 : 1.85;
+      bloomPass.strength = isDay ? 0.14 : 0.26;
       btnTheme.textContent = isDay ? '白天' : '夜岛';
       btnTheme.classList.toggle('is-active', isDay);
     }
 
-    // =========================================================================
-    // 8. HUD, TOAST & OVERLAY CONTROLS
-    // =========================================================================
     const vitalityBar = document.getElementById('vitality-bar');
     const V_SEGS = 12;
     for (let i = 0; i < V_SEGS; i++) {
@@ -1582,9 +1990,7 @@
       gearAxe.classList.toggle('is-on', gameState.hasAxe);
       gearSkate.classList.toggle('is-on', gameState.hasSkate);
       gearFairy.classList.toggle('is-shield', gameState.fairyTimer > 0);
-
-      const pct = Math.max(0, Math.min(100, (gameState.px / stageEntities.goalX) * 100));
-      progressFill.style.width = `${pct.toFixed(1)}%`;
+      progressFill.style.width = `${Math.max(0, Math.min(100, (gameState.px / stageEntities.goalX) * 100)).toFixed(1)}%`;
     }
 
     function showOverlay(kind) {
@@ -1594,14 +2000,14 @@
       stageSelectRow.style.display = (kind === 'menu' || kind === 'gameover' || kind === 'victory') ? 'flex' : 'none';
 
       if (kind === 'menu') {
-        modalEyebrow.textContent = 'FC 经典重制 · 3D 微缩玩具版';
+        modalEyebrow.textContent = 'FC 经典重制 · 3D 微缩手办版';
         modalTitle.textContent = '暗黑微缩 · 冒险岛 3D';
-        modalDesc.textContent = '在圆润 3D 浮空微缩海岛上奔跑跳跃，吃发光水果维持体力，敲开斑点蛋获取石斧、高速滑板与无敌精灵，闯过三大主题关卡！';
+        modalDesc.textContent = '在圆润 3D 浮空微缩海岛与晶莹海水间奔跑跳跃，吃发光水果续命，敲开斑点蛋获取石斧、霓虹滑板与护盾精灵，闯过三大主题关卡！';
         btnStart.textContent = '开始冒险 (Space)';
       } else if (kind === 'clear') {
         modalEyebrow.textContent = `STAGE ${STAGE_THEMES[gameState.stageIndex].id} CLEAR!`;
         modalTitle.textContent = `${STAGE_THEMES[gameState.stageIndex].name} 通关！`;
-        modalDesc.textContent = `当前得分 ${gameState.score} 分。下一关地形将更加惊险，带上你的装备继续向岛屿深处进发！`;
+        modalDesc.textContent = `当前得分 ${gameState.score} 分。下一关地形更惊险，带上你的装备继续向岛屿深处进发！`;
         btnStart.textContent = `前往下一关：${STAGE_THEMES[gameState.stageIndex + 1].name}`;
       } else if (kind === 'victory') {
         modalEyebrow.textContent = 'ALL 3 STAGES CLEARED · 冒险大师';
@@ -1611,7 +2017,7 @@
       } else if (kind === 'gameover') {
         modalEyebrow.textContent = 'GAME OVER';
         modalTitle.textContent = '体力耗尽，冒险暂歇';
-        modalDesc.textContent = `本次冒险得分 ${gameState.score} 分。记住多吃水果、砸开路上的斑点蛋拿到滑板与石斧会轻松很多！`;
+        modalDesc.textContent = `本次冒险得分 ${gameState.score} 分。记住多吃水果、砸开斑点蛋拿滑板与石斧会轻松很多！`;
         btnStart.textContent = '重新开始当前关';
       }
     }
@@ -1627,14 +2033,9 @@
 
     function startOrResume() {
       sfx.init();
-      if (gameState.mode === 'clear') {
-        loadStage(gameState.stageIndex + 1, false);
-      } else if (gameState.mode === 'victory') {
-        selectedStage = 0;
-        loadStage(0, true);
-      } else if (gameState.mode === 'gameover') {
-        loadStage(gameState.stageIndex, true);
-      }
+      if (gameState.mode === 'clear') loadStage(gameState.stageIndex + 1, false);
+      else if (gameState.mode === 'victory') { selectedStage = 0; loadStage(0, true); }
+      else if (gameState.mode === 'gameover') loadStage(gameState.stageIndex, true);
       gameState.mode = 'playing';
       overlay.classList.add('hidden');
       sfx.startBGM();
@@ -1657,9 +2058,9 @@
     document.getElementById('btn-menu').addEventListener('click', () => showOverlay('menu'));
 
     // =========================================================================
-    // 9. INPUT HANDLING (KEYBOARD + TACTILE TOUCH GAMEPAD)
+    // 9. INPUTS & GAMEPLAY MECHANICS
     // =========================================================================
-    const keys = { left: false, right: false, jump: false, axe: false };
+    const keys = { left: false, right: false, jump: false };
 
     function triggerJump() {
       if (gameState.mode !== 'playing') { startOrResume(); return; }
@@ -1668,10 +2069,8 @@
     }
 
     function triggerAxe() {
-      if (gameState.mode !== 'playing') return;
-      if (gameState.axeCooldown > 0) return;
+      if (gameState.mode !== 'playing' || gameState.axeCooldown > 0) return;
 
-      // Even without axe, pressing J near an egg performs a quick kick/bump to crack it open!
       let kickedEgg = false;
       stageEntities.eggs.forEach(egg => {
         if (!egg.opened && Math.abs(egg.x - gameState.px) < 1.55 && Math.abs(egg.y - gameState.py) < 1.2) {
@@ -1740,9 +2139,6 @@
     bindPad('pad-jump', () => triggerJump(), () => keys.jump = false);
     bindPad('pad-axe', () => triggerAxe());
 
-    // =========================================================================
-    // 10. CORE GAMEPLAY MECHANICS (EGGS, DAMAGE, RESPAWN, PHYSICS)
-    // =========================================================================
     function hitEgg(egg) {
       if (egg.opened) return;
       egg.hp -= 1;
@@ -1754,29 +2150,19 @@
         worldGroup.remove(egg.mesh);
         gameState.score += 150;
         spawnBurst(egg.x, egg.y + 0.6, 0, '#d2ff4d', 14);
-        // Spawn glowing collectible powerup item!
         let pMesh;
         if (egg.reward === 'axe') pMesh = createAxeMesh();
-        else if (egg.reward === 'skateboard') pMesh = makeRoundedBlock(0.92, 0.14, 0.42, 0.16, MAT.skateDeck);
-        else pMesh = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10), MAT.fairy);
+        else if (egg.reward === 'skateboard') pMesh = makeRoundedBlock(0.96, 0.12, 0.42, 0.18, MAT.skateNeon);
+        else pMesh = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 12), MAT.fairy);
         pMesh.position.set(egg.x, egg.y + 0.75, 0);
         scene.add(pMesh);
-        stageEntities.powerups.push({
-          x: egg.x,
-          y: egg.y + 0.75,
-          vy: 5.5,
-          reward: egg.reward,
-          mesh: pMesh,
-          taken: false
-        });
+        stageEntities.powerups.push({ x: egg.x, y: egg.y + 0.75, vy: 5.5, reward: egg.reward, mesh: pMesh, taken: false });
       }
     }
 
     function hurtHero(fatal = false) {
-      if (gameState.invulnTimer > 0 && !fatal) return;
-      if (gameState.fairyTimer > 0 && !fatal) return;
+      if ((gameState.invulnTimer > 0 || gameState.fairyTimer > 0) && !fatal) return;
 
-      // Classic Adventure Island mechanic: Skateboard absorbs 1 enemy hit!
       if (gameState.hasSkate && !fatal) {
         gameState.hasSkate = false;
         gameState.invulnTimer = 1.45;
@@ -1784,7 +2170,7 @@
         gameState.shake = 0.35;
         sfx.stumble();
         spawnBurst(gameState.px, gameState.py + 0.4, 0, '#d2ff4d', 14);
-        showToast('滑板替你挡下了一次伤害！');
+        showToast('霓虹滑板替你挡下了一次伤害！');
         syncHUD();
         return;
       }
@@ -1792,7 +2178,7 @@
       sfx.hurt();
       gameState.lives -= 1;
       gameState.hasSkate = false;
-      gameState.shake = 0.5;
+      gameState.shake = 0.48;
       spawnBurst(gameState.px, gameState.py + 0.6, 0, '#ff5d3a', 18);
 
       if (gameState.lives <= 0) {
@@ -1801,9 +2187,8 @@
         return;
       }
 
-      // Respawn cleanly at mid-stage checkpoint or stage start
       const st = STAGE_THEMES[gameState.stageIndex];
-      const spawnX = gameState.checkpointReached ? st.checkpointX : 2.0;
+      const spawnX = gameState.checkpointReached ? st.checkpointX : 2.2;
       const plat = stageEntities.platforms.find(p => spawnX >= p.minX && spawnX <= p.maxX && p.topY < 1.5);
       gameState.px = spawnX;
       gameState.py = (plat ? plat.topY : 0) + 0.8;
@@ -1816,12 +2201,11 @@
     }
 
     // =========================================================================
-    // 11. MAIN SIMULATION & RENDER LOOP (60 FPS FIXED-CLAMP DT)
+    // 10. SIMULATION & RENDER LOOP
     // =========================================================================
     const clock = new THREE.Clock();
 
     function updateGameplay(dt, t) {
-      // Timers
       if (gameState.coyote > 0) gameState.coyote -= dt;
       if (gameState.jumpBuf > 0) gameState.jumpBuf -= dt;
       if (gameState.axeCooldown > 0) gameState.axeCooldown -= dt;
@@ -1830,7 +2214,6 @@
       if (gameState.stumbleTimer > 0) gameState.stumbleTimer -= dt;
       if (gameState.fairyTimer > 0) gameState.fairyTimer = Math.max(0, gameState.fairyTimer - dt);
 
-      // Continuous vitality drain (Adventure Island signature tension!)
       gameState.vitality -= (gameState.hasSkate ? 2.8 : 3.4) * dt;
       if (gameState.vitality <= 0) {
         gameState.vitality = 0;
@@ -1838,16 +2221,13 @@
         return;
       }
 
-      // Update Moving Platforms
       stageEntities.movers.forEach(mv => {
-        mv.prevX = mv.x;
-        mv.prevY = mv.y;
+        mv.prevX = mv.x; mv.prevY = mv.y;
         if (mv.axis === 'x') mv.x = mv.baseX + Math.sin(t * mv.speed) * mv.range;
         else mv.y = mv.baseY + Math.sin(t * mv.speed) * mv.range;
         mv.mesh.position.set(mv.x, mv.y - 0.24, 0);
       });
 
-      // Horizontal Movement (Skateboard gives classic auto-cruise speed boost!)
       const maxSpd = gameState.hasSkate ? 9.6 : 6.8;
       const accel = gameState.grounded ? 42 : 24;
       let targetVx = 0;
@@ -1863,7 +2243,6 @@
       const diff = targetVx - gameState.vx;
       gameState.vx += Math.sign(diff) * Math.min(Math.abs(diff), accel * dt);
 
-      // Jump (with coyote time + jump buffer + variable height)
       if (gameState.jumpBuf > 0 && gameState.coyote > 0) {
         gameState.vy = gameState.hasSkate ? 12.2 : 11.4;
         gameState.grounded = false;
@@ -1872,17 +2251,13 @@
         sfx.jump();
         spawnBurst(gameState.px, gameState.py + 0.08, 0, '#d2ff4d', 5);
       }
-      if (!keys.jump && gameState.vy > 4.8) {
-        gameState.vy -= 26 * dt; // Crisp short-hop control
-      }
+      if (!keys.jump && gameState.vy > 4.8) gameState.vy -= 26 * dt;
 
-      // Gravity & Integration
       const prevY = gameState.py;
       gameState.vy -= 29.5 * dt;
       gameState.px = Math.max(0.5, gameState.px + gameState.vx * dt);
       gameState.py += gameState.vy * dt;
 
-      // Ground & Moving Platform Landing Check
       gameState.grounded = false;
       const checkSurface = (minX, maxX, topY, carryDx = 0) => {
         if (gameState.px + 0.28 >= minX && gameState.px - 0.28 <= maxX) {
@@ -1899,13 +2274,8 @@
       stageEntities.platforms.forEach(p => checkSurface(p.minX, p.maxX, p.topY, 0));
       stageEntities.movers.forEach(mv => checkSurface(mv.x - mv.w / 2, mv.x + mv.w / 2, mv.y, mv.x - mv.prevX));
 
-      // Fell into glowing ocean / lava abyss
-      if (gameState.py < -2.6) {
-        hurtHero(true);
-        return;
-      }
+      if (gameState.py < -2.6) { hurtHero(true); return; }
 
-      // Checkpoint Flag check
       const cp = stageEntities.checkpointFlag;
       if (cp && !gameState.checkpointReached && gameState.px >= cp.x) {
         gameState.checkpointReached = true;
@@ -1916,7 +2286,6 @@
         showToast('中继红旗激活！');
       }
 
-      // Goal Totem Victory Check!
       if (gameState.px >= stageEntities.goalX) {
         sfx.stageClear();
         gameState.score += 500 + Math.round(gameState.vitality * 5);
@@ -1928,12 +2297,11 @@
         return;
       }
 
-      // Fruits collection
       stageEntities.fruits.forEach(f => {
         if (f.collected) return;
         f.mesh.rotation.y = t * 2.2 + f.phase;
         f.mesh.position.y = f.y + Math.sin(t * 3.1 + f.phase) * 0.12;
-        if (Math.hypot(f.x - gameState.px, f.y - (gameState.py + 0.65)) < 0.85) {
+        if (Math.hypot(f.x - gameState.px, f.y - (gameState.py + 0.65)) < 0.88) {
           f.collected = true;
           worldGroup.remove(f.mesh);
           gameState.vitality = Math.min(100, gameState.vitality + f.val);
@@ -1943,7 +2311,6 @@
         }
       });
 
-      // Eggs (bump by jumping near / hitting with axe)
       stageEntities.eggs.forEach(egg => {
         if (egg.opened) return;
         egg.mesh.scale.lerp(new THREE.Vector3(1, 1, 1), 10 * dt);
@@ -1953,7 +2320,6 @@
         }
       });
 
-      // Popped Powerups
       stageEntities.powerups.forEach(p => {
         if (p.taken) return;
         p.vy -= 18 * dt;
@@ -1966,13 +2332,12 @@
           sfx.powerup();
           gameState.score += 250;
           if (p.reward === 'axe') { gameState.hasAxe = true; showToast('石斧 GET! 按 J 键投掷'); }
-          else if (p.reward === 'skateboard') { gameState.hasSkate = true; showToast('高速滑板 GET! 可抵挡一次伤害'); }
+          else if (p.reward === 'skateboard') { gameState.hasSkate = true; showToast('霓虹滑板 GET! 可抵挡一次伤害'); }
           else if (p.reward === 'fairy') { gameState.fairyTimer = 8.0; showToast('无敌小精灵护体 8 秒！'); }
           spawnBurst(p.x, p.y, 0, '#7eeeff', 16);
         }
       });
 
-      // Bouncy Springs
       stageEntities.springs.forEach(sp => {
         if (sp.bounce > 0) {
           sp.bounce = Math.max(0, sp.bounce - dt * 4);
@@ -1987,7 +2352,6 @@
         }
       });
 
-      // Trip Stones
       stageEntities.stones.forEach(st => {
         if (st.broken) return;
         if (Math.abs(st.x - gameState.px) < 0.58 && Math.abs(st.y - gameState.py) < 0.45) {
@@ -2008,17 +2372,13 @@
         }
       });
 
-      // Campfires (always jump over!)
       stageEntities.fires.forEach(fp => {
         const ph = fp.mesh.userData.phase;
         fp.mesh.userData.f1.scale.y = 0.9 + Math.sin(t * 14 + ph) * 0.2;
         fp.mesh.userData.f2.scale.y = 0.9 + Math.cos(t * 18 + ph) * 0.25;
-        if (Math.abs(fp.x - gameState.px) < 0.55 && Math.abs(fp.y - gameState.py) < 0.65) {
-          hurtHero(false);
-        }
+        if (Math.abs(fp.x - gameState.px) < 0.55 && Math.abs(fp.y - gameState.py) < 0.65) hurtHero(false);
       });
 
-      // Snails
       stageEntities.snails.forEach(sn => {
         if (!sn.alive) return;
         sn.x += sn.dir * 1.45 * dt;
@@ -2030,13 +2390,10 @@
           if (gameState.fairyTimer > 0) {
             sn.alive = false; worldGroup.remove(sn.mesh); gameState.score += 200; sfx.hitEnemy();
             spawnBurst(sn.x, sn.y + 0.4, 0, '#e86f3a', 12);
-          } else {
-            hurtHero(false);
-          }
+          } else hurtHero(false);
         }
       });
 
-      // Swooping Crows
       stageEntities.crows.forEach(cr => {
         if (!cr.alive) return;
         cr.x = cr.baseX + Math.sin(t * 1.15 + cr.phase) * 3.2;
@@ -2049,24 +2406,18 @@
           if (gameState.fairyTimer > 0) {
             cr.alive = false; worldGroup.remove(cr.mesh); gameState.score += 250; sfx.hitEnemy();
             spawnBurst(cr.x, cr.y, 0, '#7a68b8', 12);
-          } else {
-            hurtHero(false);
-          }
+          } else hurtHero(false);
         }
       });
 
-      // Rolling Boulders
       stageEntities.boulders.forEach(bd => {
         bd.x -= 4.2 * dt;
         if (bd.x < bd.minX) bd.x = bd.spawnX;
         bd.mesh.position.set(bd.x, bd.y + 0.46, 0);
         bd.mesh.rotation.z += 5.2 * dt;
-        if (Math.hypot(bd.x - gameState.px, (bd.y + 0.46) - (gameState.py + 0.5)) < 0.72) {
-          hurtHero(false);
-        }
+        if (Math.hypot(bd.x - gameState.px, (bd.y + 0.46) - (gameState.py + 0.5)) < 0.72) hurtHero(false);
       });
 
-      // Parabolic Stone Axes
       for (let i = stageEntities.axes.length - 1; i >= 0; i--) {
         const ax = stageEntities.axes[i];
         ax.vy -= 22 * dt;
@@ -2078,36 +2429,21 @@
 
         let hit = false;
         stageEntities.eggs.forEach(egg => {
-          if (!hit && !egg.opened && Math.hypot(ax.x - egg.x, ax.y - (egg.y + 0.55)) < 0.72) {
-            hitEgg(egg);
-            hit = true;
-          }
+          if (!hit && !egg.opened && Math.hypot(ax.x - egg.x, ax.y - (egg.y + 0.55)) < 0.72) { hitEgg(egg); hit = true; }
         });
         stageEntities.snails.forEach(sn => {
           if (!hit && sn.alive && Math.hypot(ax.x - sn.x, ax.y - (sn.y + 0.4)) < 0.68) {
-            sn.alive = false;
-            worldGroup.remove(sn.mesh);
-            gameState.score += 200;
-            sfx.hitEnemy();
-            spawnBurst(sn.x, sn.y + 0.4, 0, '#e86f3a', 12);
-            hit = true;
+            sn.alive = false; worldGroup.remove(sn.mesh); gameState.score += 200; sfx.hitEnemy();
+            spawnBurst(sn.x, sn.y + 0.4, 0, '#e86f3a', 12); hit = true;
           }
         });
         stageEntities.crows.forEach(cr => {
           if (!hit && cr.alive && Math.hypot(ax.x - cr.x, ax.y - cr.y) < 0.68) {
-            cr.alive = false;
-            worldGroup.remove(cr.mesh);
-            gameState.score += 250;
-            sfx.hitEnemy();
-            spawnBurst(cr.x, cr.y, 0, '#7a68b8', 12);
-            hit = true;
+            cr.alive = false; worldGroup.remove(cr.mesh); gameState.score += 250; sfx.hitEnemy();
+            spawnBurst(cr.x, cr.y, 0, '#7a68b8', 12); hit = true;
           }
         });
-
-        if (hit || ax.life <= 0 || ax.y < -3) {
-          scene.remove(ax.mesh);
-          stageEntities.axes.splice(i, 1);
-        }
+        if (hit || ax.life <= 0 || ax.y < -3) { scene.remove(ax.mesh); stageEntities.axes.splice(i, 1); }
       }
 
       syncHUD();
@@ -2117,37 +2453,36 @@
       requestAnimationFrame(animate);
       const dt = Math.min(clock.getDelta(), 0.04);
       const t = clock.elapsedTime;
+      waterUniforms.uTime.value = t;
 
-      if (gameState.mode === 'playing') {
-        updateGameplay(dt, t);
-      }
+      if (gameState.mode === 'playing') updateGameplay(dt, t);
 
-      // Animate Hero Toy Model (running limbs, skate surf, fairy orbit, invulnerability blink)
+      // Animate Sculpted Toy Hero (slight 3/4 turn toward camera shows rosy cheeks & glossy eyes!)
       const h = hero.userData;
       hero.position.set(gameState.px, gameState.py + (gameState.hasSkate ? 0.16 : 0), 0);
-      hero.rotation.y = gameState.facing > 0 ? 0 : Math.PI;
+      hero.rotation.y = gameState.facing > 0 ? 0.34 : Math.PI - 0.34;
       h.skate.visible = gameState.hasSkate;
       h.fairy.visible = gameState.fairyTimer > 0;
       if (h.fairy.visible) {
-        h.fairy.position.set(Math.cos(t * 5.2) * 0.85, 1.35 + Math.sin(t * 4.5) * 0.22, Math.sin(t * 5.2) * 0.65);
+        h.fairy.position.set(Math.cos(t * 5.2) * 0.85, 1.38 + Math.sin(t * 4.5) * 0.22, Math.sin(t * 5.2) * 0.65);
       }
 
       const speedRatio = Math.min(1, Math.abs(gameState.vx) / 6.5);
       if (gameState.grounded && !gameState.hasSkate) {
-        const swing = Math.sin(t * 15) * 0.68 * speedRatio;
+        const swing = Math.sin(t * 15) * 0.65 * speedRatio;
         h.legL.rotation.z = swing;
         h.legR.rotation.z = -swing;
         h.armL.rotation.z = -swing * 0.85;
         h.armR.rotation.z = gameState.throwAnim > 0 ? 1.45 : swing * 0.85;
-        h.body.position.y = Math.abs(Math.sin(t * 15)) * 0.08 * speedRatio;
-        h.body.rotation.z = -0.09 * speedRatio;
+        h.body.position.y = Math.abs(Math.sin(t * 15)) * 0.07 * speedRatio;
+        h.body.rotation.z = -0.08 * speedRatio;
       } else if (gameState.hasSkate) {
-        h.legL.rotation.z = 0.18;
-        h.legR.rotation.z = -0.18;
+        h.legL.rotation.z = 0.22;
+        h.legR.rotation.z = -0.22;
         h.armL.rotation.z = 0.55;
         h.armR.rotation.z = gameState.throwAnim > 0 ? 1.45 : -0.45;
         h.body.position.y = Math.sin(t * 12) * 0.03;
-        h.body.rotation.z = -0.14;
+        h.body.rotation.z = -0.12;
       } else {
         h.legL.rotation.z = 0.45;
         h.legR.rotation.z = -0.45;
@@ -2156,18 +2491,28 @@
       }
       hero.visible = !(gameState.invulnTimer > 0 && Math.floor(t * 16) % 2 === 0);
 
-      // Ambient world animations (flickering torches, rotating goal crystal, water shimmer)
+      // Swaying palm crowns, flickering torches, idle fruit bobbing even on menu
+      stageEntities.palms.forEach(p => {
+        p.userData.crown.rotation.z = Math.sin(t * 1.4 + p.userData.phase) * 0.05;
+      });
       stageEntities.torches.forEach(tc => {
         const ph = tc.userData.phase;
         tc.userData.fOuter.scale.y = 0.88 + Math.sin(t * 12 + ph) * 0.22;
         tc.userData.fInner.scale.y = 0.9 + Math.cos(t * 16 + ph) * 0.2;
       });
+      if (gameState.mode !== 'playing') {
+        stageEntities.fruits.forEach(f => {
+          if (!f.collected) {
+            f.mesh.rotation.y = t * 1.6 + f.phase;
+            f.mesh.position.y = f.y + Math.sin(t * 2.5 + f.phase) * 0.10;
+          }
+        });
+      }
       if (stageEntities.goalTotem) {
         stageEntities.goalTotem.userData.emblem.rotation.y = t * 1.6;
-        stageEntities.goalTotem.userData.emblem.position.y = 3.92 + Math.sin(t * 2.8) * 0.14;
+        stageEntities.goalTotem.userData.emblem.position.y = 4.05 + Math.sin(t * 2.8) * 0.14;
       }
 
-      // Particles update
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.userData.vy -= 14 * dt;
@@ -2176,42 +2521,40 @@
         p.position.z += p.userData.vz * dt;
         p.userData.life -= dt;
         p.scale.setScalar(Math.max(0.01, p.userData.life * 2));
-        if (p.userData.life <= 0) {
-          scene.remove(p);
-          particles.splice(i, 1);
-        }
+        if (p.userData.life <= 0) { scene.remove(p); particles.splice(i, 1); }
       }
 
-      // Smooth 2.5D Isometric-Tilted Follow Camera + Directional Shadow Follow
-      const lookAhead = gameState.facing * 2.6 + (gameState.hasSkate ? 1.4 : 0);
-      const targetCamX = Math.max(3.5, gameState.px + lookAhead);
-      const targetCamY = 5.4 + Math.max(0, gameState.py * 0.42);
+      // Isometric-Tilted Diorama Follow Camera (reveals grass path, jelly water & terracotta plinth!)
+      const lookAhead = gameState.facing * 2.4 + (gameState.hasSkate ? 1.3 : 0);
+      const targetCamX = Math.max(4.0, gameState.px + lookAhead);
+      const targetCamY = 6.6 + Math.max(0, gameState.py * 0.42);
       if (gameState.shake > 0) gameState.shake = Math.max(0, gameState.shake - dt * 1.8);
       const sx = (Math.random() - 0.5) * gameState.shake;
       const sy = (Math.random() - 0.5) * gameState.shake;
 
-      camera.position.x += (targetCamX - 1.6 - camera.position.x) * Math.min(1, dt * 5.2);
+      camera.position.x += (targetCamX - 2.6 - camera.position.x) * Math.min(1, dt * 5.0);
       camera.position.y += (targetCamY - camera.position.y) * Math.min(1, dt * 4.5);
-      camera.position.z += (15.4 - camera.position.z) * Math.min(1, dt * 4.5);
+      camera.position.z += (14.8 - camera.position.z) * Math.min(1, dt * 4.5);
       camera.position.x += sx;
       camera.position.y += sy;
-      camera.lookAt(camera.position.x + 1.4, Math.max(0.8, gameState.py * 0.35 + 1.15), -0.4);
+      camera.lookAt(camera.position.x + 2.3, Math.max(0.4, gameState.py * 0.35 + 0.75), -0.35);
 
-      keyLight.position.set(gameState.px + 10, 22, 16);
+      keyLight.position.set(gameState.px + 10, 24, 15);
       keyLight.target.position.set(gameState.px, 0, 0);
       keyLight.target.updateMatrixWorld();
-      heroLight.position.set(gameState.px + 0.6, gameState.py + 2.4, 3.2);
+      heroLight.position.set(gameState.px + 0.6, gameState.py + 2.6, 3.2);
 
-      renderer.render(scene, camera);
+      composer.render();
     }
 
     window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
+      const w = window.innerWidth, h = window.innerHeight;
+      camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setSize(w, h);
+      composer.setSize(w, h);
     });
 
-    // Boot directly into Stage 1-1 diorama preview behind Start Overlay
     loadStage(0, true);
     showOverlay('menu');
     animate();
