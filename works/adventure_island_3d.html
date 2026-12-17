@@ -24,7 +24,9 @@
       width: 100%;
       height: 100%;
       display: block;
+      cursor: grab;
     }
+    #game-canvas:active { cursor: grabbing; }
 
     /* Subtle radial studio vignette framing the floating miniature diorama */
     .studio-vignette {
@@ -279,7 +281,7 @@
 
     .bottom-controls {
       position: fixed;
-      bottom: 16px;
+      bottom: max(16px, env(safe-area-inset-bottom, 16px));
       left: 18px;
       right: 18px;
       z-index: 20;
@@ -288,15 +290,15 @@
       justify-content: space-between;
       pointer-events: none;
     }
-    .touch-pad { pointer-events: auto; display: flex; gap: 10px; }
+    .touch-pad { pointer-events: auto; display: flex; gap: 10px; align-items: flex-end; }
     .pad-btn {
-      width: 54px;
-      height: 54px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
-      background: rgba(14, 16, 24, 0.78);
+      background: rgba(14, 16, 24, 0.80);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #f4f5f8;
       font-size: 16px;
       font-weight: 800;
@@ -304,11 +306,12 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      touch-action: none;
       transition: transform 0.1s ease, background-color 0.12s ease;
     }
     .pad-btn:active, .pad-btn.pressed { transform: scale(0.92); background: rgba(210, 255, 77, 0.28); border-color: #d2ff4d; color: #d2ff4d; }
-    .pad-btn--accent { width: 62px; height: 62px; background: rgba(210, 255, 77, 0.16); border-color: rgba(210, 255, 77, 0.48); color: #d2ff4d; font-size: 13px; }
-    .pad-btn--axe { width: 58px; height: 58px; background: rgba(235, 118, 56, 0.18); border-color: rgba(235, 118, 56, 0.52); color: #ffad66; font-size: 13px; }
+    .pad-btn--accent { width: 66px; height: 66px; background: rgba(210, 255, 77, 0.18); border-color: rgba(210, 255, 77, 0.52); color: #d2ff4d; font-size: 13.5px; }
+    .pad-btn--axe { width: 58px; height: 58px; background: rgba(235, 118, 56, 0.20); border-color: rgba(235, 118, 56, 0.55); color: #ffad66; font-size: 13px; }
     .kbd-hint {
       pointer-events: none;
       padding: 7px 14px;
@@ -321,9 +324,42 @@
     .kbd-hint b { color: #e9ecf5; }
 
     @media (max-width: 900px) {
-      .hud-top { flex-wrap: wrap; }
-      .gear-badges, .kbd-hint { display: none; }
-      .v-seg { width: 7px; height: 10px; }
+      .hud-top {
+        top: max(10px, env(safe-area-inset-top, 10px));
+        left: 10px;
+        right: 10px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 7px;
+      }
+      .hud-cluster {
+        justify-content: space-between;
+        padding: 6px 10px;
+        gap: 6px;
+        width: 100%;
+      }
+      .stage-pill { padding: 4px 9px; font-size: 11px; }
+      .vitality-label { display: none; }
+      .vitality-segments { gap: 2px; padding: 3px 5px; }
+      .v-seg { width: 6px; height: 9px; border-radius: 3px; }
+      .stat-chip { font-size: 11.5px; padding: 3px 8px; }
+      .stat-chip small { display: none; }
+      .gear-badges { gap: 4px; }
+      .gear-pill { padding: 3px 7px; font-size: 10.5px; }
+      .hud-btn { height: 28px; padding: 0 9px; font-size: 11px; }
+      .stage-progress-track { top: auto; bottom: max(96px, calc(env(safe-area-inset-bottom, 16px) + 84px)); width: min(260px, calc(100vw - 44px)); }
+      .game-toast { top: 102px; font-size: 12px; }
+      .kbd-hint { display: none; }
+      .bottom-controls { left: 14px; right: 14px; bottom: max(18px, env(safe-area-inset-bottom, 18px)); }
+      .pad-btn { width: 60px; height: 60px; font-size: 18px; }
+      .pad-btn--accent { width: 70px; height: 70px; font-size: 14px; }
+      .pad-btn--axe { width: 60px; height: 60px; font-size: 13px; }
+      .modal-card { padding: 22px 20px 20px; border-radius: 26px; gap: 13px; max-height: 90vh; overflow-y: auto; }
+      .modal-title { font-size: 23px; }
+      .modal-desc { font-size: 13px; line-height: 1.6; }
+      .key-grid { grid-template-columns: 1fr; gap: 6px; }
+      .key-box { flex-direction: row; justify-content: space-between; align-items: center; padding: 8px 12px; }
+      .stage-choice { padding: 8px 6px; font-size: 11.5px; }
     }
   </style>
 </head>
@@ -352,6 +388,7 @@
         <span class="gear-pill is-on" id="gear-skate">滑板</span>
         <span class="gear-pill" id="gear-fairy">护盾</span>
       </div>
+      <button class="hud-btn" id="btn-reset-cam" title="重置 3D 视角（支持拖拽旋转、滚轮/双指缩放）">重置视角</button>
       <button class="hud-btn" id="btn-theme" title="切换暗黑夜岛 / 热带白天">夜岛</button>
       <button class="hud-btn is-active" id="btn-sound" title="开关 8-bit 复古音效与配乐">音效 开</button>
       <button class="hud-btn" id="btn-menu" title="选关或暂停">选关</button>
@@ -396,7 +433,7 @@
       <button class="pad-btn" id="pad-left" aria-label="向左">◀</button>
       <button class="pad-btn" id="pad-right" aria-label="向右">▶</button>
     </div>
-    <div class="kbd-hint"><b>A / D</b> 控速移动 · <b>Space</b> 跳跃 · <b>J</b> 扔石斧 · 砸蛋拿<b>石斧 / 滑板 / 精灵</b></div>
+    <div class="kbd-hint"><b>A / D</b> 移动 · <b>Space</b> 跳跃 · <b>J</b> 扔石斧 · <b>拖拽画布</b> 360° 旋转 · <b>滚轮</b> 缩放</div>
     <div class="touch-pad">
       <button class="pad-btn pad-btn--axe" id="pad-axe" aria-label="扔石斧">石斧</button>
       <button class="pad-btn pad-btn--accent" id="pad-jump" aria-label="跳跃">跳跃</button>
@@ -591,9 +628,116 @@
     ];
     scene.background = bgTexNight[0];
 
-    // TELEPHOTO LOW-FOV 3/4 ISOMETRIC CAMERA
-    const camera = new THREE.PerspectiveCamera(21, window.innerWidth / window.innerHeight, 1, 200);
-    camera.position.set(-7.5, 15.8, 22.8);
+    // TELEPHOTO LOW-FOV 3/4 ISOMETRIC CAMERA (auto-adapts cleanly for Portrait Mobile!)
+    const camera = new THREE.PerspectiveCamera(21, window.innerWidth / window.innerHeight, 1, 220);
+
+    // Interactive 360° Orbit + Zoom Camera State (drag canvas to rotate, wheel/pinch to zoom!)
+    const camCtrl = {
+      defaultAzimuth: Math.atan2(-8.2, 22.8), // Classic 3/4 isometric diagonal
+      defaultPitch:   Math.atan2(13.4, Math.hypot(8.2, 22.8)),
+      defaultDist:    Math.hypot(-8.2, 13.4, 22.8), // ~27.7
+      azimuth:        Math.atan2(-8.2, 22.8),
+      pitch:          Math.atan2(13.4, Math.hypot(8.2, 22.8)),
+      zoom:           1.0,
+      targetAzimuth:  Math.atan2(-8.2, 22.8),
+      targetPitch:    Math.atan2(13.4, Math.hypot(8.2, 22.8)),
+      targetZoom:     1.0,
+      dragging:       false,
+      pointers:       new Map(),
+      lastX:          0,
+      lastY:          0,
+      pinchDist:      0
+    };
+
+    function getResponsiveCamMetrics() {
+      const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+      const isPortrait = aspect < 0.85;
+      const desiredFov = isPortrait ? 26 : 21;
+      if (camera.fov !== desiredFov) {
+        camera.fov = desiredFov;
+        camera.updateProjectionMatrix();
+      }
+      // Pull camera back smoothly in vertical phone view so horizontal runway stays generous!
+      const aspectScale = aspect < 1.0 ? Math.min(1.88, Math.pow(1.0 / aspect, 0.64)) : 1.0;
+      return { aspectScale, isPortrait };
+    }
+
+    function updateBgAspectRepeat() {
+      const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+      const rx = aspect < 1 ? 1.8 : 3.4;
+      const ry = aspect < 1 ? (rx / aspect) : 2.1;
+      [...bgTexNight, ...bgTexDay].forEach(tex => tex.repeat.set(rx, ry));
+    }
+    updateBgAspectRepeat();
+
+    function resetCameraView() {
+      camCtrl.targetAzimuth = camCtrl.defaultAzimuth;
+      camCtrl.targetPitch = camCtrl.defaultPitch;
+      camCtrl.targetZoom = 1.0;
+    }
+
+    // Pointer Drag (360° Rotate) + 2-Finger Pinch Zoom + Mouse Wheel Zoom on Canvas
+    canvas.addEventListener('pointerdown', e => {
+      camCtrl.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (camCtrl.pointers.size === 1) {
+        camCtrl.dragging = true;
+        camCtrl.lastX = e.clientX;
+        camCtrl.lastY = e.clientY;
+      } else if (camCtrl.pointers.size === 2) {
+        camCtrl.dragging = false;
+        const pts = Array.from(camCtrl.pointers.values());
+        camCtrl.pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      }
+      try { canvas.setPointerCapture(e.pointerId); } catch {}
+    });
+
+    canvas.addEventListener('pointermove', e => {
+      if (!camCtrl.pointers.has(e.pointerId)) return;
+      camCtrl.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (camCtrl.pointers.size === 1 && camCtrl.dragging) {
+        const dx = e.clientX - camCtrl.lastX;
+        const dy = e.clientY - camCtrl.lastY;
+        camCtrl.lastX = e.clientX;
+        camCtrl.lastY = e.clientY;
+        camCtrl.targetAzimuth -= dx * 0.0068;
+        camCtrl.targetPitch = Math.max(0.14, Math.min(1.22, camCtrl.targetPitch + dy * 0.0055));
+      } else if (camCtrl.pointers.size === 2) {
+        const pts = Array.from(camCtrl.pointers.values());
+        const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        if (camCtrl.pinchDist > 10 && d > 10) {
+          const ratio = camCtrl.pinchDist / d;
+          camCtrl.targetZoom = Math.max(0.52, Math.min(2.05, camCtrl.targetZoom * ratio));
+        }
+        camCtrl.pinchDist = d;
+      }
+    });
+
+    function releaseCanvasPointer(e) {
+      camCtrl.pointers.delete(e.pointerId);
+      if (camCtrl.pointers.size < 2) camCtrl.pinchDist = 0;
+      if (camCtrl.pointers.size === 1) {
+        const rem = Array.from(camCtrl.pointers.values())[0];
+        camCtrl.dragging = true;
+        camCtrl.lastX = rem.x;
+        camCtrl.lastY = rem.y;
+      } else {
+        camCtrl.dragging = false;
+      }
+    }
+    canvas.addEventListener('pointerup', releaseCanvasPointer);
+    canvas.addEventListener('pointercancel', releaseCanvasPointer);
+
+    canvas.addEventListener('wheel', e => {
+      e.preventDefault();
+      const factor = e.deltaY > 0 ? 1.09 : 0.915;
+      camCtrl.targetZoom = Math.max(0.52, Math.min(2.05, camCtrl.targetZoom * factor));
+    }, { passive: false });
+
+    canvas.addEventListener('dblclick', () => {
+      resetCameraView();
+      showToast('已重置默认微缩视角');
+    });
 
     // =========================================================================
     // 3. PROCEDURAL CLAY TEXTURES & CONTACT SHADOW (AO) DECAL SYSTEM
@@ -2022,6 +2166,10 @@
     }
 
     btnStart.addEventListener('click', startOrResume);
+    document.getElementById('btn-reset-cam').addEventListener('click', () => {
+      resetCameraView();
+      showToast('已重置默认视角');
+    });
     btnTheme.addEventListener('click', () => applyTheme(gameState.theme === 'night' ? 'day' : 'night'));
     btnSound.addEventListener('click', () => {
       sfx.enabled = !sfx.enabled;
@@ -2507,21 +2655,42 @@
         if (p.userData.life <= 0) { scene.remove(p); particles.splice(i, 1); }
       }
 
-      // Telephoto 3/4 Isometric Diorama Follow Camera (exact collector-box aesthetic!)
+      // Interactive 360° Orbit + Zoom + Portrait-Aware Isometric Follow Camera
       const focusX = Math.max(6.8, gameState.px + (gameState.vx * 0.18));
       const focusY = Math.max(0.2, gameState.py * 0.30 + 0.25);
       if (gameState.shake > 0) gameState.shake = Math.max(0, gameState.shake - dt * 1.8);
       const shakeX = (Math.random() - 0.5) * gameState.shake;
       const shakeY = (Math.random() - 0.5) * gameState.shake;
 
-      const targetCamX = focusX - 8.2;
-      const targetCamY = focusY + 13.4;
-      const targetCamZ = 22.8;
+      // Smoothly damp interactive orbit & zoom
+      const damp = Math.min(1, dt * 8.5);
+      camCtrl.azimuth += (camCtrl.targetAzimuth - camCtrl.azimuth) * damp;
+      camCtrl.pitch   += (camCtrl.targetPitch   - camCtrl.pitch)   * damp;
+      camCtrl.zoom    += (camCtrl.targetZoom    - camCtrl.zoom)    * damp;
 
-      camera.position.x += (targetCamX - camera.position.x) * Math.min(1, dt * 4.5) + shakeX;
-      camera.position.y += (targetCamY - camera.position.y) * Math.min(1, dt * 4.2) + shakeY;
-      camera.position.z += (targetCamZ - camera.position.z) * Math.min(1, dt * 4.2);
-      camera.lookAt(focusX + 0.4, focusY, -0.35);
+      const { aspectScale } = getResponsiveCamMetrics();
+      const radius = camCtrl.defaultDist * camCtrl.zoom * aspectScale;
+      const horiz = Math.cos(camCtrl.pitch) * radius;
+      const lookX = focusX + 0.4;
+      const lookY = focusY;
+      const lookZ = -0.35;
+
+      const targetCamX = lookX + Math.sin(camCtrl.azimuth) * horiz;
+      const targetCamY = lookY + Math.sin(camCtrl.pitch) * radius;
+      const targetCamZ = lookZ + Math.cos(camCtrl.azimuth) * horiz;
+
+      const followDamp = Math.min(1, dt * (camCtrl.dragging ? 16 : 6.2));
+      camera.position.x += (targetCamX - camera.position.x) * followDamp + shakeX;
+      camera.position.y += (targetCamY - camera.position.y) * followDamp + shakeY;
+      camera.position.z += (targetCamZ - camera.position.z) * followDamp;
+      camera.lookAt(lookX, lookY, lookZ);
+
+      // Keep HD-2.5D vinyl sprites smoothly facing the orbited camera!
+      const liveCamYaw = Math.atan2(camera.position.x - gameState.px, camera.position.z);
+      hero.userData.spritePivot.rotation.y = liveCamYaw;
+      stageEntities.snails.forEach(sn => {
+        if (sn.alive) sn.mesh.userData.pivot.rotation.y = Math.atan2(camera.position.x - sn.x, camera.position.z);
+      });
 
       renderer.render(scene, camera);
     }
@@ -2531,6 +2700,8 @@
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+      getResponsiveCamMetrics();
+      updateBgAspectRepeat();
     });
 
     loadStage(0, true);
