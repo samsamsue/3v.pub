@@ -219,6 +219,36 @@ window.PORTFOLIO_CONFIG = {
         { label: "精灵动画", value: "15 组" },
         { label: "渲染引擎", value: "Pure 2D" }
       ]
+    },
+    {
+      id: "lumina-tactics",
+      index: "07",
+      title: "浮屿星途 · 陶偶秘境",
+      subtitle: "零 Three.js 的原创无缝黏土微缩箱庭 2.5D 策略 RPG（6 岛 · 6 阶神兵 · 12 祝福构筑）",
+      category: "lab",
+      categoryLabel: "策略 RPG",
+      year: "2026",
+      role: "原创世界观 · 无缝箱庭与策略引擎",
+      accent: "#5CE1E6",
+      span: "wide",
+      featured: true,
+      cover: "assets/work-lumina-tactics.jpg",
+      liveUrl: "works/lumina_tactics.html",
+      liveLabel: "立即开启星海冒险",
+      repoUrl: "",
+      tags: ["HTML5 Canvas", "多帧黏土 PNG", "WebAudio BGM", "策略 RPG"],
+      summary:
+        "以微缩黏土手办箱庭美学打造的 100% 原创策略角色扮演游戏。彻底打破传统魔塔的方格棋盘感与乏味数值堆叠：采用 6 张无缝烘焙 24×24 立体生态浮岛、圆形提灯迷雾、自由 8 向/360° 摇杆跑图与多回合战斗演出，融合 6 阶神兵防具质变、12 种星辉三选一祝福、机关削弱守岛 Boss、递增强化祭坛、血契风险博弈、120 步时光怀表回溯与双难度双结局，完整支持自动存档及 JSON / 校验码跨端导入导出。",
+      highlights: [
+        "6 座机关迥异的无缝 24×24 黏土浮岛（潮汐退水、推石架桥、日晷转桥、冷却岩浆、滑冰棱镜、星轨跃迁），破解机关更会直接削弱守岛 Boss",
+        "6 阶神兵防具质变 + 12 种星辉三选一祝福 + 递增祈愿坛与血契博弈 + 120 步时光回溯与无伤速杀，兼顾构筑爽感与硬核精算",
+        "零 Three.js，纯 2D Canvas 驱动 56 组原创多帧黏土 PNG 精灵表与 8 套程序化多生态 WebAudio 循环 BGM，全端兼容 PC 与手机"
+      ],
+      metrics: [
+        { label: "生态浮岛", value: "6 大岛" },
+        { label: "神兵祝福", value: "12 装 / 12 祝" },
+        { label: "多帧精灵", value: "56 组" }
+      ]
     }
   ]
 };
