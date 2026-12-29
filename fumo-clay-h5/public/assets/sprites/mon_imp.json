@@ -1,0 +1,371 @@
+{
+  "frames": {
+    "mon_imp_idle_0": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 176
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 176
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9545
+      }
+    },
+    "mon_imp_idle_1": {
+      "frame": {
+        "x": 176,
+        "y": 0,
+        "w": 176,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 176
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 176
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9545
+      }
+    },
+    "mon_imp_idle_2": {
+      "frame": {
+        "x": 352,
+        "y": 0,
+        "w": 176,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 176
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 176
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9545
+      }
+    },
+    "mon_imp_idle_3": {
+      "frame": {
+        "x": 528,
+        "y": 0,
+        "w": 176,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 176
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 176
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9545
+      }
+    },
+    "mon_imp_idle_4": {
+      "frame": {
+        "x": 704,
+        "y": 0,
+        "w": 176,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 176
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 176
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9545
+      }
+    },
+    "mon_imp_idle_5": {
+      "frame": {
+        "x": 880,
+        "y": 0,
+        "w": 176,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 176
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 176
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9545
+      }
+    },
+    "mon_imp_attack_0": {
+      "frame": {
+        "x": 0,
+        "y": 176,
+        "w": 176,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 176
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 176
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9545
+      }
+    },
+    "mon_imp_attack_1": {
+      "frame": {
+        "x": 176,
+        "y": 176,
+        "w": 176,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 176
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 176
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9545
+      }
+    },
+    "mon_imp_attack_2": {
+      "frame": {
+        "x": 352,
+        "y": 176,
+        "w": 176,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 176
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 176
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9545
+      }
+    },
+    "mon_imp_attack_3": {
+      "frame": {
+        "x": 528,
+        "y": 176,
+        "w": 176,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 176
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 176
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9545
+      }
+    },
+    "mon_imp_attack_4": {
+      "frame": {
+        "x": 704,
+        "y": 176,
+        "w": 176,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 176
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 176
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9545
+      }
+    },
+    "mon_imp_attack_5": {
+      "frame": {
+        "x": 880,
+        "y": 176,
+        "w": 176,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 176
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 176
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9545
+      }
+    },
+    "mon_imp_hit_0": {
+      "frame": {
+        "x": 0,
+        "y": 352,
+        "w": 176,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 176
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 176
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9545
+      }
+    },
+    "mon_imp_hit_1": {
+      "frame": {
+        "x": 176,
+        "y": 352,
+        "w": 176,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 176
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 176
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9545
+      }
+    },
+    "mon_imp_hit_2": {
+      "frame": {
+        "x": 352,
+        "y": 352,
+        "w": 176,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 176
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 176
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9545
+      }
+    }
+  },
+  "animations": {
+    "idle": [
+      "mon_imp_idle_0",
+      "mon_imp_idle_1",
+      "mon_imp_idle_2",
+      "mon_imp_idle_3",
+      "mon_imp_idle_4",
+      "mon_imp_idle_5"
+    ],
+    "attack": [
+      "mon_imp_attack_0",
+      "mon_imp_attack_1",
+      "mon_imp_attack_2",
+      "mon_imp_attack_3",
+      "mon_imp_attack_4",
+      "mon_imp_attack_5"
+    ],
+    "hit": [
+      "mon_imp_hit_0",
+      "mon_imp_hit_1",
+      "mon_imp_hit_2"
+    ]
+  },
+  "meta": {
+    "app": "fumo-clay-sprite-packer",
+    "image": "mon_imp.png",
+    "size": {
+      "w": 1056,
+      "h": 528
+    },
+    "frameSize": {
+      "w": 176,
+      "h": 176
+    },
+    "footBaselineY": 168,
+    "scale": "1"
+  }
+}

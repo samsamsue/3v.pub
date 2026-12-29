@@ -1,0 +1,35 @@
+{
+  "name": "fumo-clay-h5",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5179",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 5179",
+    "test:core": "tsx src/core/tests/runTests.ts",
+    "assets:preview": "tsx scripts/generate-assets.ts --mode=preview",
+    "assets:all": "tsx scripts/generate-assets.ts --mode=all",
+    "assets:pack": "tsx scripts/pack-sprites.ts"
+  },
+  "dependencies": {
+    "dexie": "^4.0.11",
+    "lucide-react": "^0.469.0",
+    "lz-string": "^1.5.0",
+    "pixi.js": "^8.6.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.9",
+    "@types/lz-string": "^1.5.0",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.9",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}

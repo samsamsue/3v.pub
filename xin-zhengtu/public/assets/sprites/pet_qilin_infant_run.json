@@ -1,0 +1,30 @@
+{
+  "image": "pet_qilin_infant_run.png",
+  "frames": 6,
+  "frameWidth": 152,
+  "frameHeight": 152,
+  "fps": 10,
+  "loop": true,
+  "anchorX": 0.5,
+  "anchorY": 0.86,
+  "sourceGrid": "3x2",
+  "resolvedBgMode": "alpha",
+  "alphaValidation": {
+    "sourceMode": "RGBA",
+    "format": "PNG",
+    "hasNativeAlphaChannel": true,
+    "cornerMaxAlpha": {
+      "top_left": 0,
+      "top_right": 0,
+      "bottom_left": 0,
+      "bottom_right": 0
+    },
+    "allCornersAlphaZero": true,
+    "transparentRatio": 0.6893,
+    "fakeCheckerboardDetected": false,
+    "checkerboardDetail": "No checkerboard pattern detected",
+    "isTrueAlpha": true
+  },
+  "medianSourceBodyHeight": 304.0,
+  "appliedScale": 0.2763
+}

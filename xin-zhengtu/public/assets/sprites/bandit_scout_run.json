@@ -1,0 +1,13 @@
+{
+  "image": "bandit_scout_run.png",
+  "frames": 6,
+  "frameWidth": 160,
+  "frameHeight": 160,
+  "fps": 11,
+  "loop": true,
+  "anchorX": 0.5,
+  "anchorY": 0.86,
+  "sourceGrid": "3x2",
+  "medianSourceBodyHeight": 314.0,
+  "appliedScale": 0.2994
+}

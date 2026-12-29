@@ -1,0 +1,114 @@
+{
+  "frames": {
+    "prop_seal_gate_loop_0": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 224
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 224
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 224
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9643
+      }
+    },
+    "prop_seal_gate_loop_1": {
+      "frame": {
+        "x": 224,
+        "y": 0,
+        "w": 224,
+        "h": 224
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 224
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 224
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9643
+      }
+    },
+    "prop_seal_gate_loop_2": {
+      "frame": {
+        "x": 448,
+        "y": 0,
+        "w": 224,
+        "h": 224
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 224
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 224
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9643
+      }
+    },
+    "prop_seal_gate_loop_3": {
+      "frame": {
+        "x": 672,
+        "y": 0,
+        "w": 224,
+        "h": 224
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 224
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 224
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9643
+      }
+    }
+  },
+  "animations": {
+    "loop": [
+      "prop_seal_gate_loop_0",
+      "prop_seal_gate_loop_1",
+      "prop_seal_gate_loop_2",
+      "prop_seal_gate_loop_3"
+    ]
+  },
+  "meta": {
+    "app": "fumo-clay-sprite-packer",
+    "image": "prop_seal_gate.png",
+    "size": {
+      "w": 896,
+      "h": 224
+    },
+    "frameSize": {
+      "w": 224,
+      "h": 224
+    },
+    "footBaselineY": 216,
+    "scale": "1"
+  }
+}

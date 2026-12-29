@@ -1,0 +1,13 @@
+{
+  "image": "hero_wushu_idle.png",
+  "frames": 6,
+  "frameWidth": 168,
+  "frameHeight": 168,
+  "fps": 9,
+  "loop": true,
+  "anchorX": 0.5,
+  "anchorY": 0.86,
+  "sourceGrid": "3x2",
+  "medianSourceBodyHeight": 326.0,
+  "appliedScale": 0.3129
+}

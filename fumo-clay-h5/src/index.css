@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #2c241d;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+/* Warm Handcrafted Matte Clay UI Surfaces (aligned with 《伏魔记》2.5D Concept Art) */
+.clay-panel {
+  background: linear-gradient(160deg, rgba(145, 104, 68, 0.94) 0%, rgba(105, 72, 44, 0.96) 100%);
+  border: 3px solid #d4b082;
+  border-radius: 20px;
+  box-shadow:
+    inset 2px 2px 5px rgba(255, 240, 212, 0.34),
+    inset -3px -4px 8px rgba(56, 35, 18, 0.52),
+    0 8px 20px rgba(34, 22, 12, 0.42);
+  backdrop-filter: blur(6px);
+}
+
+.clay-wood-card {
+  background: linear-gradient(165deg, #9d724c 0%, #7a5434 100%);
+  border: 3px solid #d7b485;
+  border-radius: 18px;
+  box-shadow:
+    inset 2px 2px 4px rgba(255, 243, 218, 0.35),
+    inset -2px -3px 6px rgba(54, 34, 17, 0.5),
+    0 6px 14px rgba(28, 18, 10, 0.42);
+}
+
+.clay-medallion {
+  background: radial-gradient(circle at 32% 28%, #a97c54 0%, #785132 72%, #5c3c23 100%);
+  border: 3.5px solid #d9b584;
+  border-radius: 9999px;
+  box-shadow:
+    inset 2px 2px 5px rgba(255, 244, 220, 0.38),
+    inset -3px -4px 7px rgba(42, 24, 10, 0.55),
+    0 6px 14px rgba(24, 15, 8, 0.46);
+  transition: transform 0.12s ease, filter 0.12s ease;
+  cursor: pointer;
+}
+
+.clay-medallion:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.clay-medallion:active {
+  transform: translateY(1px) scale(0.95);
+}
+
+.clay-parchment {
+  background: linear-gradient(155deg, rgba(247, 236, 210, 0.96) 0%, rgba(229, 207, 168, 0.96) 100%);
+  border: 3.5px solid #8a5e38;
+  border-radius: 18px;
+  color: #3d2515;
+  box-shadow:
+    inset 2px 2px 6px rgba(255, 253, 244, 0.78),
+    inset -2px -3px 8px rgba(122, 82, 48, 0.32),
+    0 10px 24px rgba(28, 18, 10, 0.45);
+}
+
+.clay-btn {
+  background: linear-gradient(160deg, #986d46 0%, #6d492b 100%);
+  border: 2.5px solid #ddb989;
+  border-radius: 16px;
+  color: #fff9ed;
+  box-shadow:
+    inset 2px 2px 4px rgba(255, 242, 214, 0.34),
+    inset -2px -3px 6px rgba(42, 25, 11, 0.5),
+    0 5px 12px rgba(24, 15, 8, 0.42);
+  transition: transform 0.12s ease, filter 0.12s ease;
+  cursor: pointer;
+}
+
+.clay-btn:hover:not(:disabled) {
+  filter: brightness(1.09);
+  transform: translateY(-1px);
+}
+
+.clay-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.97);
+}
+
+.clay-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.clay-btn-accent {
+  background: linear-gradient(160deg, #e06a43 0%, #b84523 100%);
+  border: 2.5px solid #ffe0b2;
+  color: #fffaf0;
+}
+
+.clay-btn-jade {
+  background: linear-gradient(160deg, #3c9c78 0%, #267054 100%);
+  border: 2.5px solid #b5f0d6;
+  color: #f4fff9;
+}
+
+.clay-bar-track {
+  background: rgba(45, 28, 16, 0.72);
+  border: 1.5px solid rgba(226, 193, 145, 0.45);
+  border-radius: 999px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.clay-hp-fill {
+  background: linear-gradient(180deg, #ff7a6b 0%, #e0463a 55%, #b82c22 100%);
+  border-radius: 999px;
+}
+
+.clay-mp-fill {
+  background: linear-gradient(180deg, #74d4ff 0%, #2f96e0 55%, #1d6eb0 100%);
+  border-radius: 999px;
+}
+
+.safe-hud {
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}

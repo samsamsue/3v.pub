@@ -1,0 +1,30 @@
+{
+  "image": "boss_heifeng_attack.png",
+  "frames": 6,
+  "frameWidth": 228,
+  "frameHeight": 228,
+  "fps": 12,
+  "loop": false,
+  "anchorX": 0.5,
+  "anchorY": 0.86,
+  "sourceGrid": "3x2",
+  "resolvedBgMode": "alpha",
+  "alphaValidation": {
+    "sourceMode": "RGBA",
+    "format": "PNG",
+    "hasNativeAlphaChannel": true,
+    "cornerMaxAlpha": {
+      "top_left": 0,
+      "top_right": 0,
+      "bottom_left": 0,
+      "bottom_right": 0
+    },
+    "allCornersAlphaZero": true,
+    "transparentRatio": 0.6573,
+    "fakeCheckerboardDetected": false,
+    "checkerboardDetail": "No checkerboard pattern detected",
+    "isTrueAlpha": true
+  },
+  "medianSourceBodyHeight": 302.5,
+  "appliedScale": 0.4694
+}

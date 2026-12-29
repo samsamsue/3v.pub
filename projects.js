@@ -249,6 +249,96 @@ window.PORTFOLIO_CONFIG = {
         { label: "神兵祝福", value: "12 装 / 12 祝" },
         { label: "多帧精灵", value: "56 组" }
       ]
+    },
+    {
+      id: "xin-zhengtu-25d",
+      index: "08",
+      title: "新·征途 2.5D · 九州烽烟",
+      subtitle: "PixiJS v8 打造的暗黑鎏金单机拟真 MMO 刷宝 ARPG（五职业 · 15星 · 模拟国战）",
+      category: "lab",
+      categoryLabel: "2.5D ARPG",
+      year: "2026",
+      role: "全栈游戏架构 · 2.5D 引擎与手绘管线",
+      accent: "#D4AF37",
+      span: "wide",
+      featured: true,
+      cover: "assets/work-xin-zhengtu.jpg",
+      liveUrl: "works/xin_zhengtu/index.html",
+      liveLabel: "立即开启九州征途",
+      repoUrl: "",
+      tags: ["PixiJS v8", "2.5D Isometric", "True-Alpha Sprites", "IndexedDB A/B"],
+      summary:
+        "致敬并全面超越经典 2.5D 端游的 HTML5 单机刷宝 ARPG。采用 PixiJS v8 WebGL 硬件加速与 React 暗黑鎏金极简叠层 UI，完整落地武术/射术/法术/召唤/仙术五大职业自由双修、12 槽位装备与五行相生灵魂锁链、15 星砸星法阵外显、赤炎麒麟三阶进化与战马骑战、五幕 Lv.1~200+ 主线剧情与 6 大无缝写实地貌，并内置拟真红名 PK AI、AI 佣兵团、单机百人同屏模拟国战、100 层镇妖通天塔、押镖刺探、远古龙穴 SSS 翻牌以及 IndexedDB A/B 防损跨端存档。",
+      highlights: [
+        "10 组真 Alpha 透明通道手绘多帧序列帧（主角/战马/麒麟/林清霜/精英/BOSS）+ 无缝写实青石板与秋泥地貌，搭配顿帧、震屏、刀光拖尾与冲天爆装光柱",
+        "完整单机拟真 MMO 玩法闭环：模拟国战王城争夺战（含呼叫援军/集中突击指挥技）、100 层通天塔、品质刷新押镖刺探、远古龙穴四重地牢翻牌与随机江湖奇遇",
+        "PC 键鼠与手机横屏动态浮动摇杆/扇形技能盘原生双端自适应，支持 60 秒静默存档、A/B 防损回滚及 .zt25d 文件 / 跨端存档码秒传互通"
+      ],
+      metrics: [
+        { label: "核心职业", value: "5 系双修" },
+        { label: "世界地貌", value: "6 大地图" },
+        { label: "端到端存档", value: "A/B 防损" }
+      ]
+    },
+    {
+      id: "fumo-clay-h5",
+      index: "09",
+      title: "伏魔记 · 2.5D 粘土微缩复刻",
+      subtitle: "致敬经典 BBK 步步高 RPG · PixiJS v8 全栈复刻 2.5D 手工软陶定格仙侠冒险",
+      category: "lab",
+      categoryLabel: "2.5D RPG",
+      year: "2026",
+      role: "经典 RPG 复刻 · ComfyUI 粘土美术管线",
+      accent: "#E1653C",
+      span: "wide",
+      featured: true,
+      cover: "assets/work-fumo-ji.jpg",
+      liveUrl: "works/fumo_ji/index.html",
+      liveLabel: "立即开启伏魔之旅",
+      repoUrl: "",
+      tags: ["PixiJS v8", "2.5D Claymation", "ComfyUI Pipeline", "IndexedDB"],
+      summary:
+        "完整复刻经典 BBK 步步高《伏魔记》核心剧情、地图迷宫与回合制战斗，全量采用 2.5D 手工软陶粘土微缩景观视觉语言呈现。67 项场景切片、多帧精灵图集、怪物首领、道具装备与头像均由 ComfyUI 自动化管线批量生成、去背景并严格脚底对齐，搭配实时 Y-sort 遮挡、受击闪白/震屏/顿帧粒子演出、羊皮纸迷雾小地图与 IndexedDB 多槽位跨端存档。",
+      highlights: [
+        "完整 5 张 2.5D 粘土微缩地图（清风村、青石竹林古道、伏魔洞一层机关迷宫、伏魔洞二层镇洞石魔与符文封印门、伏魔殿冥煞魔君终极决战）",
+        "19 组多帧定格粘土精灵图集（柳清风/袁萍萍/玄真各 43 帧、7 种洞窟妖魔与 2 大 Boss、动态宝箱/暖灯/暗紫封印石门），严守左上方 45° 暖光照与统一脚底接触阴影",
+        "经典回合制战斗 + 自动战斗 + 5 部位神兵装备 + 客栈药铺铁匠铺 + WebAudio 古风五声配乐 + IndexedDB 存档及 JSON 备份，PC 键鼠寻路与手机横屏虚拟摇杆双端无缝游玩"
+      ],
+      metrics: [
+        { label: "粘土资产", value: "67 项全生成" },
+        { label: "精灵图集", value: "19 组多帧" },
+        { label: "关卡迷宫", value: "5 大场景" }
+      ]
+    },
+    {
+      id: "oxford-1a-25d",
+      index: "10",
+      title: "沪教版一年级英语 1A · 3D 阳光动画绘本",
+      subtitle: "2024 新课标沪教版 1A 全 6 单元 · Wan 2.2 14B 动态绘本 · 《奶奶的魔法锅》交互剧场 · 句型积木与律动歌谣",
+      category: "lab",
+      categoryLabel: "互动教育",
+      year: "2026",
+      role: "3D 绘本架构 · FLUX & Wan 2.2 14B AI 视听管线",
+      accent: "#FF7A2F",
+      span: "wide",
+      featured: true,
+      cover: "assets/work-oxford-english.jpg",
+      liveUrl: "works/oxford_english_25d/index.html",
+      liveLabel: "进入 3D 阳光绘本",
+      repoUrl: "",
+      tags: ["FLUX.1 Schnell", "Wan 2.2 14B I2V", "多角色神经语音", "2024 沪教 1A"],
+      summary:
+        "打破传统学习机机械点读的 3D 阳光动画英语启蒙网页应用，100% 同步 2024 新课标沪教版一年级上册（1A）全部 6 个单元（Unit 1 What is your family like? 至 Unit 6 What colours can you see?）。采用统一皮克斯质感 3D 阳光大场景与 Wan 2.2 14B 双专家图生视频，内置《奶奶的魔法锅》5 幕交互施法剧场、119 条 5 角色真人神经语音、彩色句型魔法积木、Web Audio 律动拍手歌谣与艾宾浩斯记忆花园，纯本地零外链，PC 与手机双端秒开。",
+      highlights: [
+        "10 张 FLUX 统一 3D 阳光绘本实景 + Wan 2.2 14B 双专家 4:3 高清动态视频，零贴纸抠图感、PC 与手机端像素级热点对齐",
+        "深度还原 Unit 1 课本《Grandma's Magic Pot》5 幕互动剧情（念咒 Cook, pot! 触发热气升腾动画、连点 3 下 Stop 止锅）+ He's/She's 专练与句型魔法积木",
+        "119 条本地多角色神经语音（爷爷/奶奶/爸爸/妈妈/孩子 5 种音色）+ Web Audio 律动鼓点与艾宾浩斯薄弱词追踪，零外链离线流畅体验"
+      ],
+      metrics: [
+        { label: "新课标 1A", value: "全 6 单元" },
+        { label: "真人神经语音", value: "119 条" },
+        { label: "AI 视频引擎", value: "Wan 2.2 14B" }
+      ]
     }
   ]
 };

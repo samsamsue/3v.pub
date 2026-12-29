@@ -1,0 +1,114 @@
+{
+  "frames": {
+    "prop_chest_open_0": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 144
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9444
+      }
+    },
+    "prop_chest_open_1": {
+      "frame": {
+        "x": 144,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 144
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9444
+      }
+    },
+    "prop_chest_open_2": {
+      "frame": {
+        "x": 288,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 144
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9444
+      }
+    },
+    "prop_chest_open_3": {
+      "frame": {
+        "x": 432,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 144
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9444
+      }
+    }
+  },
+  "animations": {
+    "open": [
+      "prop_chest_open_0",
+      "prop_chest_open_1",
+      "prop_chest_open_2",
+      "prop_chest_open_3"
+    ]
+  },
+  "meta": {
+    "app": "fumo-clay-sprite-packer",
+    "image": "prop_chest.png",
+    "size": {
+      "w": 576,
+      "h": 144
+    },
+    "frameSize": {
+      "w": 144,
+      "h": 144
+    },
+    "footBaselineY": 136,
+    "scale": "1"
+  }
+}

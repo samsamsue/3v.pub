@@ -1,0 +1,417 @@
+{
+  "frames": {
+    "boss_golem_king_idle_0": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 240
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9667
+      }
+    },
+    "boss_golem_king_idle_1": {
+      "frame": {
+        "x": 240,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 240
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9667
+      }
+    },
+    "boss_golem_king_idle_2": {
+      "frame": {
+        "x": 480,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 240
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9667
+      }
+    },
+    "boss_golem_king_idle_3": {
+      "frame": {
+        "x": 720,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 240
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9667
+      }
+    },
+    "boss_golem_king_idle_4": {
+      "frame": {
+        "x": 960,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 240
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9667
+      }
+    },
+    "boss_golem_king_idle_5": {
+      "frame": {
+        "x": 1200,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 240
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9667
+      }
+    },
+    "boss_golem_king_attack_0": {
+      "frame": {
+        "x": 0,
+        "y": 240,
+        "w": 240,
+        "h": 240
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 240
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9667
+      }
+    },
+    "boss_golem_king_attack_1": {
+      "frame": {
+        "x": 240,
+        "y": 240,
+        "w": 240,
+        "h": 240
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 240
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9667
+      }
+    },
+    "boss_golem_king_attack_2": {
+      "frame": {
+        "x": 480,
+        "y": 240,
+        "w": 240,
+        "h": 240
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 240
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9667
+      }
+    },
+    "boss_golem_king_attack_3": {
+      "frame": {
+        "x": 720,
+        "y": 240,
+        "w": 240,
+        "h": 240
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 240
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9667
+      }
+    },
+    "boss_golem_king_attack_4": {
+      "frame": {
+        "x": 960,
+        "y": 240,
+        "w": 240,
+        "h": 240
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 240
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9667
+      }
+    },
+    "boss_golem_king_attack_5": {
+      "frame": {
+        "x": 1200,
+        "y": 240,
+        "w": 240,
+        "h": 240
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 240
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9667
+      }
+    },
+    "boss_golem_king_attack_6": {
+      "frame": {
+        "x": 1440,
+        "y": 240,
+        "w": 240,
+        "h": 240
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 240
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9667
+      }
+    },
+    "boss_golem_king_attack_7": {
+      "frame": {
+        "x": 1680,
+        "y": 240,
+        "w": 240,
+        "h": 240
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 240
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9667
+      }
+    },
+    "boss_golem_king_hit_0": {
+      "frame": {
+        "x": 0,
+        "y": 480,
+        "w": 240,
+        "h": 240
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 240
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9667
+      }
+    },
+    "boss_golem_king_hit_1": {
+      "frame": {
+        "x": 240,
+        "y": 480,
+        "w": 240,
+        "h": 240
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 240
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9667
+      }
+    },
+    "boss_golem_king_hit_2": {
+      "frame": {
+        "x": 480,
+        "y": 480,
+        "w": 240,
+        "h": 240
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 240
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9667
+      }
+    }
+  },
+  "animations": {
+    "idle": [
+      "boss_golem_king_idle_0",
+      "boss_golem_king_idle_1",
+      "boss_golem_king_idle_2",
+      "boss_golem_king_idle_3",
+      "boss_golem_king_idle_4",
+      "boss_golem_king_idle_5"
+    ],
+    "attack": [
+      "boss_golem_king_attack_0",
+      "boss_golem_king_attack_1",
+      "boss_golem_king_attack_2",
+      "boss_golem_king_attack_3",
+      "boss_golem_king_attack_4",
+      "boss_golem_king_attack_5",
+      "boss_golem_king_attack_6",
+      "boss_golem_king_attack_7"
+    ],
+    "hit": [
+      "boss_golem_king_hit_0",
+      "boss_golem_king_hit_1",
+      "boss_golem_king_hit_2"
+    ]
+  },
+  "meta": {
+    "app": "fumo-clay-sprite-packer",
+    "image": "boss_golem_king.png",
+    "size": {
+      "w": 1920,
+      "h": 720
+    },
+    "frameSize": {
+      "w": 240,
+      "h": 240
+    },
+    "footBaselineY": 232,
+    "scale": "1"
+  }
+}

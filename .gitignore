@@ -4,3 +4,14 @@ desktop.ini
 *.log
 .vscode/
 .idea/
+xin-zhengtu/node_modules/
+xin-zhengtu/dist/
+fumo-clay-h5/node_modules/
+fumo-clay-h5/dist/
+fumo-clay-h5/.env
+fumo-clay-h5/.asset-cache/
+oxford-1a-25d/node_modules/
+oxford-1a-25d/dist/
+oxford-1a-25d/.env
+oxford-1a-25d/.asset-cache/
+

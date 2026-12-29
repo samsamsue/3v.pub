@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>《伏魔记》2.5D 粘土风美术预览门禁</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #1d1714; color: #f6ecdb; margin: 0; padding: 24px; }
+    h1 { margin: 0 0 8px; color: #f7c77c; }
+    p.sub { margin: 0 0 24px; color: #cbbba6; }
+    h2 { border-bottom: 1px solid #493a31; padding-bottom: 6px; margin-top: 28px; color: #f3d299; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .card { background: #2a211c; border: 1px solid #4c3b31; border-radius: 14px; padding: 14px; text-align: center; }
+    .card h3 { font-size: 13px; margin: 0 0 10px; color: #e9d9c0; word-break: break-all; }
+    .checker { background: repeating-conic-gradient(#3b312b 0% 25%, #2b231f 0% 50%) 50% / 18px 18px; border-radius: 10px; padding: 10px; display: flex; align-items: center; justify-content: center; min-height: 160px; }
+    .checker img { max-width: 100%; max-height: 180px; object-fit: contain; }
+    canvas.anim-canvas { background: repeating-conic-gradient(#3b312b 0% 25%, #2b231f 0% 50%) 50% / 16px 16px; border-radius: 10px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 8px; }
+    .controls button { background: #47362b; color: #f6ecdb; border: 1px solid #6b5140; border-radius: 6px; padding: 3px 7px; font-size: 11px; cursor: pointer; }
+    .controls button.active { background: #d45d3a; border-color: #ff9c6e; }
+  </style>
+</head>
+<body>
+  <h1>《伏魔记》2.5D 粘土风资产预览门禁</h1>
+  <p class="sub">用于核查 ComfyUI 粘土质感、左上方 45° 暖光照、抠图无白边、脚底红线严格对齐及多帧动作流畅度。</p>
+
+  <h2>1. 精灵多帧动画检验（红线 = 脚底基准线）</h2>
+  <div class="grid">
+    
+            <div class="card">
+              <h3>hero_liu</h3>
+              <canvas class="anim-canvas" data-sprite="hero_liu" width="180" height="180"></canvas>
+              <div class="controls" data-controls="hero_liu"></div>
+            </div>
+            
+            <div class="card">
+              <h3>hero_yuan</h3>
+              <canvas class="anim-canvas" data-sprite="hero_yuan" width="180" height="180"></canvas>
+              <div class="controls" data-controls="hero_yuan"></div>
+            </div>
+            
+            <div class="card">
+              <h3>hero_xuan</h3>
+              <canvas class="anim-canvas" data-sprite="hero_xuan" width="180" height="180"></canvas>
+              <div class="controls" data-controls="hero_xuan"></div>
+            </div>
+            
+            <div class="card">
+              <h3>npc_elder</h3>
+              <canvas class="anim-canvas" data-sprite="npc_elder" width="180" height="180"></canvas>
+              <div class="controls" data-controls="npc_elder"></div>
+            </div>
+            
+            <div class="card">
+              <h3>npc_merchant</h3>
+              <canvas class="anim-canvas" data-sprite="npc_merchant" width="180" height="180"></canvas>
+              <div class="controls" data-controls="npc_merchant"></div>
+            </div>
+            
+            <div class="card">
+              <h3>npc_innkeeper</h3>
+              <canvas class="anim-canvas" data-sprite="npc_innkeeper" width="180" height="180"></canvas>
+              <div class="controls" data-controls="npc_innkeeper"></div>
+            </div>
+            
+            <div class="card">
+              <h3>npc_villager</h3>
+              <canvas class="anim-canvas" data-sprite="npc_villager" width="180" height="180"></canvas>
+              <div class="controls" data-controls="npc_villager"></div>
+            </div>
+            
+            <div class="card">
+              <h3>mon_imp</h3>
+              <canvas class="anim-canvas" data-sprite="mon_imp" width="180" height="180"></canvas>
+              <div class="controls" data-controls="mon_imp"></div>
+            </div>
+            
+            <div class="card">
+              <h3>mon_wolf</h3>
+              <canvas class="anim-canvas" data-sprite="mon_wolf" width="180" height="180"></canvas>
+              <div class="controls" data-controls="mon_wolf"></div>
+            </div>
+            
+            <div class="card">
+              <h3>mon_snake</h3>
+              <canvas class="anim-canvas" data-sprite="mon_snake" width="180" height="180"></canvas>
+              <div class="controls" data-controls="mon_snake"></div>
+            </div>
+            
+            <div class="card">
+              <h3>mon_bat</h3>
+              <canvas class="anim-canvas" data-sprite="mon_bat" width="180" height="180"></canvas>
+              <div class="controls" data-controls="mon_bat"></div>
+            </div>
+            
+            <div class="card">
+              <h3>mon_golem</h3>
+              <canvas class="anim-canvas" data-sprite="mon_golem" width="180" height="180"></canvas>
+              <div class="controls" data-controls="mon_golem"></div>
+            </div>
+            
+            <div class="card">
+              <h3>mon_ghost</h3>
+              <canvas class="anim-canvas" data-sprite="mon_ghost" width="180" height="180"></canvas>
+              <div class="controls" data-controls="mon_ghost"></div>
+            </div>
+            
+            <div class="card">
+              <h3>mon_skeleton</h3>
+              <canvas class="anim-canvas" data-sprite="mon_skeleton" width="180" height="180"></canvas>
+              <div class="controls" data-controls="mon_skeleton"></div>
+            </div>
+            
+            <div class="card">
+              <h3>boss_golem_king</h3>
+              <canvas class="anim-canvas" data-sprite="boss_golem_king" width="180" height="180"></canvas>
+              <div class="controls" data-controls="boss_golem_king"></div>
+            </div>
+            
+            <div class="card">
+              <h3>boss_demon_lord</h3>
+              <canvas class="anim-canvas" data-sprite="boss_demon_lord" width="180" height="180"></canvas>
+              <div class="controls" data-controls="boss_demon_lord"></div>
+            </div>
+            
+            <div class="card">
+              <h3>prop_chest</h3>
+              <canvas class="anim-canvas" data-sprite="prop_chest" width="180" height="180"></canvas>
+              <div class="controls" data-controls="prop_chest"></div>
+            </div>
+            
+            <div class="card">
+              <h3>prop_lantern</h3>
+              <canvas class="anim-canvas" data-sprite="prop_lantern" width="180" height="180"></canvas>
+              <div class="controls" data-controls="prop_lantern"></div>
+            </div>
+            
+            <div class="card">
+              <h3>prop_seal_gate</h3>
+              <canvas class="anim-canvas" data-sprite="prop_seal_gate" width="180" height="180"></canvas>
+              <div class="controls" data-controls="prop_seal_gate"></div>
+            </div>
+            
+  </div>
+
+  <h2>2. 场景底图与建筑/物件切片</h2>
+  <div class="grid">
+    
+            <div class="card">
+              <h3>scenes/village_ground.png</h3>
+              <div class="checker"><img src="./assets/scenes/village_ground.png" alt="scenes/village_ground.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>scenes/wild_ground.png</h3>
+              <div class="checker"><img src="./assets/scenes/wild_ground.png" alt="scenes/wild_ground.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>scenes/cave_ground.png</h3>
+              <div class="checker"><img src="./assets/scenes/cave_ground.png" alt="scenes/cave_ground.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>scenes/boss_ground.png</h3>
+              <div class="checker"><img src="./assets/scenes/boss_ground.png" alt="scenes/boss_ground.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>scenes/battle_bg_wild.png</h3>
+              <div class="checker"><img src="./assets/scenes/battle_bg_wild.png" alt="scenes/battle_bg_wild.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>scenes/battle_bg_cave.png</h3>
+              <div class="checker"><img src="./assets/scenes/battle_bg_cave.png" alt="scenes/battle_bg_cave.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>scenes/battle_bg_boss.png</h3>
+              <div class="checker"><img src="./assets/scenes/battle_bg_boss.png" alt="scenes/battle_bg_boss.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>scenes/prop_house_clay.png</h3>
+              <div class="checker"><img src="./assets/scenes/prop_house_clay.png" alt="scenes/prop_house_clay.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>scenes/prop_inn_clay.png</h3>
+              <div class="checker"><img src="./assets/scenes/prop_inn_clay.png" alt="scenes/prop_inn_clay.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>scenes/prop_shop_clay.png</h3>
+              <div class="checker"><img src="./assets/scenes/prop_shop_clay.png" alt="scenes/prop_shop_clay.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>scenes/prop_bamboo_clay.png</h3>
+              <div class="checker"><img src="./assets/scenes/prop_bamboo_clay.png" alt="scenes/prop_bamboo_clay.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>scenes/prop_pine_clay.png</h3>
+              <div class="checker"><img src="./assets/scenes/prop_pine_clay.png" alt="scenes/prop_pine_clay.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>scenes/prop_bridge_clay.png</h3>
+              <div class="checker"><img src="./assets/scenes/prop_bridge_clay.png" alt="scenes/prop_bridge_clay.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>scenes/prop_rock_clay.png</h3>
+              <div class="checker"><img src="./assets/scenes/prop_rock_clay.png" alt="scenes/prop_rock_clay.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>scenes/prop_cave_entrance.png</h3>
+              <div class="checker"><img src="./assets/scenes/prop_cave_entrance.png" alt="scenes/prop_cave_entrance.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>scenes/prop_pillar_rune.png</h3>
+              <div class="checker"><img src="./assets/scenes/prop_pillar_rune.png" alt="scenes/prop_pillar_rune.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>scenes/prop_statue_clay.png</h3>
+              <div class="checker"><img src="./assets/scenes/prop_statue_clay.png" alt="scenes/prop_statue_clay.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>scenes/prop_signpost_clay.png</h3>
+              <div class="checker"><img src="./assets/scenes/prop_signpost_clay.png" alt="scenes/prop_signpost_clay.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>items/item_potion_hp.png</h3>
+              <div class="checker"><img src="./assets/items/item_potion_hp.png" alt="items/item_potion_hp.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>items/item_potion_mp.png</h3>
+              <div class="checker"><img src="./assets/items/item_potion_mp.png" alt="items/item_potion_mp.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>items/item_antidote.png</h3>
+              <div class="checker"><img src="./assets/items/item_antidote.png" alt="items/item_antidote.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>items/item_revive.png</h3>
+              <div class="checker"><img src="./assets/items/item_revive.png" alt="items/item_revive.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>items/item_talisman.png</h3>
+              <div class="checker"><img src="./assets/items/item_talisman.png" alt="items/item_talisman.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>items/item_key_seal.png</h3>
+              <div class="checker"><img src="./assets/items/item_key_seal.png" alt="items/item_key_seal.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>items/equip_sword.png</h3>
+              <div class="checker"><img src="./assets/items/equip_sword.png" alt="items/equip_sword.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>items/equip_armor.png</h3>
+              <div class="checker"><img src="./assets/items/equip_armor.png" alt="items/equip_armor.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>items/equip_helm.png</h3>
+              <div class="checker"><img src="./assets/items/equip_helm.png" alt="items/equip_helm.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>items/equip_boots.png</h3>
+              <div class="checker"><img src="./assets/items/equip_boots.png" alt="items/equip_boots.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>items/equip_ring.png</h3>
+              <div class="checker"><img src="./assets/items/equip_ring.png" alt="items/equip_ring.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>ui/portrait_liu.png</h3>
+              <div class="checker"><img src="./assets/ui/portrait_liu.png" alt="ui/portrait_liu.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>ui/portrait_yuan.png</h3>
+              <div class="checker"><img src="./assets/ui/portrait_yuan.png" alt="ui/portrait_yuan.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>ui/portrait_xuan.png</h3>
+              <div class="checker"><img src="./assets/ui/portrait_xuan.png" alt="ui/portrait_xuan.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>ui/portrait_elder.png</h3>
+              <div class="checker"><img src="./assets/ui/portrait_elder.png" alt="ui/portrait_elder.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>ui/portrait_boss.png</h3>
+              <div class="checker"><img src="./assets/ui/portrait_boss.png" alt="ui/portrait_boss.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>ui/icon_btn_battle.png</h3>
+              <div class="checker"><img src="./assets/ui/icon_btn_battle.png" alt="ui/icon_btn_battle.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>ui/icon_btn_magic.png</h3>
+              <div class="checker"><img src="./assets/ui/icon_btn_magic.png" alt="ui/icon_btn_magic.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>ui/icon_btn_item.png</h3>
+              <div class="checker"><img src="./assets/ui/icon_btn_item.png" alt="ui/icon_btn_item.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>ui/icon_btn_system.png</h3>
+              <div class="checker"><img src="./assets/ui/icon_btn_system.png" alt="ui/icon_btn_system.png" /></div>
+            </div>
+            
+            <div class="card">
+              <h3>ui/title_cover.png</h3>
+              <div class="checker"><img src="./assets/ui/title_cover.png" alt="ui/title_cover.png" /></div>
+            </div>
+            
+  </div>
+
+  <script>
+    async function initSprites() {
+      const canvases = document.querySelectorAll('canvas.anim-canvas');
+      for (const canvas of canvases) {
+        const name = canvas.dataset.sprite;
+        const ctx = canvas.getContext('2d');
+        const ctrl = document.querySelector(`[data-controls="${name}"]`);
+        const meta = await fetch(`./assets/sprites/${name}.json`).then(r => r.json());
+        const img = new Image();
+        img.src = `./assets/sprites/${name}.png`;
+        await new Promise(res => img.onload = res);
+
+        const animKeys = Object.keys(meta.animations);
+        let currentAnim = animKeys[0];
+        let frameIdx = 0;
+
+        animKeys.forEach(k => {
+          const btn = document.createElement('button');
+          btn.textContent = `${k}(${meta.animations[k].length})`;
+          if (k === currentAnim) btn.classList.add('active');
+          btn.onclick = () => {
+            currentAnim = k;
+            frameIdx = 0;
+            ctrl.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+          };
+          ctrl.appendChild(btn);
+        });
+
+        setInterval(() => {
+          const seq = meta.animations[currentAnim];
+          const fid = seq[frameIdx % seq.length];
+          const f = meta.frames[fid].frame;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          const scale = Math.min((canvas.width - 16) / f.w, (canvas.height - 16) / f.h);
+          const dw = f.w * scale;
+          const dh = f.h * scale;
+          const dx = (canvas.width - dw) / 2;
+          const dy = (canvas.height - dh) / 2;
+          ctx.drawImage(img, f.x, f.y, f.w, f.h, dx, dy, dw, dh);
+          // Draw foot baseline indicator
+          const footY = dy + meta.meta.footBaselineY * scale;
+          ctx.strokeStyle = 'rgba(255, 80, 80, 0.75)';
+          ctx.beginPath();
+          ctx.moveTo(10, footY);
+          ctx.lineTo(canvas.width - 10, footY);
+          ctx.stroke();
+          frameIdx++;
+        }, 125);
+      }
+    }
+    initSprites();
+  </script>
+</body>
+</html>

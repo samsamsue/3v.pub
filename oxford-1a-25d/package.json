@@ -1,0 +1,18 @@
+{
+  "name": "oxford-1a-25d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5180",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 5180",
+    "assets:generate": "node scripts/generate_assets.mjs",
+    "assets:matte": "python scripts/matte_assets.py",
+    "assets:3d": "node scripts/generate_assets.mjs --with-3d"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}

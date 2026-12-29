@@ -1,0 +1,30 @@
+{
+  "image": "hero_wushu_run.png",
+  "frames": 6,
+  "frameWidth": 168,
+  "frameHeight": 168,
+  "fps": 11,
+  "loop": true,
+  "anchorX": 0.5,
+  "anchorY": 0.86,
+  "sourceGrid": "3x2",
+  "resolvedBgMode": "alpha",
+  "alphaValidation": {
+    "sourceMode": "RGBA",
+    "format": "PNG",
+    "hasNativeAlphaChannel": true,
+    "cornerMaxAlpha": {
+      "top_left": 0,
+      "top_right": 0,
+      "bottom_left": 0,
+      "bottom_right": 0
+    },
+    "allCornersAlphaZero": true,
+    "transparentRatio": 0.7443,
+    "fakeCheckerboardDetected": false,
+    "checkerboardDetail": "No checkerboard pattern detected",
+    "isTrueAlpha": true
+  },
+  "medianSourceBodyHeight": 325.0,
+  "appliedScale": 0.3138
+}

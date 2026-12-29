@@ -1,0 +1,252 @@
+{
+  "frames": {
+    "npc_innkeeper_idle_0": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 144
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9444
+      }
+    },
+    "npc_innkeeper_idle_1": {
+      "frame": {
+        "x": 144,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 144
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9444
+      }
+    },
+    "npc_innkeeper_idle_2": {
+      "frame": {
+        "x": 288,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 144
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9444
+      }
+    },
+    "npc_innkeeper_idle_3": {
+      "frame": {
+        "x": 432,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 144
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9444
+      }
+    },
+    "npc_innkeeper_idle_4": {
+      "frame": {
+        "x": 576,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 144
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9444
+      }
+    },
+    "npc_innkeeper_idle_5": {
+      "frame": {
+        "x": 720,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 144
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9444
+      }
+    },
+    "npc_innkeeper_idle_6": {
+      "frame": {
+        "x": 864,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 144
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9444
+      }
+    },
+    "npc_innkeeper_idle_7": {
+      "frame": {
+        "x": 1008,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 144
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9444
+      }
+    },
+    "npc_innkeeper_idle_8": {
+      "frame": {
+        "x": 1152,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 144
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9444
+      }
+    },
+    "npc_innkeeper_idle_9": {
+      "frame": {
+        "x": 1296,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 144
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 144
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9444
+      }
+    }
+  },
+  "animations": {
+    "idle": [
+      "npc_innkeeper_idle_0",
+      "npc_innkeeper_idle_1",
+      "npc_innkeeper_idle_2",
+      "npc_innkeeper_idle_3",
+      "npc_innkeeper_idle_4",
+      "npc_innkeeper_idle_5",
+      "npc_innkeeper_idle_6",
+      "npc_innkeeper_idle_7",
+      "npc_innkeeper_idle_8",
+      "npc_innkeeper_idle_9"
+    ]
+  },
+  "meta": {
+    "app": "fumo-clay-sprite-packer",
+    "image": "npc_innkeeper.png",
+    "size": {
+      "w": 1440,
+      "h": 144
+    },
+    "frameSize": {
+      "w": 144,
+      "h": 144
+    },
+    "footBaselineY": 136,
+    "scale": "1"
+  }
+}
